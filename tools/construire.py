@@ -241,7 +241,7 @@ def construire(sortie):
     urls = ["/"]
     maj = {}
     PARCOURS = {"kubra": ("المحطات الكبرى في حياته ﷺ", "من غار حراء إلى الوداع، بالترتيب"),
-                "yawm": ("يومه ﷺ بالتفصيل", "في بيته، في المسجد، في السوق، في السفر، عند المريض…")}
+                "yawm": ("يومه ﷺ بالتفصيل", "يوم كامل معه: في بيته، في المسجد، في السوق، عند المريض… لتعيش مثله")}
     par = lambda s: "yawm" if s["chapitre"] == "yawm" else "kubra"
     chemins = {p: [s for s in liste if par(s) == p] for p in PARCOURS}
 
@@ -267,11 +267,16 @@ def construire(sortie):
         suiv = ch[j + 1] if j + 1 < len(ch) else None
         autre = "yawm" if p == "kubra" else "kubra"
         if suiv:
-            teaser = (f'<a class="ds-carte prochain" href="/mashhad/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}">'
-                      f'<span class="petit">المشهد التالي ←</span><strong>{E(suiv["titre"])}</strong><span class="res">{E(suiv["resume"])}</span></a>')
+            accroche = s.get("suite") or suiv["resume"]
+            teaser = (f'<a class="ds-carte prochain" href="/mashhad/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}"'
+                      f' data-lire="{E(dire(accroche + " المشهد التالي: " + suiv["titre"]))}">'
+                      f'<span class="accroche">{E(accroche)}</span>'
+                      f'<span class="petit">المشهد التالي ←</span><strong>{E(suiv["titre"])}</strong></a>')
         else:
-            teaser = (f'<a class="ds-carte prochain" href="/mashhad/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}">'
-                      f'<span class="petit">انتهى هذا الطريق. تابع مع ←</span><strong>{E(PARCOURS[autre][0])}</strong>'
+            teaser = (f'<a class="ds-carte prochain" href="/mashhad/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}"'
+                      f' data-lire="{E(dire((s.get("suite") or "") + " " + PARCOURS[autre][0]))}">'
+                      + (f'<span class="accroche">{E(s["suite"])}</span>' if s.get("suite") else "")
+                      + f'<span class="petit">انتهى هذا الطريق. تابع مع ←</span><strong>{E(PARCOURS[autre][0])}</strong>'
                       f'<span class="res">{E(PARCOURS[autre][1])}</span></a>')
         nav = '<nav class="suite" aria-label="المشاهد">'
         nav += f'<a href="/mashhad/{prec["id"]}/">→ {E(prec["titre"])}</a>' if prec else "<span></span>"
@@ -319,9 +324,9 @@ def construire(sortie):
                                      + "".join(carte(s) for s in items) + "</ol>")
     choix = "".join(
         f'<a class="ds-carte porte" href="#{p}" data-goatcounter-click="bouton/parcours-{p}"><strong>{E(PARCOURS[p][0])}</strong>'
-        f'<span class="res">{E(PARCOURS[p][1])}</span><span class="petit">{compter(len(chemins[p]), "مشهدًا", "مشهد", "مشاهد")} ←</span></a>' for p in ("kubra", "yawm"))
-    cartes = [f'<h2 id="kubra">{E(PARCOURS["kubra"][0])}</h2>'] + sections["kubra"] + \
-             [f'<h2 id="yawm">{E(PARCOURS["yawm"][0])}</h2><p class="ajout">كيف كان يعيش ﷺ يومًا بيوم، لنتعلّم منه.</p>'] + sections["yawm"]
+        f'<span class="res">{E(PARCOURS[p][1])}</span><span class="petit">{compter(len(chemins[p]), "مشهدًا", "مشهد", "مشاهد")} ←</span></a>' for p in ("yawm", "kubra"))   # Ahmed 21/12 : la vie de tous les jours EN PREMIER
+    cartes = [f'<h2 id="yawm">{E(PARCOURS["yawm"][0])}</h2><p class="ajout">يوم كامل معه ﷺ، من الفجر إلى الليل: كيف كان يعيش، لنعيش مثله.</p>'] + sections["yawm"] + \
+             [f'<h2 id="kubra">{E(PARCOURS["kubra"][0])}</h2>'] + sections["kubra"]
     def suffixer(svg, s):   # deux dessins dans la même page : identifiants de dégradés distincts
         for i in ("ciel", "lum", "halo"):
             svg = svg.replace(f'id="{i}"', f'id="{i}{s}"').replace(f"url(#{i})", f"url(#{i}{s})")

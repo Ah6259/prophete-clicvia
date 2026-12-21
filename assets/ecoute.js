@@ -1,12 +1,15 @@
 // Lecture à voix haute d'une scène (enfants qui ne savent pas lire, adultes qui écoutent) — demande d'Ahmed, 21/12/2026.
 // Récit, paroles et leçon : voix arabe de l'appareil (speechSynthesis), lente et calme. Versets du Coran : JAMAIS une voix de
 // synthèse, toujours la récitation de Mishary Alafasy (everyayah.com, data-ayat="SSSAAA ..."). L'élément lu est surligné.
+// Écoute continue (Ahmed, 21/12/2026 : « qu'il ne s'ennuie pas et veuille continuer à vivre avec lui ») : à la fin d'une scène,
+// la phrase « المشهد التالي » est lue, puis la scène suivante est chargée DANS la même page et l'écoute continue
+// (écran éteint ou à vélo : rien à toucher). Le bouton « إيقاف مؤقت » arrête tout.
 (function () {
   var b = document.getElementById("ecouter");
   if (!b) return;
-  var S = window.speechSynthesis, elts = [].slice.call(document.querySelectorAll("[data-lire],[data-ayat]"));
+  var S = window.speechSynthesis, elts = [];
   var audio = new Audio(), i = 0, morceaux = [], m = 0, actif = false, voix = null, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var msg = document.getElementById("ecouter-msg");
+  var msg = null;
   function choisir() {
     var v = S ? S.getVoices() : [];
     voix = v.filter(function (x) { return /^ar/i.test(x.lang) && /natural|online|neural|google/i.test(x.name); })[0] ||
@@ -41,7 +44,11 @@
   function suivant() { i++; m = 0; morceaux = []; jouer(); }
   function jouer() {
     if (!actif) return;
-    if (i >= elts.length) { actif = false; i = 0; etiquette(); marquer(); return; }
+    if (i >= elts.length) {
+      var n = document.querySelector('a.prochain[href^="/mashhad/"]');
+      if (n && voix) return charger(n.getAttribute("href"));   // sans voix arabe : pas d enchaînement (seuls les versets seraient lus)
+      actif = false; i = 0; etiquette(); marquer(); return;
+    }
     var e = elts[i]; marquer();
     if (e.dataset.ayat) {   // versets : récitation, un fichier par verset
       if (!morceaux.length) morceaux = e.dataset.ayat.split(" ");
@@ -58,7 +65,18 @@
     u.onend = function () { setTimeout(jouer, 250); }; u.onerror = function () { setTimeout(jouer, 250); };
     S.speak(u);
   }
-  b.addEventListener("click", function () {
+  function charger(url) {   // scène suivante sans quitter la page : la lecture continue
+    fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, "text/html"), nouveau = doc.getElementById("contenu");
+      if (!nouveau) throw 0;
+      document.getElementById("contenu").replaceWith(nouveau); document.title = doc.title;
+      history.pushState({}, "", url); window.scrollTo(0, 0);
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "/prophete-clicvia" + url }); } catch (e) {}
+      monter(true);
+    }).catch(function () { location.href = url; });
+  }
+  window.addEventListener("popstate", function () { location.reload(); });
+  function clic() {
     if (actif) { actif = false; if (S) S.cancel(); audio.pause(); if (m) m--; }
     else {
       if (S) choisir();
@@ -66,6 +84,13 @@
       actif = true; jouer();
     }
     etiquette(); marquer();
-  });
-  b.hidden = false; etiquette();
+  }
+  function monter(continuer) {
+    b = document.getElementById("ecouter"); msg = document.getElementById("ecouter-msg");
+    if (!b) { actif = false; return; }
+    elts = [].slice.call(document.querySelectorAll("[data-lire],[data-ayat]")); i = 0; m = 0; morceaux = [];
+    b.addEventListener("click", clic); b.hidden = false; etiquette();
+    if (continuer && actif) jouer();
+  }
+  monter(false);
 })();
