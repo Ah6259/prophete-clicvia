@@ -22,14 +22,18 @@
   var ua = navigator.userAgent, aideVue = false;
   function aide(panne) {
     var t;
+    var GV = '<a href="https://play.google.com/store/apps/details?id=com.google.android.tts" rel="noopener" translate="no">Speech Services by Google</a>';
     if (EN) {
-      msg.innerHTML = FR ? "<strong>" + (panne ? "La voix de l’appareil n’a pas pu lire la scène." : "Pas de voix française sur cet appareil.") + "</strong> Installe-en une dans les réglages « synthèse vocale » de ton appareil, puis recharge la page." +
-        " Ou appuie encore sur « Écouter » pour entendre seulement la récitation des versets." : "<strong>" + (panne ? "The device voice could not read the scene." : "No English voice on this device.") + "</strong> Install one in your device's text-to-speech settings, then reload the page." +
+      msg.innerHTML = FR ? "<strong>" + (panne ? "La voix de l’appareil n’a pas pu lire la scène." : "Pas de voix française sur cet appareil.") + "</strong> Installe-en une dans les réglages « synthèse vocale » de ton appareil (sur Android : l’application " + GV + "), puis recharge la page." +
+        " Ou appuie encore sur « Écouter » pour entendre seulement la récitation des versets." : "<strong>" + (panne ? "The device voice could not read the scene." : "No English voice on this device.") + "</strong> Install one in your device's text-to-speech settings (on Android: the " + GV + " app), then reload the page." +
         " Or press “Listen” again to hear only the recitation of the verses.";
       msg.hidden = false; aideVue = true; return;
     }
-    if (/Android/i.test(ua)) t = "على أندرويد: الإعدادات ← النظام (أو الإدارة العامة) ← تحويل النص إلى كلام ← محرّك Google ← تثبيت بيانات الصوت ← العربية." +
-      ' <a href="intent:#Intent;action=com.android.settings.TTS_SETTINGS;end">افتح إعدادات الصوت</a>';
+    // 21/12/2026 (Ahmed : « ce lien ne fonctionne pas sur téléphone ») : Chrome Android refuse d'ouvrir les réglages depuis une page ;
+    // on donne le chemin par la RECHERCHE des réglages + un lien normal vers l'application de voix de Google (Play Store).
+    // Noms anglais en translate="no" : la traduction automatique du téléphone changeait « محرّك Google » en « Google Drive ».
+    if (/Android/i.test(ua)) t = "على أندرويد: ١) ثبّت أو حدّث تطبيق " + GV + ". ٢) افتح الإعدادات واكتب في البحث: <span translate=\"no\">Text-to-speech</span> (تحويل النص إلى كلام). " +
+      "٣) اختر المحرّك <span translate=\"no\">Speech Services by Google</span>، ثم ⚙ ← تثبيت بيانات الصوت ← العربية.";
     else if (/iPhone|iPad|iPod/i.test(ua)) t = "على آيفون أو آيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية ← نزّل صوتًا.";
     else if (/Windows/i.test(ua)) t = "على ويندوز: الإعدادات ← الوقت واللغة ← الكلام ← إضافة أصوات ← العربية." +
       ' <a href="ms-settings:speech">افتح إعدادات الكلام</a>. أو افتح هذا الموقع في متصفح Microsoft Edge: فيه أصوات عربية جاهزة.';
