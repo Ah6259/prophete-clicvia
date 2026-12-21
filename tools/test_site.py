@@ -58,6 +58,19 @@ def main(sortie):
             defauts.append(f"{s['id']} : page anglaise absente ou pas en anglais")
         elif f'hreflang="ar" href="https://prophete.clicvia.com/mashhad/{s["id"]}/"' not in f.read_text(encoding="utf-8"):
             defauts.append(f"{s['id']} : page anglaise sans lien hreflang vers l'arabe (§ 73.6)")
+    from verifier_fr import cle as cle_fr
+    vfr = json.loads((RACINE / "donnees/verification_fr.json").read_text(encoding="utf-8"))["citations"]
+    fr = json.loads((RACINE / "donnees/fr.json").read_text(encoding="utf-8"))
+    for s in scenes["scenes"]:
+        e = fr["scenes"].get(s["id"])
+        if not e or len(e["blocs"]) != len(s["blocs"]):
+            defauts.append(f"{s['id']} : version française absente ou blocs non alignés"); continue
+        for ar, b in zip(s["blocs"], e["blocs"]):
+            if ar["type"] in ("parole", "qawl") and not (vfr.get(cle_fr(ar["hadith"], b["fr"])) or {}).get("ok"):
+                defauts.append(f"{s['id']} : citation française non vérifiée (python tools/verifier_fr.py) : {b['fr'][:40]}")
+        f = sortie / "fr/scene" / s["id"] / "index.html"
+        if not f.exists() or '<html lang="fr" dir="ltr"' not in f.read_text(encoding="utf-8")[:200]:
+            defauts.append(f"{s['id']} : page française absente ou pas en français")
     pages = list(sortie.rglob("*.html"))
     for p in pages:
         t = p.read_text(encoding="utf-8")

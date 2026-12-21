@@ -1,0 +1,2099 @@
+{
+ "_lisez": [
+  "Version française (21/12/2026). Récit, titres, leçons : écrits par le site (Claude).",
+  "Citations : extraits EXACTS de la traduction française NON officielle fawazahmed0 (fra-bukhari, traducteur inconnu), vérifiés par tools/verifier_fr.py ; le texte arabe vérifié dans 3 copies est affiché dessous.",
+  "Versets : sens en français de Rachid Maach, copié de QuranEnc.com ; « … » = partie du verset. Jamais traduit par Claude."
+ ],
+ "versets": {
+  "096001 096002 096003": "Lis au nom de ton Seigneur qui a créé, qui a créé l’homme d’un corps accroché. Lis ! Ton Seigneur est toute bonté,",
+  "074001 074002": "Toi qui te couvres de tes habits ! Lève-toi résolument et avertis !",
+  "026214": "Avertis tout d’abord les membres de ton clan qui te sont les plus proches",
+  "111001": "Que soit perdu Abou Lahab ! Et il est bel et bien perdu.",
+  "054045": "Leur unité sera pourtant brisée et ils seront contraints à tourner le dos.",
+  "004041": "Qu’en sera-t-il des hommes lorsque, le Jour de la résurrection, Nous ferons venir le prophète de chaque nation comme témoin et que Nous te ferons venir pour témoigner contre ceux-là ?",
+  "039030": "Tu es appelé à mourir, de même qu’ils ne pourront échapper à la mort.",
+  "017081": "La vérité a éclaté, faisant disparaître le faux.",
+  "034049": "La vérité a donc éclaté, faisant totalement disparaître le faux.",
+  "059009": "… se privant au contraire en leur faveur, fussent-ils eux-mêmes dans le besoin. Bienheureux sont ceux qui savent se préserver de l’avarice.",
+  "018054": "… Mais l’homme est bien le plus acharné des disputeurs.",
+  "003144": "Mouhammad n’est qu’un Messager que d’autres Messagers ont précédé."
+ },
+ "chapitres": {
+  "makka": [
+   "Chapitre 1 : La Mecque",
+   "De la grotte de Hira à l’Hégire"
+  ],
+  "madina": [
+   "Chapitre 2 : Médine",
+   "De l’arrivée à la conquête de La Mecque"
+  ],
+  "yawm": [
+   "Chapitre 3 : Sa journée ﷺ",
+   "Comment il vivait, pour apprendre de lui"
+  ],
+  "akhir": [
+   "Chapitre 4 : L’adieu",
+   "Le pèlerinage d’adieu et ses derniers jours ﷺ"
+  ]
+ },
+ "themes": {
+  "khala": "À l’aube : la propreté",
+  "masjid": "À la mosquée",
+  "bayt": "Chez lui, avec ses épouses",
+  "ahl": "Avec ses enfants et petits-enfants",
+  "souq": "Au marché et en chemin",
+  "khuluq": "Son sourire et son caractère ﷺ",
+  "hayawan": "Sa miséricorde envers les animaux",
+  "ziyara": "En visite chez ses compagnons",
+  "marid": "Auprès du malade",
+  "taam": "Au repas et avec l’invité",
+  "safar": "En voyage",
+  "harb": "À la guerre",
+  "layl": "La nuit et au coucher"
+ },
+ "scenes": {
+  "ghar-hira": {
+   "titre": "Une nuit dans la grotte de Hira",
+   "lieu": "La grotte de Hira, le mont an-Nour, La Mecque",
+   "temps": "Ramadan, vers l'an 610",
+   "resume": "La première révélation, et « Je ne sais pas lire ».",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "La nuit est calme sur La Mecque. Tu montes le mont an-Nour, les pierres froides sous tes pieds, jusqu'à une petite ouverture dans le rocher : la grotte de Hira. D'ici, tu vois la vallée tout en bas, au loin.",
+    "Depuis quelque temps, il aime être seul. Il vient dans cette grotte avec un peu de nourriture et y adore Allah pendant plusieurs nuits, puis il redescend chez Khadija prendre de nouvelles provisions et revient. Avant cela, chaque rêve qu'il voyait se réalisait, clair comme la lumière de l'aube.",
+    "La lumière est assise au fond de la grotte. Soudain, l'endroit se remplit d'une présence que tu n'as jamais connue. L'ange vient à lui :",
+    {
+     "qui": "L'ange",
+     "fr": "L’ange est venu à lui et lui a demandé de lire."
+    },
+    {
+     "fr": "Je ne sais pas lire."
+    },
+    "L'ange le serre très fort contre lui, jusqu'à ce qu'il n'en puisse plus, puis le relâche et dit : Lis. Une fois, puis une deuxième, puis une troisième. Et la troisième fois, tu entends les tout premiers mots du Coran révélés :",
+    {
+     "verset": true
+    },
+    "La lumière reste un long moment dans l'obscurité de la grotte, puis va vers la sortie. Il descend la montagne en se pressant, le cœur tremblant. Et toi, tu le suis."
+   ]
+  },
+  "zammilouni": {
+   "titre": "« Couvrez-moi ! Couvrez-moi ! »",
+   "lieu": "La maison de Khadija, La Mecque",
+   "temps": "La même nuit, vers l'an 610",
+   "resume": "Khadija le rassure, et Waraqa ibn Nawfal dit : c'est le gardien des secrets.",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Tu marches derrière lui dans les ruelles de La Mecque jusqu'à ce qu'il entre chez Khadija bint Khouwaylid. Tu l'entends dire :",
+    {
+     "fr": "Couvrez-moi ! Couvrez-moi !"
+    },
+    "On le couvre jusqu'à ce que sa peur s'en aille. Puis il raconte à Khadija ce qui s'est passé dans la grotte, et dit :",
+    {
+     "fr": "J’ai peur qu’il m’arrive quelque chose."
+    },
+    "Khadija le regarde calmement, et lui répond par des mots dont tu te souviendras longtemps :",
+    {
+     "qui": "Khadija",
+     "fr": "Jamais ! Par Allah, Allah ne t’abandonnera jamais. Tu entretiens les liens de parenté, tu aides les pauvres et les démunis, tu es généreux envers tes invités et tu soutiens ceux qui sont frappés par le malheur."
+    },
+    "Puis elle l'emmène chez son cousin Waraqa ibn Nawfal, un vieil homme devenu aveugle, qui écrivait des passages de l'Évangile en hébreu. Le Prophète lui raconte ce qu'il a vu, et Waraqa dit :",
+    {
+     "qui": "Waraqa ibn Nawfal",
+     "fr": "C’est le même gardien des secrets (l’ange Gabriel) qu’Allah a envoyé à Moïse. J’aimerais être jeune et vivre jusqu’au jour où ton peuple te chassera."
+    },
+    "Il demande, étonné :",
+    {
+     "fr": "Vont-ils vraiment me chasser ?"
+    },
+    {
+     "qui": "Waraqa ibn Nawfal",
+     "fr": "Personne n’est venu avec quelque chose de semblable à ce que tu as apporté sans être traité avec hostilité."
+    },
+    "Peu de temps après, Waraqa meurt, et la révélation s'arrête pendant un moment."
+   ]
+  },
+  "al-muddaththir": {
+   "titre": "Une voix venue du ciel",
+   "lieu": "Une route de La Mecque",
+   "temps": "Après l'arrêt de la révélation",
+   "resume": "Il voit l'ange entre le ciel et la terre, et « Ô toi, enveloppé dans tes vêtements » est révélé.",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Des jours sont passés sans révélation. Tu marches avec lui sur une route de La Mecque, en plein jour. Soudain, la lumière s'arrête et lève les yeux vers le ciel. Lui-même raconte ce qu'il a vu :",
+    {
+     "fr": "Alors que je marchais, j’ai soudain entendu une voix venant du ciel. J’ai levé les yeux et j’ai vu le même ange qui m’était apparu dans la grotte de Hira, assis sur une chaise entre le ciel et la terre. J’ai eu peur de lui et je suis rentré chez moi en disant : “Couvrez-moi !”"
+    },
+    "Et pendant qu'il est enveloppé chez lui, les versets descendent :",
+    {
+     "verset": true
+    },
+    "À partir de ce jour, la révélation est venue avec force, l'une après l'autre. Ce n'était plus un secret entre une montagne et une maison."
+   ]
+  },
+  "ala-as-safa": {
+   "titre": "Sur la colline de Safa",
+   "lieu": "Safa, près de la Kaaba, La Mecque",
+   "temps": "Le début de l'appel au grand jour",
+   "resume": "Il appelle les clans de Qouraych : « Je suis pour vous un avertisseur. »",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Allah a révélé :",
+    {
+     "verset": true
+    },
+    "Tu le vois monter sur Safa, la Kaaba tout près de vous, et appeler de toutes ses forces :",
+    {
+     "fr": "Ô Bani Fihr ! Ô Bani `Adi !"
+    },
+    "Les gens des clans de Qouraych arrivent. Celui qui ne peut pas venir envoie quelqu'un voir ce qui se passe. Tu vois Abou Lahab debout parmi eux. Il leur demande :",
+    {
+     "fr": "Supposons que je vous dise qu’une cavalerie ennemie est dans la vallée et s’apprête à vous attaquer, me croiriez-vous ?"
+    },
+    {
+     "qui": "Qouraych",
+     "fr": "Oui, car nous ne t’avons jamais entendu dire autre chose que la vérité."
+    },
+    {
+     "fr": "Je suis un avertisseur pour vous face à un terrible châtiment."
+    },
+    "Un court silence, puis la voix d'Abou Lahab le brise :",
+    {
+     "qui": "Abou Lahab",
+     "fr": "Que tes mains périssent toute cette journée ! Est-ce pour cela que tu nous as rassemblés ?"
+    },
+    "Et alors fut révélé :",
+    {
+     "verset": true
+    }
+   ]
+  },
+  "sajid": {
+   "titre": "Prosterné près de la Kaaba",
+   "lieu": "La Mosquée sacrée, La Mecque",
+   "temps": "Les années de persécution à La Mecque",
+   "resume": "Ils posent des entrailles de chameau sur son dos, et Fatima arrive.",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Il prie près de la Kaaba. Tout près sont assis Abou Jahl et quelques-uns de ses amis. Tu entends l'un d'eux dire :",
+    {
+     "qui": "L'un d'eux",
+     "fr": "Qui parmi vous ira chercher les entrailles (intestins, etc.) d’un chameau de telle famille et les mettra sur le dos de Muhammad quand il sera en prosternation ?"
+    },
+    "Le pire d'entre eux se lève et les apporte. Il attend que le Prophète se prosterne, puis les pose sur son dos, entre ses épaules. Ils rient et tombent les uns sur les autres. À côté de toi, Abdallah ibn Massoud regarde, sans personne pour le protéger.",
+    "Et la lumière reste prosternée, sans lever la tête. Jusqu'à ce que sa fille Fatima arrive et enlève tout cela de son dos. Il lève la tête et dit, trois fois :",
+    {
+     "fr": "Ô Allah ! Punis les Quraysh."
+    },
+    "Puis il les nomme un par un. Des années plus tard, Abdallah ibn Massoud raconte :",
+    {
+     "qui": "Abdallah ibn Massoud",
+     "fr": "Par Allah, dans la Main de Qui est ma vie, j’ai vu les corps de ces personnes que le Messager d’Allah (ﷺ) avait nommées dans le puits de Badr."
+    }
+   ]
+  },
+  "qarn-ath-thaalib": {
+   "titre": "Le jour le plus dur",
+   "lieu": "Qarn ath-Tha'alib, sur la route de La Mecque",
+   "temps": "Avant l'Hégire",
+   "resume": "L'ange des montagnes lui fait une proposition, et il répond : « Non, j'espère plutôt… »",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Des années plus tard, à Médine, Aïcha lui demande : as-tu connu un jour plus dur que le jour d'Ouhoud ? Il revient dans ses souvenirs, et tu reviens avec lui à ce jour-là :",
+    {
+     "fr": "Ta tribu m’a causé beaucoup de peine, et la pire a été le jour de ‘Aqaba, quand je me suis présenté à Ibn `Abd-Yalail bin `Abd-Kulal et qu’il n’a pas répondu à ma demande."
+    },
+    "Tu le vois marcher seul, plein de tristesse, sans faire attention au chemin :",
+    {
+     "fr": "Je suis donc parti, accablé de tristesse, et j’ai continué jusqu’à me retrouver à Qarnath-Tha-alib, où j’ai levé la tête vers le ciel et j’ai vu un nuage qui me faisait de l’ombre. J’ai regardé et j’ai vu Gabriel à l’intérieur."
+    },
+    "Gabriel l'appelle, puis l'ange des montagnes le salue et dit :",
+    {
+     "qui": "L'ange des montagnes",
+     "fr": "Si tu veux, je ferai tomber sur eux les deux montagnes."
+    },
+    "Les deux montagnes, ce sont les deux montagnes de La Mecque. Tu attends la réponse, le cœur plein de tout ce que son peuple lui a fait. Mais il dit :",
+    {
+     "fr": "Non, mais j’espère qu’Allah fera naître d’eux des gens qui adoreront Allah seul, sans rien Lui associer."
+    }
+   ]
+  },
+  "al-hijra": {
+   "titre": "« J'ai reçu la permission de partir »",
+   "lieu": "La maison d'Abou Bakr, puis la grotte de Thawr",
+   "temps": "L'an 622",
+   "resume": "La permission d'émigrer, et trois nuits dans la grotte de Thawr.",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Midi à La Mecque, et il fait très chaud. Tu es dans la maison d'Abou Bakr avec sa famille. Quelqu'un dit : voici le Messager d'Allah ﷺ qui arrive, la tête couverte, à une heure où il ne venait jamais. Il demande la permission, entre, et dit à Abou Bakr :",
+    {
+     "fr": "Dis à tous ceux qui sont avec toi de sortir."
+    },
+    {
+     "qui": "Abou Bakr",
+     "fr": "Il n’y a que ta famille. Que mon père soit sacrifié pour toi, ô Messager d’Allah (ﷺ) !"
+    },
+    {
+     "fr": "J’ai reçu la permission d’émigrer."
+    },
+    {
+     "qui": "Abou Bakr",
+     "fr": "Puis-je t’accompagner ? Que mon père soit sacrifié pour toi, ô Messager d’Allah (ﷺ) !"
+    },
+    "Il lui répond d'un seul mot : « Oui. » Abou Bakr lui offre l'une de ses deux chamelles, et il dit :",
+    {
+     "fr": "(Je l’accepte) mais en la payant."
+    },
+    "On prépare vite les deux chamelles. Asma, la fille d'Abou Bakr, coupe un morceau de sa ceinture pour fermer le sac de nourriture, et depuis ce jour on l'appelle « celle aux deux ceintures ». Puis tous les deux rejoignent une grotte sur le mont Thawr, et y restent trois nuits.",
+    "Tu es avec eux dans l'obscurité de la grotte. Qouraych les cherche, et ceux qui les cherchent sont tout près. Abou Bakr chuchote :",
+    {
+     "qui": "Abou Bakr",
+     "fr": "Si l’un d’eux regarde sous ses pieds, il nous verra."
+    },
+    {
+     "fr": "Ô Abou Bakr ! Que penses-tu de deux personnes dont le troisième est Allah ?"
+    },
+    "Chaque nuit, quand il fait noir, Abdallah, le fils d'Abou Bakr, leur apporte les nouvelles de Qouraych, et Amir ibn Fouhayra amène les brebis pour qu'ils boivent leur lait. Après trois nuits, le guide arrive avec les deux chamelles et vous emmène par la route de la côte."
+   ]
+  },
+  "suraqa": {
+   "titre": "Un cavalier sur leurs traces",
+   "lieu": "La route de la côte vers Médine",
+   "temps": "L'an 622",
+   "resume": "Souraqa ibn Malik les rattrape, et les pattes de son cheval s'enfoncent dans le sol.",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "Qouraych a promis une récompense, le prix d'une vie, pour chacun des deux, mort ou capturé. Sur la route, un cavalier des Banou Moudlij galope derrière vous : Souraqa ibn Malik, la lance à la main. Il s'approche tellement qu'il entend le Messager d'Allah ﷺ réciter. Le Prophète ne se retourne pas, alors qu'Abou Bakr regarde sans cesse derrière lui. Puis Souraqa raconte :",
+    {
+     "qui": "Souraqa ibn Malik",
+     "fr": "soudain les pattes avant de mon cheval se sont enfoncées dans le sol jusqu’aux genoux"
+    },
+    "Il tombe de son cheval, puis se relève, et voit la poussière monter des pattes du cheval vers le ciel, comme de la fumée. Il sent que cette cause va gagner. Il crie pour demander la paix, et vous vous arrêtez. Il vous propose de la nourriture et des affaires ; ils ne prennent rien, et lui demandent seulement ceci :",
+    {
+     "fr": "Ne parle à personne de nous."
+    },
+    "Souraqa demande une promesse écrite de sécurité, et Amir ibn Fouhayra la lui écrit sur un morceau de cuir. Puis vous continuez votre route."
+   ]
+  },
+  "al-madina": {
+   "titre": "« Ici, si Allah le veut, sera notre demeure »",
+   "lieu": "Qouba, puis l'emplacement de la Mosquée du Prophète, Médine",
+   "temps": "Rabi al-Awwal, l'an 622",
+   "resume": "L'arrivée à Médine, et la construction de la mosquée de ses propres mains.",
+   "lecon": "",
+   "suite": "",
+   "blocs": [
+    "À Médine, chaque matin, les musulmans sortent jusqu'à la Harra pour l'attendre, jusqu'à ce que la chaleur de midi les fasse rentrer. Un jour, après leur retour, un homme juif monte sur l'un de leurs forts et voit des voyageurs habillés de blanc sortir du mirage. Il crie de toutes ses forces :",
+    {
+     "qui": "Un homme sur le fort",
+     "fr": "Ô Arabes ! Voici votre grand homme que vous attendiez !"
+    },
+    "Les gens se précipitent et l'accueillent en haut de la Harra. Il s'installe chez les Banou Amr ibn Awf, un lundi du mois de Rabi al-Awwal. Abou Bakr se lève pour accueillir les gens, et le Prophète reste assis en silence ; alors ceux qui ne l'ont jamais vu saluent Abou Bakr. Jusqu'à ce que le soleil tombe sur lui : Abou Bakr vient lui faire de l'ombre avec son manteau, et les gens comprennent qui il est.",
+    "Il reste un peu plus de dix nuits et fonde la mosquée bâtie sur la piété. Puis il monte sur sa chamelle, les gens marchant à côté de lui, jusqu'à ce qu'elle s'agenouille dans une cour où l'on sèche les dattes, qui appartient à deux garçons orphelins. Il dit :",
+    {
+     "fr": "Cet endroit, si Allah le veut, sera notre demeure."
+    },
+    "Il appelle les deux garçons et leur demande un prix pour la cour, afin d'en faire une mosquée. Ils répondent :",
+    {
+     "qui": "Sahl et Souhayl",
+     "fr": "Non, mais nous te l’offrons en cadeau, ô Messager d’Allah (ﷺ) !"
+    },
+    "Puis il y construit une mosquée. Tu le vois porter des briques avec ses compagnons, et toi aussi tu en portes, et il dit :",
+    {
+     "fr": "Ô Allah ! La vraie récompense est celle de l’au-delà, accorde Ta miséricorde aux Ansar et aux Émigrants."
+    }
+   ]
+  },
+  "badr": {
+   "titre": "Le jour de Badr",
+   "lieu": "Les puits de Badr, au sud-ouest de Médine",
+   "temps": "Ramadan, an 2 de l'Hégire (624)",
+   "resume": "Al-Miqdad donne du courage aux gens, et le Prophète ﷺ invoque Allah avec insistance.",
+   "lecon": "Il a préparé tout ce qu'il pouvait, puis il a levé les mains et a invoqué Allah avec insistance. Agir et prier ensemble, jamais l'un sans l'autre.",
+   "suite": "",
+   "blocs": [
+    "Ramadan, la deuxième année après l'Hégire, près des puits de Badr. Une petite armée de musulmans face à Qouraych. Al-Miqdad ibn al-Aswad vient voir le Prophète ﷺ pendant qu'il invoque Allah contre les polythéistes, et lui dit qu'ils ne lui diront pas ce que le peuple de Moïse a dit à Moïse. Puis il dit :",
+    {
+     "qui": "Al-Miqdad ibn al-Aswad",
+     "fr": "Mais nous combattrons à ta droite, à ta gauche, devant toi et derrière toi."
+    },
+    "Abdallah ibn Massoud, qui était là, raconte :",
+    {
+     "qui": "Abdallah ibn Massoud",
+     "fr": "J'ai vu le visage du Prophète (ﷺ) s'éclairer de joie, car cette parole lui a fait plaisir"
+    },
+    "Puis tu le vois lever les mains et invoquer Allah avec insistance :",
+    {
+     "fr": "Ô Allah ! Je fais appel à Toi pour accomplir Ta promesse et Ton engagement. Ô Allah ! Si Ta volonté est que personne ne T'adore"
+    },
+    "Abou Bakr lui prend la main et dit : cela suffit. Et il sort en récitant :",
+    {
+     "verset": true
+    }
+   ]
+  },
+  "uhud": {
+   "titre": "Les archers sur la colline",
+   "lieu": "Le mont Ouhoud, au nord de Médine",
+   "temps": "Chawwal, an 3 de l'Hégire (625)",
+   "resume": "« Ne quittez pas cet endroit »… puis les archers ont désobéi.",
+   "lecon": "Certains ont désobéi à un ordre clair pour le butin, et tout le monde en a payé le prix. Obéir dans les moments durs protège tout le groupe.",
+   "suite": "",
+   "blocs": [
+    "Le mont Ouhoud, la troisième année après l'Hégire. Le Prophète ﷺ place un groupe d'archers sur une petite colline, leur donne Abdallah ibn Joubayr comme chef, et dit :",
+    {
+     "fr": "Ne quittez pas cet endroit ; si vous voyez que nous vainquons l'ennemi, ne partez pas d'ici, et si vous voyez qu'ils nous battent, ne venez pas nous aider."
+    },
+    "Le combat commence, et les polythéistes s'enfuient. Les archers le voient et disent : le butin, le butin ! Abdallah leur rappelle l'ordre du Prophète ﷺ, mais ils refusent et descendent. La bataille se retourne, et soixante-dix musulmans sont tués. Puis Abou Soufyan monte sur une hauteur et crie : Muhammad est-il parmi les gens ?",
+    {
+     "fr": "Ne lui répondez pas."
+    },
+    "Puis Abou Soufyan crie :",
+    {
+     "qui": "Abou Soufyan",
+     "fr": "Hubal est supérieur !"
+    },
+    {
+     "fr": "Répondez-lui."
+    },
+    "Ils demandent : que devons-nous dire ? Il répond :",
+    {
+     "fr": "Dites : Allah est le Plus Élevé et le Plus Majestueux !"
+    },
+    {
+     "qui": "Abou Soufyan",
+     "fr": "Nous avons (l'idole) Al-`Uzza, alors que vous n'avez pas de `Uzza !"
+    },
+    {
+     "fr": "Dites : Allah est notre Soutien et vous n'avez pas de soutien."
+    }
+   ]
+  },
+  "al-khandaq": {
+   "titre": "Le jour de la Tranchée",
+   "lieu": "Autour de Médine",
+   "temps": "Chawwal, an 5 de l'Hégire (627)",
+   "resume": "Il creuse avec ses compagnons, le ventre vide, et les nourrit tous avec le repas de Jabir.",
+   "lecon": "Il creuse avec ses compagnons, a faim avec eux, et partage le peu de nourriture entre tous. Un vrai chef ne mange pas seul.",
+   "suite": "",
+   "blocs": [
+    "Un matin froid. Les Émigrants et les Ansar creusent une tranchée autour de Médine de leurs propres mains ; ils n'ont pas d'esclaves pour le faire à leur place. Le Prophète ﷺ sort les voir, voit combien ils sont fatigués et affamés, et dit :",
+    {
+     "fr": "Ô Allah ! La vraie vie est celle de l’au-delà, alors pardonne aux Ansar et aux Émigrants."
+    },
+    {
+     "qui": "Les Émigrants et les Ansar",
+     "fr": "Nous sommes ceux qui ont donné l’allégeance à Muhammad pour continuer le Jihad aussi longtemps que nous vivrons."
+    },
+    "Un rocher très dur bloque le creusement. Ils viennent le lui dire, et il répond :",
+    {
+     "fr": "J’arrive."
+    },
+    "Il se lève, une pierre attachée sur le ventre à cause de la faim : ils n'ont rien mangé depuis trois jours. Il prend la pioche et frappe, et le rocher devient du sable mou. Jabir ibn Abdallah voit dans quel état il est. Il va voir sa femme, ils égorgent une petite chèvre et moulent un peu d'orge, puis il revient inviter le Prophète avec un ou deux hommes. Le Prophète lui demande :",
+    {
+     "fr": "Combien as-tu préparé ?"
+    },
+    "Jabir lui explique, et il dit :",
+    {
+     "fr": "C’est suffisant et bon."
+    },
+    "Puis il appelle tous les Émigrants et les Ansar, et leur dit : entrez, et ne vous bousculez pas. Il coupe le pain de sa main, met la viande dessus et le donne à ses compagnons, jusqu'à ce qu'ils soient tous rassasiés, et il en reste encore."
+   ]
+  },
+  "al-fath": {
+   "titre": "Le jour de la Conquête",
+   "lieu": "La Kaaba, La Mecque",
+   "temps": "Ramadan, an 8 de l'Hégire (630)",
+   "resume": "Il entre à La Mecque et fait tomber les idoles autour de la Kaaba.",
+   "lecon": "Il est entré en vainqueur dans la ville qui l'avait fait souffrir, et il ne cherchait pas à se venger mais à enlever les idoles. Pour lui, la victoire appartient à l'unicité d'Allah, pas à lui-même.",
+   "suite": "",
+   "blocs": [
+    "La huitième année après l'Hégire. Le Prophète ﷺ entre à La Mecque le jour de la Conquête, la ville qu'il avait quittée en émigrant huit ans plus tôt. Autour de la Kaaba, il y a trois cent soixante idoles. Un bâton à la main, il les frappe une par une, en récitant :",
+    {
+     "verset": true
+    },
+    {
+     "verset": true
+    }
+   ]
+  },
+  "hunayn": {
+   "titre": "« Je suis le Prophète, en vérité »",
+   "lieu": "La vallée de Hounayn, près de La Mecque",
+   "temps": "Chawwal, an 8 de l'Hégire (630)",
+   "resume": "Il reste ferme sur sa mule quand les gens se dispersent.",
+   "lecon": "Quand les gens reculent, lui reste ferme et dit qui il est. Le courage, c'est tenir sa place quand c'est difficile.",
+   "suite": "",
+   "blocs": [
+    "La vallée de Hounayn, après la conquête de La Mecque. Les Hawazin sont de bons archers. D'abord ils s'enfuient, les musulmans se jettent sur le butin, les flèches les accueillent, et beaucoup de gens se dispersent. Al-Bara ibn Azib raconte :",
+    {
+     "qui": "Al-Bara ibn Azib",
+     "fr": "Mais le Messager d’Allah (ﷺ) n’a pas fui."
+    },
+    "Tu le vois sur sa mule blanche, Abou Soufyan ibn al-Harith tenant ses rênes, et il dit :",
+    {
+     "fr": "Je suis le Prophète (ﷺ) en vérité : je suis le fils d’`Abdul Muttalib."
+    }
+   ]
+  },
+  "al-khala": {
+   "titre": "Même aux toilettes",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Chaque moment de sa journée a une invocation et une bonne manière, même les toilettes.",
+   "lecon": "La propreté et le souvenir d’Allah accompagnent le musulman en toute situation, même dans ses moments les plus intimes.",
+   "suite": "Puis il se prépare pour sa journée… et remarque bien : dans tout ce qu’il fait, il commence par une seule chose.",
+   "blocs": [
+    "Même les gestes les plus simples de la journée ont, chez lui ﷺ, une bonne manière. Anas raconte que lorsqu’il entrait aux toilettes, il disait :",
+    {
+     "fr": "Allahumma inni a`udhu bika minal khubuthi wal khaba’ith », c’est-à-dire : « Ô Allah, je cherche refuge auprès de Toi contre tout ce qui est mauvais et impur (mauvaises actions et mauvais esprits)."
+    },
+    "Et Anas, qui le servait quand il était enfant, raconte :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Chaque fois que le Messager d’Allah (ﷺ) allait faire ses besoins, un autre garçon et moi l’accompagnions avec un récipient d’eau."
+    },
+    "Ce récipient est une petite gourde en cuir. Il se lave avec l’eau, et reste propre et pur."
+   ]
+  },
+  "at-tayammun": {
+   "titre": "Il aime le côté droit",
+   "lieu": "Sa maison, Médine",
+   "temps": "Chaque jour",
+   "resume": "Ses sandales, ses cheveux, ses ablutions : il commence toujours par la droite.",
+   "lecon": "De petites habitudes de chaque jour font de toute la journée une adoration. Commence par la droite.",
+   "suite": "Il ﷺ sort vers la mosquée. Et là, devant tout le monde, un Bédouin fait ce que personne n’attendait.",
+   "blocs": [
+    "Le matin. Le Prophète ﷺ met ses sandales, se coiffe et fait ses ablutions. Tu remarques qu’il commence toujours par le côté droit. Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Le Prophète (ﷺ) aimait commencer par le côté droit pour mettre ses chaussures, se coiffer, se nettoyer ou se laver, et pour toute autre chose"
+    }
+   ]
+  },
+  "al-arabi": {
+   "titre": "Le Bédouin dans la mosquée",
+   "lieu": "La mosquée du Prophète, Médine",
+   "temps": "Les années de Médine",
+   "resume": "« Vous avez été envoyés pour faciliter les choses. »",
+   "lecon": "La colère n’enseigne pas. On corrige une erreur avec douceur, et on apprend à celui qui ne sait pas sans l’humilier.",
+   "suite": "Dans cette même mosquée, une personne humble balayait le sol chaque jour… puis elle a disparu.",
+   "blocs": [
+    "Tu es dans la mosquée avec les Compagnons. Un Bédouin venu du désert entre et urine dans la mosquée. Les gens se précipitent sur lui pour le frapper. Et sa voix ﷺ s’élève :",
+    {
+     "fr": "leur a ordonné de le laisser et de verser un seau ou un récipient d’eau à l’endroit où il avait uriné. Le Prophète (ﷺ) a ensuite dit : « Vous avez été envoyés pour faciliter les choses, pas pour les rendre difficiles."
+    },
+    "On verse l’eau, et la mosquée retrouve son calme. Personne n’a été frappé, personne n’a été chassé."
+   ]
+  },
+  "dulluni-ala-qabrihi": {
+   "titre": "« Montrez-moi sa tombe »",
+   "lieu": "La mosquée, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il remarque l’absence d’une personne humble qui nettoyait la mosquée.",
+   "lecon": "Personne n’est petit pour lui ﷺ. Celui qui sert les gens en silence, on remarque son absence et on l’honore.",
+   "suite": "La prière commence. Il ﷺ se met à réciter… puis il entend un bruit au fond de la mosquée.",
+   "blocs": [
+    "À Médine, il y avait un homme noir, ou une femme noire, qui nettoyait la mosquée. Presque personne n’y prêtait attention. Puis cette personne n’est plus venue, et le Prophète ﷺ a demandé de ses nouvelles. On lui a répondu : elle est morte. Il a dit :",
+    {
+     "fr": "Pourquoi ne m'en avez-vous pas informé ? Montrez-moi sa tombe (ou son tombeau)."
+    },
+    "Il est allé jusqu’à sa tombe, et il a prié pour elle."
+   ]
+  },
+  "bukaa-as-sabi": {
+   "titre": "Les pleurs d’un enfant",
+   "lieu": "La mosquée, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il raccourcit sa prière par pitié pour une mère dont le petit pleure.",
+   "lecon": "Celui qui dirige les gens prend soin des plus faibles. La pitié pour l’enfant et sa mère passe avant ce qu’il aime lui-même.",
+   "suite": "Après la prière, deux voix s’élèvent dans la mosquée, si fort qu’on les entend jusque dans sa maison.",
+   "blocs": [
+    "Tu pries derrière le Prophète ﷺ, et dans la mosquée il y a des mamans avec leurs enfants. Il ﷺ dit :",
+    {
+     "fr": "Lorsque je me lève pour prier, j’ai l’intention de la prolonger, mais en entendant les pleurs d’un enfant, je la raccourcis, car je n’aime pas déranger la mère de l’enfant."
+    },
+    "Il voulait prier longtemps, et il raccourcit pour une maman dont il ne connaît même pas le nom."
+   ]
+  },
+  "ya-kab": {
+   "titre": "« Ô Ka’b, réduis ta dette »",
+   "lieu": "La mosquée, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Deux voix s’élèvent dans la mosquée à cause d’une dette, et il les réconcilie depuis la porte de sa maison.",
+   "lecon": "Il réconcilie les gens avec un mot et un geste : il allège la charge de celui qui doit, et protège le droit de celui qui a prêté.",
+   "suite": "Le vendredi, il ﷺ monte sur la chaire… avec un petit invité à ses côtés.",
+   "blocs": [
+    "Dans la mosquée, Ka’b ibn Malik demande à Ibn Abi Hadrad de lui rembourser une dette. Leurs voix montent si fort que le Prophète ﷺ les entend depuis sa maison. Il sort, soulève le rideau de sa chambre et appelle :",
+    {
+     "fr": "Ô Ka'b !"
+    },
+    "Ka’b répond : Me voici, ô Messager d’Allah. Il ﷺ dit :",
+    {
+     "fr": "Réduis ta dette de moitié"
+    },
+    "Et il fait un geste de la main : la moitié. Ka’b dit : C’est fait, ô Messager d’Allah. Puis il dit à l’autre homme :",
+    {
+     "fr": "Lève-toi et paie ta dette."
+    }
+   ]
+  },
+  "ibni-hadha-sayyid": {
+   "titre": "« Mon fils que voici est un chef »",
+   "lieu": "La mosquée, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Sur la chaire, avec son petit-fils al-Hassan à côté de lui.",
+   "lecon": "Il voit le bien dans un petit enfant et le dit devant tout le monde. Et faire la paix entre les gens, c’est la vraie noblesse.",
+   "suite": "Un autre vendredi, un homme interrompt le sermon avec une demande urgente.",
+   "blocs": [
+    "Le Prophète ﷺ est sur la chaire et fait le sermon, et al-Hassan ibn Ali, son petit-fils, est à côté de lui. Abou Bakra dit :",
+    {
+     "qui": "Abou Bakra",
+     "fr": "J’ai vu le Messager d’Allah (ﷺ) sur la chaire et Al-Hasan bin `Ali était à ses côtés. Le Prophète (ﷺ) regardait tantôt les gens, tantôt Al-Hasan bin `Ali"
+    },
+    "Il regarde les gens, puis al-Hassan, et il dit :",
+    {
+     "fr": "Ce fils à moi est un chef, et qu’Allah fasse la paix entre deux grands groupes de musulmans grâce à lui."
+    },
+    "Al-Hassan a grandi, et Allah a fait la paix grâce à lui entre les musulmans, comme il l’avait dit."
+   ]
+  },
+  "allahumma-asqina": {
+   "titre": "« Ô Allah, donne-nous la pluie »",
+   "lieu": "La mosquée, Médine",
+   "temps": "Un vendredi",
+   "resume": "Un ciel tout bleu, puis un petit nuage, puis de la pluie pendant une semaine entière.",
+   "lecon": "Il écoute le besoin d’un seul homme au milieu de son sermon, et lève les mains tout de suite. L’invocation change les choses.",
+   "suite": "Cette mosquée où tu as vu la pluie… comment a-t-elle été construite la première fois ?",
+   "blocs": [
+    "Un vendredi. Le Prophète ﷺ est debout, il fait le sermon. Un homme entre par la porte en face de la chaire et dit : Ô Messager d’Allah, les bêtes meurent et les routes sont coupées ; prie Allah de nous donner la pluie. Il ﷺ lève les mains :",
+    {
+     "fr": "Ô Allah ! Accorde-nous la pluie ! Ô Allah ! Accorde-nous la pluie ! Ô Allah ! Accorde-nous la pluie !"
+    },
+    "Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Par Allah, il n’y avait aucune trace de nuage dans le ciel"
+    },
+    "Puis, derrière la montagne, apparaît un petit nuage, comme un bouclier. Il arrive au milieu du ciel, s’étend, et la pluie tombe… six jours sans voir le soleil ! Le vendredi suivant, un homme entre et dit : nos biens sont perdus, prie Allah de retenir la pluie. Il lève les mains :",
+    {
+     "fr": "Ô Allah ! Autour de nous et non sur nous. Ô Allah ! Sur les plateaux, sur les montagnes, sur les collines, dans les vallées et là où poussent les arbres."
+    },
+    "La pluie s’arrête, et vous sortez tous marcher au soleil."
+   ]
+  },
+  "yahmilu-al-hijara": {
+   "titre": "Il porte les pierres avec eux",
+   "lieu": "L’emplacement de la mosquée du Prophète, Médine",
+   "temps": "Ses premiers jours à Médine",
+   "resume": "Il construit la mosquée de ses propres mains avec ses Compagnons, et chante avec eux.",
+   "lecon": "Un chef travaille avec les gens de ses propres mains, et allège leur fatigue par une bonne parole.",
+   "suite": "Dans la mosquée qu’ils ont construite, un homme entre et prie… et il ﷺ lui dit : retourne.",
+   "blocs": [
+    "Le Prophète ﷺ est arrivé à Médine et veut construire une mosquée. Il fait venir les Banou an-Najjar, les propriétaires du terrain, et dit :",
+    {
+     "fr": "Ô Banu An-Najjar ! Proposez-moi le prix de ce terrain clos."
+    },
+    "Ils répondent : Non, par Allah, nous n’en demandons le prix qu’à Allah. On nivelle le sol, et on aligne des troncs de palmiers comme mur du côté de la qibla. Les Compagnons transportent les pierres en chantant… et tu regardes : le Prophète ﷺ est là avec eux, il porte les pierres et dit :",
+    {
+     "fr": "Il n'y a de bien que dans l'au-delà. Ô Allah ! Pardonne aux Ansars et aux émigrants."
+    }
+   ]
+  },
+  "irji-fa-salli": {
+   "titre": "« Retourne prier »",
+   "lieu": "La mosquée, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Un homme prie trop vite, et il lui apprend avec patience, trois fois.",
+   "lecon": "Il enseigne avec patience, laisse celui qui apprend essayer, puis explique étape par étape.",
+   "suite": "Puis un homme vient avec une grande question : quand viendra le Jour dernier ? Et la réponse rend tout le monde heureux.",
+   "blocs": [
+    "Un homme entre dans la mosquée, prie très vite, puis vient saluer le Prophète ﷺ. Il lui rend le salut et lui dit :",
+    {
+     "fr": "Retourne prier, car tu n’as pas prié."
+    },
+    "L’homme repart et prie de la même façon. Puis il revient, et il lui dit la même chose… trois fois. L’homme dit :",
+    {
+     "qui": "L’homme",
+     "fr": "Par Celui qui t’a envoyé avec la vérité, je ne peux pas prier mieux que cela. Apprends-moi donc comment prier."
+    },
+    "Et il ﷺ lui apprend calmement :",
+    {
+     "fr": "Quand tu te lèves pour prier, dis le Takbir, puis récite du Coran ce que tu sais par cœur, puis incline-toi jusqu’à être à l’aise. Ensuite, relève-toi et tiens-toi droit, puis prosterne-toi jusqu’à être à l’aise pendant la prosternation, puis assieds-toi calmement jusqu’à être à l’aise (ne te précipite pas) et fais de même dans toutes tes prières."
+    }
+   ]
+  },
+  "anta-maa-man-ahbabta": {
+   "titre": "« Tu seras avec ceux que tu aimes »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Un homme l’interroge sur le Jour dernier, et sa réponse remplit de joie les Compagnons.",
+   "lecon": "Aimer sincèrement le Prophète ﷺ te réunit avec lui. C’est ce que tu fais en lisant ces scènes.",
+   "suite": "Dans un coin de la mosquée dort un jeune homme sans maison… et il voit en rêve quelque chose d’effrayant.",
+   "blocs": [
+    "Un homme demande au Prophète ﷺ : Quand viendra l’Heure ? Il lui répond :",
+    {
+     "fr": "Qu’as-tu préparé pour elle ?"
+    },
+    "L’homme dit : Rien, sauf que j’aime Allah et Son Messager. Il ﷺ dit :",
+    {
+     "fr": "Tu seras avec ceux que tu aimes."
+    },
+    "Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Nous n’avons jamais été aussi heureux qu’en entendant cette parole du Prophète"
+    }
+   ]
+  },
+  "nima-ar-rajul": {
+   "titre": "« Abdallah est un homme bien »",
+   "lieu": "La mosquée, Médine",
+   "temps": "La nuit",
+   "resume": "Un jeune homme dort dans la mosquée et fait un rêve, puis reçoit le plus bel encouragement.",
+   "lecon": "Il encourage les jeunes avec une bonne parole : il félicite d’abord, puis montre ce qui est encore mieux.",
+   "suite": "Un autre jour, il demande à Ibn Mas’oud de lui réciter le Coran… et ses yeux se remplissent de larmes.",
+   "blocs": [
+    "Abdallah ibn Omar est un tout jeune homme qui dort dans la mosquée, car il n’a pas encore de maison. Il aimerait faire un rêve pour le raconter au Prophète ﷺ. Une nuit, il rêve que deux anges l’emmènent vers le Feu, puis un autre ange le rencontre et lui dit de ne pas avoir peur. Il raconte le rêve à sa sœur Hafsa, qui le raconte au Prophète ﷺ, et il dit :",
+    {
+     "fr": "‘Abdullah est un homme bien. J’aimerais qu’il prie le Tahajjud."
+    },
+    "Son fils Salim dit :",
+    {
+     "qui": "Salim ibn Abdallah",
+     "fr": "Après cela, ‘Abdullah (c’est-à-dire le père de Salim) dormait très peu la nuit"
+    }
+   ]
+  },
+  "hasbuka-al-an": {
+   "titre": "« Cela suffit pour l’instant »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il écoute le Coran récité par son Compagnon, et ses yeux se remplissent de larmes.",
+   "lecon": "Il aime entendre le Coran récité par d’autres, et il en est touché jusqu’aux larmes.",
+   "suite": "Deux hommes éternuent dans son assemblée… il répond à l’un et pas à l’autre. Pourquoi ?",
+   "blocs": [
+    "Le Prophète ﷺ dit à Abdallah ibn Mas’oud :",
+    {
+     "fr": "Récite-moi le Coran."
+    },
+    "Ibn Mas’oud s’étonne : Ô Messager d’Allah, je te réciterais le Coran alors qu’il t’a été révélé ? Il dit :",
+    {
+     "fr": "Oui."
+    },
+    "Alors il récite la sourate an-Nissa, jusqu’à arriver à ce verset :",
+    {
+     "verset": true
+    },
+    "Il ﷺ dit :",
+    {
+     "fr": "Cela suffit pour l’instant."
+    },
+    "Ibn Mas’oud dit :",
+    {
+     "qui": "Abdallah ibn Mas’oud",
+     "fr": "Je l’ai regardé et j’ai vu que ses yeux débordaient de larmes"
+    }
+   ]
+  },
+  "al-atsa": {
+   "titre": "Deux hommes éternuent",
+   "lieu": "L’assemblée du Prophète, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il bénit l’un et pas l’autre… à cause d’un seul mot.",
+   "lecon": "Quand tu éternues, dis : Al-hamdou lillah (louange à Allah), pour qu’on te réponde : Qu’Allah te fasse miséricorde.",
+   "suite": "Il ﷺ rentre chez lui. Que fait le Messager d’Allah dans sa maison ?",
+   "blocs": [
+    "Tu es assis avec le Prophète ﷺ. Deux hommes éternuent. Il dit à l’un d’eux : Qu’Allah te fasse miséricorde, et ne le dit pas à l’autre. Le second lui demande pourquoi, et il répond :",
+    {
+     "fr": "Celui-là a loué Allah en éternuant, alors que l’autre ne l’a pas fait."
+    }
+   ]
+  },
+  "fi-baytihi": {
+   "titre": "Dans sa maison",
+   "lieu": "La maison du Prophète, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il aide sa famille, ne critique jamais un repas, et choisit le plus facile.",
+   "lecon": "Il aide sa famille à la maison, ne critique jamais un repas, et choisit le plus facile tant que ce n’est pas un péché. Commence aujourd’hui par une chose : aide ta famille dans une tâche de la maison.",
+   "suite": "Un jour de fête à Médine. Des chants dans sa maison… et Abou Bakr entre.",
+   "blocs": [
+    "Tu entres dans sa maison à Médine. Une maison modeste : pas de gardes, pas de siège surélevé. On demande à Aïcha : que faisait-il chez lui ? Elle répond :",
+    {
+     "qui": "Aïcha",
+     "fr": "Il s’occupait de sa famille, et quand venait l’heure de la prière, il partait prier."
+    },
+    "On sert le repas. Tu attends de savoir ce qu’il en pense. Abou Hourayra dit :",
+    {
+     "qui": "Abou Hourayra",
+     "fr": "Le Prophète (ﷺ) n'a jamais critiqué un plat (auquel il était invité) : il mangeait s'il aimait, et il laissait s'il n'aimait pas"
+    },
+    "Et Aïcha dit, à propos de tout ce qu’il faisait :",
+    {
+     "qui": "Aïcha",
+     "fr": "Chaque fois que le Messager d'Allah (ﷺ) avait le choix entre deux choses, il choisissait la plus facile tant que ce n'était pas un péché."
+    }
+   ]
+  },
+  "yawm-al-eid": {
+   "titre": "Le jour de l’Aïd",
+   "lieu": "La maison d’Aïcha, puis la mosquée",
+   "temps": "Un jour d’Aïd",
+   "resume": "Il laisse sa famille se réjouir, et reste debout pour Aïcha jusqu’à ce qu’elle en ait assez.",
+   "lecon": "La joie a sa place dans la religion. Il laisse sa famille faire la fête le jour de l’Aïd, et attend patiemment que ce soit eux qui en aient assez, pas lui.",
+   "suite": "Et un jour ordinaire, il dit à Aïcha une phrase qui l’étonne : je sais quand tu es fâchée.",
+   "blocs": [
+    "Un jour d’Aïd à Médine. Chez Aïcha, deux jeunes filles chantent des chants de la bataille de Bou’ath. Il ﷺ entre, s’allonge sur le lit et tourne le visage. Puis Abou Bakr entre, gronde Aïcha et dit :",
+    {
+     "qui": "Abou Bakr",
+     "fr": "Des instruments du diable près du Prophète (ﷺ) ?"
+    },
+    {
+     "fr": "Laisse-les."
+    },
+    "Le jour de l’Aïd, les Abyssins jouent avec des boucliers et des lances. Il demande à Aïcha :",
+    {
+     "fr": "il m’a demandé si je voulais voir le spectacle"
+    },
+    "Elle répond oui. Alors il la place derrière lui, sa joue contre la sienne, et il dit aux joueurs :",
+    {
+     "fr": "Continuez, ô Bani Arfida !"
+    },
+    "Il reste debout longtemps. Quand c’est elle qui en a assez, il dit :",
+    {
+     "fr": "Es-tu satisfaite ?"
+    },
+    "Elle répond oui. Il dit : « Alors va. »"
+   ]
+  },
+  "la-wa-rabbi-muhammad": {
+   "titre": "« Non, par le Seigneur de Mouhammad »",
+   "lieu": "La maison d’Aïcha, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il devine si sa femme est contente ou fâchée à un seul mot.",
+   "lecon": "Il fait attention aux sentiments de sa femme, même dans un petit mot, et lui en parle avec douceur et un sourire. Même dans sa colère, l’amour reste.",
+   "suite": "Malgré tout cet amour, Aïcha était jalouse d’une seule femme… qu’elle n’avait jamais vue.",
+   "blocs": [
+    "Tu es dans la maison d’Aïcha, une petite maison calme. Le Prophète ﷺ parle doucement à sa femme et lui dit :",
+    {
+     "fr": "Je sais quand tu es contente de moi ou fâchée contre moi."
+    },
+    "Aïcha s’étonne et lui demande : Comment le sais-tu ? Il dit :",
+    {
+     "fr": "Quand tu es contente de moi, tu dis : “Non, par le Seigneur de Muhammad”, mais quand tu es fâchée contre moi, tu dis : “Non, par le Seigneur d’Ibrahim.”"
+    },
+    "Et Aïcha avoue :",
+    {
+     "qui": "Aïcha",
+     "fr": "Oui, c’est vrai, mais par Allah, ô Messager d’Allah (ﷺ), je ne fais que laisser de côté ton nom."
+    }
+   ]
+  },
+  "innaha-kanat": {
+   "titre": "« Elle était ceci et cela »",
+   "lieu": "Médine",
+   "temps": "Des années après la mort de Khadija",
+   "resume": "Khadija est morte depuis des années, et il se souvient toujours d’elle et honore ses amies.",
+   "lecon": "La fidélité ne meurt pas avec ceux qu’on aime : il rappelle ses mérites, et honore celles qu’elle aimait.",
+   "suite": "Sur le chemin du retour de Khaybar, tu vois le chef de l’armée s’asseoir par terre… pourquoi ?",
+   "blocs": [
+    "Khadija est morte à La Mecque avant l’Hégire, et les années ont passé. Te voilà maintenant à Médine. Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Je n’ai jamais été jalouse d’aucune des femmes du Prophète (ﷺ) autant que de Khadija, même si je ne l’ai jamais vue"
+    },
+    "Tu le vois ﷺ égorger un mouton, le découper, puis envoyer les morceaux aux amies de Khadija. Un jour, Aïcha lui dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "il n’y avait pas d’autre femme sur terre qu’elle"
+    },
+    "Et il lui répond :",
+    {
+     "fr": "Khadija était telle ou telle, et c’est d’elle que j’ai eu des enfants."
+    }
+   ]
+  },
+  "rukbatuhu": {
+   "titre": "Son genou pour Safiyya",
+   "lieu": "La route de Khaybar à Médine",
+   "temps": "Après la conquête de Khaybar",
+   "resume": "Il s’assoit près de son chameau et offre son genou pour que sa femme puisse monter.",
+   "lecon": "Un grand homme sert sa femme devant tout le monde, et n’y voit rien d’indigne de lui.",
+   "suite": "À la maison, des voix de petites filles qui jouent… puis il entre.",
+   "blocs": [
+    "Tu es avec l’armée, sur le chemin du retour de Khaybar. À Sadd as-Sahba, le Prophète ﷺ épouse Safiyya bint Houyay. On prépare un repas simple de hais sur une petite natte en cuir, et il dit à Anas :",
+    {
+     "fr": "Invite les gens autour de toi."
+    },
+    "C’était son repas de mariage. Puis vous reprenez tous la route de Médine. Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "j’ai vu le Prophète préparer un coussin pour elle avec son manteau derrière lui (sur son chameau). Il s’est ensuite assis à côté de son chameau et a mis son genou pour que Safiya puisse y poser son pied afin de monter"
+    },
+    "Le chef de l’armée, le Messager d’Allah ﷺ, s’assoit par terre pour que sa femme monte en posant le pied sur son genou."
+   ]
+  },
+  "al-banat": {
+   "titre": "Les poupées d’Aïcha",
+   "lieu": "La maison d’Aïcha, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Aïcha joue avec ses amies. Il entre… et les renvoie jouer avec elle.",
+   "lecon": "La maison est aussi un lieu de joie et de jeu. Il n’arrête pas le jeu des enfants : il les y ramène.",
+   "suite": "Il ﷺ passe près d’un petit garçon triste… à cause d’un oiseau.",
+   "blocs": [
+    "Aïcha est toute jeune. Elle joue à la poupée avec ses amies à la maison. Elle dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Je jouais à la poupée en présence du Prophète (ﷺ), et mes amies jouaient aussi avec moi."
+    },
+    "Le Prophète ﷺ entre, et les filles, intimidées, se cachent. Que fait-il ? Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "le Prophète (ﷺ) les appelait pour qu’elles viennent jouer avec moi."
+    },
+    "Il les renvoie vers elle, l’une après l’autre, pour que le jeu reprenne comme avant."
+   ]
+  },
+  "abu-umayr": {
+   "titre": "« Ô Abou Oumayr, qu’a fait le petit oiseau ? »",
+   "lieu": "La maison d’Anas ibn Malik, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il plaisante avec un petit enfant au sujet de son oiseau.",
+   "lecon": "Il plaisante avec un enfant et lui demande des nouvelles de son jouet, et il reste patient avec son serviteur pendant dix ans sans un mot blessant. Le caractère se voit avec les petits, et avec ceux qui nous servent.",
+   "suite": "Il embrasse son petit-fils al-Hassan, et un homme s’étonne : moi, je n’ai jamais embrassé mes enfants !",
+   "blocs": [
+    "Anas ibn Malik est un jeune garçon qui sert le Prophète ﷺ. Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Le Prophète (ﷺ) avait le meilleur caractère de tous. J’avais un frère qui s’appelait Abu `Umar"
+    },
+    "Abou Oumayr est un petit enfant qui a un petit oiseau avec lequel il joue, appelé le noughayr. Tu entres chez eux avec le Prophète ﷺ, et il se tourne vers l’enfant et lui dit :",
+    {
+     "fr": "Ô Abu `Umar ! Qu’a fait Al-Nughair (le rossignol) ?"
+    },
+    "Parfois, l’heure de la prière arrive alors qu’il est chez eux. Il fait balayer et arroser le tapis sous lui, puis il se lève, ils se mettent en rang derrière lui, et il dirige la prière. Et Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "J’ai servi le Prophète (ﷺ) pendant dix ans, et il ne m’a jamais dit “Ouf” (un mot exprimant l’impatience) et ne m’a jamais reproché : « Pourquoi as-tu fait cela ? » ou « Pourquoi ne l’as-tu pas fait ?"
+    }
+   ]
+  },
+  "man-la-yarham": {
+   "titre": "« Celui qui ne fait pas miséricorde ne reçoit pas de miséricorde »",
+   "lieu": "Son assemblée ﷺ, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il embrasse son petit-fils al-Hassan devant tout le monde.",
+   "lecon": "Embrasse tes enfants et serre-les dans tes bras. La tendresse envers les petits n’est pas une faiblesse, et celui qui fait miséricorde reçoit la miséricorde.",
+   "suite": "Et un autre jour… il tient dans ses bras son petit garçon Ibrahim, les yeux pleins de larmes.",
+   "blocs": [
+    "Il embrasse al-Hassan ibn Ali, son petit-fils. Al-Aqra’ ibn Habis at-Tamimi est assis près de lui et dit, étonné :",
+    {
+     "qui": "Al-Aqra’ ibn Habis",
+     "fr": "J'ai dix enfants et je n'en ai jamais embrassé aucun."
+    },
+    "Il ﷺ le regarde, puis dit :",
+    {
+     "fr": "Celui qui n'est pas miséricordieux envers les autres ne recevra pas de miséricorde."
+    }
+   ]
+  },
+  "ibrahim": {
+   "titre": "Des larmes pour Ibrahim",
+   "lieu": "La maison d’Abou Sayf le forgeron, Médine",
+   "temps": "Vers l’an 10 de l’Hégire",
+   "resume": "« Les yeux pleurent, le cœur est triste. »",
+   "lecon": "Pleurer ceux qu’on aime n’est pas un manque de patience. La patience est dans la langue : on ne dit que ce qui plaît à Allah.",
+   "suite": "Une nuit, sa fille Fatima vient demander quelque chose… et il lui apporte mieux encore.",
+   "blocs": [
+    "Ibrahim, son petit garçon, est chez Abou Sayf le forgeron, dont la femme l’allaite. Tu entres avec lui ; il prend Ibrahim, l’embrasse et le respire.",
+    "Plus tard, vous entrez de nouveau, et Ibrahim est en train de rendre son dernier souffle. Tu vois les yeux du Prophète ﷺ se remplir de larmes. Abd ar-Rahman ibn Awf lui dit :",
+    {
+     "qui": "Abd ar-Rahman ibn Awf",
+     "fr": "Ô Messager d’Allah, même toi tu pleures !"
+    },
+    {
+     "fr": "Ô Ibn `Auf, c’est de la miséricorde."
+    },
+    {
+     "fr": "Les yeux pleurent, le cœur est triste, et nous ne disons que ce qui plaît à notre Seigneur. Ô Ibrahim ! Nous sommes vraiment attristés par ta séparation."
+    }
+   ]
+  },
+  "khayr-min-khadim": {
+   "titre": "« Mieux pour vous qu’un serviteur »",
+   "lieu": "La maison d’Ali et Fatima, Médine",
+   "temps": "La nuit",
+   "resume": "Sa fille demande un serviteur, et il vient la nuit avec quelque chose de meilleur.",
+   "lecon": "Il va lui-même voir sa fille, et lui donne une provision qui dure : se souvenir d’Allah avant de dormir.",
+   "suite": "Pendant la prière, tu vois une petite fille devant lui… sa petite-fille.",
+   "blocs": [
+    "Fatima, la fille du Prophète ﷺ, a les mains abîmées par le moulin à main. Elle a appris que des captifs avaient été amenés à son père ; elle est allée lui demander un serviteur, ne l’a pas trouvé, et en a parlé à Aïcha. La nuit, alors qu’Ali et Fatima sont déjà couchés, le Prophète ﷺ entre. Ali veut se lever, et il dit :",
+    {
+     "fr": "Reste à ta place."
+    },
+    "Et il s’assoit entre eux. Ali dit :",
+    {
+     "qui": "Ali ibn Abi Talib",
+     "fr": "Il s’est assis entre nous jusqu’à ce que je sente la fraîcheur de ses pieds sur ma poitrine."
+    },
+    "Puis il leur dit calmement :",
+    {
+     "fr": "Voulez-vous que je vous apprenne quelque chose de meilleur que ce que vous m’avez demandé ? Quand vous allez vous coucher, dites ‘Allahu Akbar’ trente-quatre fois, ‘Subhan Allah’ trente-trois fois et ‘Al hamdu li-llah’ trente-trois fois. C’est mieux pour vous deux qu’un serviteur."
+    }
+   ]
+  },
+  "umama": {
+   "titre": "Il prie en portant Oumama",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il prie avec sa petite-fille dans les bras.",
+   "lecon": "La prière n’empêche pas la tendresse envers les petits. Un enfant n’est pas un obstacle à l’adoration.",
+   "suite": "Puis on lui offre un beau vêtement neuf. À qui va-t-il le donner ?",
+   "blocs": [
+    "Oumama est une petite fille, la fille de Zaynab, la fille du Messager d’Allah ﷺ. Tu regardes, et tu vois le Prophète ﷺ debout en prière, en train de la porter. Abou Qatada al-Ansari dit :",
+    {
+     "qui": "Abou Qatada al-Ansari",
+     "fr": "Quand il se prosternait, il la posait par terre, et quand il se relevait, il la portait sur son cou"
+    },
+    "Il la pose doucement chaque fois qu’il se prosterne, puis la reprend chaque fois qu’il se relève. Il n’éloigne pas l’enfant, et il ne quitte pas la prière."
+   ]
+  },
+  "ya-umma-khalid": {
+   "titre": "« Ô Oumm Khalid, c’est sana ! »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Un beau vêtement neuf : il choisit une petite fille pour le porter et l’habille de ses propres mains.",
+   "lecon": "Il fait plaisir aux petits, leur réserve les belles choses, et leur parle dans leur langue.",
+   "suite": "Et un enfant de cinq ans se souvient toute sa vie d’un jet d’eau.",
+   "blocs": [
+    "On offre des vêtements au Prophète ﷺ, et parmi eux un beau vêtement noir avec des motifs colorés. Il demande à ceux qui l’entourent :",
+    {
+     "fr": "À qui suggérez-vous que nous offrions cette khamisa ?"
+    },
+    "Tout le monde se tait. Alors il dit :",
+    {
+     "fr": "Amenez-moi Um Khalid."
+    },
+    "Oumm Khalid est une petite fille, née en Abyssinie. Il l’habille de ses propres mains et dit deux fois :",
+    {
+     "fr": "Que tu vives assez longtemps pour user de nombreux habits."
+    },
+    "C’est-à-dire : porte-le longtemps, jusqu’à ce qu’il s’use. Puis il regarde les motifs du vêtement, les montre de la main, et lui parle avec un mot de la langue d’Abyssinie qu’elle connaît :",
+    {
+     "fr": "Ô Um Khalid ! Ceci est Sana !"
+    },
+    "« Sana », dans la langue d’Abyssinie, veut dire : beau."
+   ]
+  },
+  "majja": {
+   "titre": "Un jet d’eau",
+   "lieu": "La maison de Mahmoud ibn ar-Rabi’, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Un enfant de cinq ans se souvient toute sa vie d’un petit jeu.",
+   "lecon": "Un petit jeu avec un enfant peut rester dans son cœur toute sa vie.",
+   "suite": "On lui amène un nouveau-né qui n’a encore rien mangé… avec quelques dattes.",
+   "blocs": [
+    "Mahmoud ibn ar-Rabi’ est un petit garçon de cinq ans. Le Prophète ﷺ vient chez eux, prend dans sa bouche un peu d’eau d’un seau et la lui projette sur le visage pour jouer. Mahmoud grandit et dit :",
+    {
+     "qui": "Mahmoud ibn ar-Rabi’",
+     "fr": "Quand j’étais un garçon de cinq ans, je me souviens que le Prophète (ﷺ) a pris de l’eau d’un seau (utilisé pour puiser l’eau d’un puits) avec sa bouche et l’a jetée sur mon visage"
+    }
+   ]
+  },
+  "tahnik": {
+   "titre": "Une datte pour le nouveau-né",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il mâche une datte, la met dans la bouche d’un nouveau-né, et lui donne un nom.",
+   "lecon": "Il accueille le nouveau-né avec la bénédiction et un beau nom. On lui amène les enfants dès leur premier jour.",
+   "suite": "Et le petit al-Hassan prend une datte et la met dans sa bouche… et son grand-père lui dit : kikh, kikh !",
+   "blocs": [
+    "Anas porte son petit frère nouveau-né au Prophète ﷺ, avec quelques dattes envoyées par leur mère, Oumm Soulaym. Le Prophète ﷺ prend le bébé et demande :",
+    {
+     "fr": "a demandé s'il y avait quelque chose avec lui"
+    },
+    "On lui répond : Oui, quelques dattes. Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Le Prophète a pris une datte, l'a mâchée, en a sorti un peu de sa bouche, l'a mise dans la bouche de l'enfant, a fait le Tahnik avec, et l'a nommé 'Abdullah"
+    }
+   ]
+  },
+  "kikh-kikh": {
+   "titre": "« Kikh, kikh ! »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Son petit-fils mange une datte de l’aumône, et il la lui retire doucement de la bouche.",
+   "lecon": "Il apprend à l’enfant, dès son plus jeune âge, ce qui est permis et ce qui ne l’est pas, avec un mot qu’il comprend.",
+   "suite": "Il ﷺ quitte les maisons pour les rues. Une femme lui apporte un cadeau qu’elle a fait de ses mains.",
+   "blocs": [
+    "Les dattes de l’aumône sont rassemblées pour être données aux pauvres. Le petit al-Hassan ibn Ali en prend une et la met dans sa bouche. Le Prophète ﷺ dit :",
+    {
+     "fr": "Recrache-la."
+    },
+    "Pour qu’il la recrache. Puis il lui dit :",
+    {
+     "fr": "Ne sais-tu pas que nous ne mangeons pas ce qui est donné en aumône ?"
+    }
+   ]
+  },
+  "al-burda": {
+   "titre": "Le manteau",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il donne ce dont il a lui-même besoin, car il ne refuse jamais rien à qui demande.",
+   "lecon": "Il donne même ce dont il a besoin. La générosité, ce n’est pas seulement donner ce qu’on a en trop.",
+   "suite": "Il ﷺ marche en silence jusqu’au marché… puis il appelle : où est le petit ?",
+   "blocs": [
+    "Une femme apporte un manteau tissé et dit : Je l’ai tissé de mes mains, et je te l’apporte pour que tu le portes. Il ﷺ le prend, alors qu’il en a besoin, et sort vers vous en le portant comme pagne. Un homme le trouve beau et dit :",
+    {
+     "qui": "Un homme parmi les gens",
+     "fr": "Peux-tu me la donner ? Comme elle est belle !"
+    },
+    "Il le lui donne. Et les gens reprochent à l’homme :",
+    {
+     "qui": "Les gens",
+     "fr": "Tu n’as pas bien fait, car le Prophète (ﷺ) en a besoin et tu lui demandes alors que tu sais qu’il ne refuse jamais une demande."
+    },
+    "L’homme explique qu’il ne l’a pas demandé pour le porter :",
+    {
+     "qui": "L’homme",
+     "fr": "Par Allah, je ne l’ai pas demandée pour la porter, mais pour en faire mon linceul."
+    },
+    "Sahl dit : et ce fut son linceul. Et Jabir ibn Abdallah dit :",
+    {
+     "qui": "Jabir ibn Abdallah",
+     "fr": "Jamais le Prophète (ﷺ) n’a refusé de donner quelque chose quand on lui demandait"
+    }
+   ]
+  },
+  "fi-as-souq": {
+   "titre": "Au marché des Banou Qaynouqa’",
+   "lieu": "Le marché des Banou Qaynouqa’, Médine",
+   "temps": "En pleine journée",
+   "resume": "Il marche jusqu’au marché, puis s’assoit près de la maison de Fatima et appelle son petit-fils.",
+   "lecon": "Même très occupé, il trouve le temps de serrer un enfant dans ses bras et de prier pour lui devant tout le monde.",
+   "suite": "En chemin, un homme le tire violemment par son manteau. Que va-t-il faire ?",
+   "blocs": [
+    "Tu marches avec Abou Hourayra derrière le Prophète ﷺ, en pleine journée. Il ne parle pas, et personne ne lui parle, jusqu’au marché des Banou Qaynouqa’. Puis il s’assoit dans la cour de la maison de Fatima et appelle le petit al-Hassan :",
+    {
+     "fr": "a demandé après le petit garçon (son petit-fils Al-Hasan)"
+    },
+    "(« Louka’ » veut dire ici : le petit.) Sa maman le garde un moment à l’intérieur ; Abou Hourayra pense qu’elle lui met un collier ou qu’elle le lave. Puis :",
+    {
+     "qui": "Abou Hourayra",
+     "fr": "le garçon est sorti en courant et le Prophète (ﷺ) l’a pris dans ses bras, l’a embrassé"
+    },
+    "Et le Prophète ﷺ dit en le serrant contre lui :",
+    {
+     "fr": "Ô Allah ! Aime-le, et aime ceux qui l’aiment."
+    }
+   ]
+  },
+  "mur-li": {
+   "titre": "« Donne-moi une part des biens d'Allah »",
+   "lieu": "Une rue de Médine",
+   "temps": "Les années de Médine",
+   "resume": "Un bédouin le tire brutalement ; il se retourne, rit et lui donne.",
+   "lecon": "Il répond à la brutalité par un sourire et par un don. La douceur est plus forte que la colère.",
+   "suite": "Un convoi funèbre passe… et il ﷺ se lève. On lui dit : c'est un juif.",
+   "blocs": [
+    "Tu marches avec Anas à côté du Prophète ﷺ, qui porte un manteau de Najran à la bordure épaisse. Soudain, un bédouin le rattrape et tire très fort sur son manteau. Anas raconte :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "j’ai vu la marque de la bordure sur l’épaule du Messager d’Allah (ﷺ) à cause de cette traction"
+    },
+    "Puis le bédouin dit :",
+    {
+     "qui": "Le bédouin",
+     "fr": "Ô Muhammad ! Donne-moi une part des biens d’Allah que tu possèdes."
+    },
+    "Tu t'attends à ce qu'il se fâche. Mais il ﷺ se retourne vers lui, rit, puis ordonne qu'on lui donne quelque chose."
+   ]
+  },
+  "alaysat-nafsan": {
+   "titre": "« N'est-ce pas une âme ? »",
+   "lieu": "Une rue de Médine",
+   "temps": "Les années de Médine",
+   "resume": "Le convoi funèbre d'un juif passe, et il se lève pour lui.",
+   "lecon": "Chaque être humain mérite le respect. Le respect ne dépend pas de la religion.",
+   "suite": "Près d'une tombe, une femme pleure très fort… il lui dit un mot, et elle lui répond avec colère.",
+   "blocs": [
+    "Tu es assis avec lui ﷺ. Un convoi funèbre passe devant vous, et le Prophète ﷺ se lève. On lui dit : c'est le convoi d'un juif. Il dit :",
+    {
+     "fr": "N’est-ce pas un être vivant (une âme) ?"
+    }
+   ]
+  },
+  "as-sadma-al-ula": {
+   "titre": "« Au premier choc »",
+   "lieu": "Le cimetière, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Une femme pleure près d'une tombe, sans savoir qui lui parle.",
+   "lecon": "Il ne se fâche pas contre celle qui lui a mal parlé dans son malheur. Et la vraie patience, c'est au tout premier instant.",
+   "suite": "Au marché, entre vendeurs et acheteurs, il a un mot pour chaque commerçant.",
+   "blocs": [
+    "Le Prophète ﷺ passe près d'une femme qui pleure à côté d'une tombe. Il lui dit :",
+    {
+     "fr": "Il lui a dit de craindre Allah et d’être patiente"
+    },
+    "Elle lui répond, sans savoir qui il est :",
+    {
+     "qui": "La femme",
+     "fr": "Va-t’en, tu n’as pas été touché par un malheur comme le mien."
+    },
+    "Il ﷺ continue son chemin, sans colère. Puis on dit à la femme : c'était le Prophète ﷺ ! Elle vient à sa porte, et n'y trouve aucun garde. Elle dit : je ne t'avais pas reconnu. Il dit :",
+    {
+     "fr": "La vraie patience, c’est au premier choc du malheur."
+    }
+   ]
+  },
+  "rajulan-samhan": {
+   "titre": "« Qu'Allah fasse miséricorde à l'homme indulgent »",
+   "lieu": "Le marché de Médine",
+   "temps": "Les années de Médine",
+   "resume": "Pour acheter et vendre : l'indulgence et l'honnêteté.",
+   "lecon": "Le commerçant honnête et facile est béni. Le mensonge dans le commerce efface la bénédiction.",
+   "suite": "Mais à quoi ressemblait-il quand il marchait parmi les gens ?",
+   "blocs": [
+    "Le marché est plein de monde : vendeurs et acheteurs, voix et marchandages. Le Prophète ﷺ dit :",
+    {
+     "fr": "Qu’Allah fasse miséricorde à celui qui est indulgent dans ses achats, ses ventes et quand il réclame son argent"
+    },
+    "Et il dit :",
+    {
+     "fr": "si les deux disent la vérité et décrivent les défauts et les qualités de la marchandise, ils seront bénis dans leur transaction. Mais s’ils mentent ou cachent quelque chose, la bénédiction de leur transaction sera perdue"
+    }
+   ]
+  },
+  "sifatuhu": {
+   "titre": "À quoi ressemblait-il ﷺ ?",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Al-Bara te le décrit tel qu'il l'a vu.",
+   "lecon": "Allah lui a donné à la fois une belle apparence et un beau caractère.",
+   "suite": "Et comment était son visage quand il te rencontrait ?",
+   "blocs": [
+    "Nous ne le dessinons pas ﷺ, mais ses compagnons l'ont décrit avec leurs mots. Al-Bara ibn Azib dit :",
+    {
+     "qui": "Al-Bara ibn Azib",
+     "fr": "Le Messager d’Allah (ﷺ) était le plus beau de tous les gens et avait la meilleure apparence. Il n’était ni très grand ni petit"
+    },
+    "Et il dit aussi :",
+    {
+     "qui": "Al-Bara ibn Azib",
+     "fr": "Le Prophète (ﷺ) avait une taille moyenne et des épaules larges. Ses cheveux atteignaient ses lobes d’oreilles. Un jour, je l’ai vu porter un manteau rouge et je n’ai jamais vu quelqu’un de plus beau que lui"
+    }
+   ]
+  },
+  "tabassum": {
+   "titre": "Son sourire ﷺ",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il ne riait pas aux éclats : il souriait. Et il n'a jamais rencontré Jarir sans sourire.",
+   "lecon": "Sourire aux gens fait partie de son caractère ﷺ. Souris à ceux que tu rencontres.",
+   "suite": "Et si tu lui tendais la main pour le saluer ? Anas te dit ce que tu sentirais.",
+   "blocs": [
+    "Comment riait-il ? Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Je n’ai jamais vu le Prophète (ﷺ) rire au point de voir son palais, mais il souriait toujours simplement"
+    },
+    "Et Jarir ibn Abdallah dit :",
+    {
+     "qui": "Jarir ibn Abdallah",
+     "fr": "Le Messager d’Allah (ﷺ) ne s’est jamais caché de moi depuis que je suis devenu musulman, et chaque fois qu’il me voyait, il m’accueillait avec un sourire"
+    },
+    "Jarir lui confie qu'il n'arrive pas à bien tenir sur un cheval. Alors il ﷺ lui tape la poitrine de sa main et dit :",
+    {
+     "fr": "Ô Allah ! Rends-le ferme et fais de lui un guide, bien guidé."
+    }
+   ]
+  },
+  "kaffuhu": {
+   "titre": "Sa main et son parfum",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Anas, son serviteur, te décrit sa main et son parfum.",
+   "lecon": "Il ﷺ était propre et sentait bon, il avait la main douce, et il était le plus généreux des hommes.",
+   "suite": "Et il était le plus pudique des hommes… plus qu'une jeune fille dans sa maison.",
+   "blocs": [
+    "Tu lui tends la main pour le saluer. Anas, qui l'a servi pendant des années, dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Je n'ai jamais touché de la soie ni du dibaj (soie épaisse) plus doux que la paume du Prophète (ﷺ), et je n'ai jamais senti de parfum plus agréable que la sueur du Prophète"
+    },
+    "Et Ibn Abbas parle de sa générosité :",
+    {
+     "qui": "Ibn Abbas",
+     "fr": "Le Messager d’Allah (ﷺ) était la personne la plus généreuse, et il atteignait le sommet de la générosité pendant le mois de Ramadan, quand Gabriel venait le rencontrer"
+    },
+    {
+     "qui": "Ibn Abbas",
+     "fr": "Le Messager d’Allah (ﷺ) était plus généreux que le vent fort et irrésistible, toujours prêt et rapide à faire des actes de charité"
+    }
+   ]
+  },
+  "hayaa": {
+   "titre": "Le plus pudique des hommes",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Sa pudeur ﷺ était comme celle d'une jeune fille dans sa maison.",
+   "lecon": "La pudeur est une belle qualité, et il en avait plus que tout le monde.",
+   "suite": "Une petite servante, parmi les plus faibles de Médine, le prend par la main… pour aller où ?",
+   "blocs": [
+    "Abou Saïd al-Khoudri dit :",
+    {
+     "qui": "Abou Saïd al-Khoudri",
+     "fr": "Le Prophète ﷺ était plus pudique qu’une jeune vierge dans sa chambre"
+    },
+    "Il n'élève pas la voix, et ne dit jamais à quelqu'un en face ce qui pourrait le blesser."
+   ]
+  },
+  "al-ama": {
+   "titre": "Elle le prend par la main",
+   "lieu": "Les rues de Médine",
+   "temps": "Les années de Médine",
+   "resume": "Une petite servante le prend par la main, et il va avec elle où elle veut.",
+   "lecon": "Il ﷺ n'était jamais loin des faibles : une servante le prend par la main, et il salue les enfants.",
+   "suite": "Et si tu t'asseyais avec lui pour l'écouter, comment parlait-il ?",
+   "blocs": [
+    "Tu marches dans les rues de Médine. Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "N'importe quelle servante de Médine pouvait prendre la main du Messager d'Allah (ﷺ) et l'emmener où elle voulait"
+    },
+    "La personne la plus faible de Médine le prend par la main, et il marche avec elle pour l'aider dans ce dont elle a besoin. Et vous passez devant des enfants qui jouent. Des années plus tard, Anas passe devant des enfants, les salue et dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Le Prophète ﷺ faisait ainsi."
+    }
+   ]
+  },
+  "ahsanukum-akhlaqan": {
+   "titre": "« Les meilleurs d'entre vous par le caractère »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il parle calmement ; on pourrait compter ses mots.",
+   "lecon": "Parler calmement et clairement, sans aucun mot laid, fait partie des plus belles manières.",
+   "suite": "Un jour, Abou Dharr se fâche et dit un mot blessant… et le Prophète ﷺ l'entend.",
+   "blocs": [
+    "Tu t'assois près de lui ﷺ et tu l'écoutes parler. Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Le Prophète (ﷺ) parlait si clairement que si quelqu'un voulait compter le nombre de ses mots, il le pouvait"
+    },
+    "Des mots clairs, l'un après l'autre, sans jamais se presser. Et Abdallah ibn Amr dit :",
+    {
+     "qui": "Abdallah ibn Amr",
+     "fr": "Le Prophète (ﷺ) n'utilisait jamais de langage grossier, ni ne disait de paroles obscènes"
+    },
+    "Et il disait :",
+    {
+     "fr": "Les meilleurs d'entre vous sont ceux qui ont le meilleur comportement et le meilleur caractère."
+    }
+   ]
+  },
+  "ikhwanukum": {
+   "titre": "« Ce sont vos frères »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Abou Dharr insulte un homme à cause de sa mère, et reçoit une leçon qu'il n'oubliera jamais.",
+   "lecon": "N'insulte jamais quelqu'un à cause de ses origines. Celui qui travaille pour toi est ton frère : nourris-le de ce que tu manges.",
+   "suite": "Et sa miséricorde n'était pas seulement pour les hommes. Écoute l'histoire qu'il raconte d'un chien assoiffé.",
+   "blocs": [
+    "Abou Dharr se dispute avec un homme et l'insulte à cause de sa mère. Le Prophète ﷺ l'entend et lui dit :",
+    {
+     "fr": "Ô Abu Dhar ! As-tu insulté quelqu'un en l'appelant par le nom de sa mère ? Tu as encore des traits de l'ignorance. Vos esclaves sont vos frères et Allah les a placés sous votre responsabilité. Donc, celui qui a un frère sous son autorité doit le nourrir de ce qu'il mange et l'habiller de ce qu'il porte. Ne leur demandez pas des choses au-dessus de leurs capacités et si vous le faites, alors aidez-les"
+    },
+    "Bien des années plus tard, les gens le voient vêtu d'un manteau, et son serviteur porte exactement le même."
+   ]
+  },
+  "kabid-ratba": {
+   "titre": "Le chien assoiffé et la chatte",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il raconte à ses compagnons l'histoire d'un homme qui a donné à boire à un chien, et d'une femme qui a enfermé une chatte.",
+   "lecon": "La miséricorde touche aussi les animaux. Un peu d'eau donnée à un chien assoiffé peut valoir le pardon d'Allah.",
+   "suite": "Il avait une chamelle que rien ne pouvait dépasser… jusqu'au jour où.",
+   "blocs": [
+    "Tu es assis avec les compagnons, et le Prophète ﷺ vous raconte une histoire :",
+    {
+     "fr": "Un homme marchait sur une route lorsqu’il eut très soif. Il trouva alors un puits, y descendit, but de son eau puis ressortit. Il vit alors un chien haletant qui léchait la terre à cause de sa grande soif."
+    },
+    "L'homme se dit : ce chien a aussi soif que moi tout à l'heure. Il redescend dans le puits, remplit sa chaussure d'eau, la tient dans sa bouche en remontant, et donne à boire au chien.",
+    {
+     "fr": "Allah l’a remercié pour cette action et lui a pardonné."
+    },
+    "Les compagnons s'étonnent : ô Messager d'Allah, sommes-nous récompensés même pour les animaux ? Il dit :",
+    {
+     "fr": "il y a une récompense pour toute créature vivante."
+    },
+    "Et il parle d'une autre femme :",
+    {
+     "fr": "Une femme a été punie à cause d’un chat qu’elle avait enfermé jusqu’à sa mort."
+    }
+   ]
+  },
+  "al-adba": {
+   "titre": "Sa chamelle al-Adba",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Personne ne dépasse sa chamelle… jusqu'au jour où un bédouin y arrive.",
+   "lecon": "Rien ne reste au sommet pour toujours. Rester humble quand on perd fait partie de son caractère ﷺ.",
+   "suite": "Il sort rendre visite à ses compagnons chez eux. Première maison : celle d'Anas.",
+   "blocs": [
+    "Le Prophète ﷺ a une chamelle qui s'appelle al-Adba. Rien ne peut la dépasser. Un bédouin arrive sur un jeune chameau, fait la course avec elle… et gagne ! Les musulmans sont tristes. Il dit calmement :",
+    {
+     "fr": "C’est la loi d’Allah : Il rabaisse tout ce qui s’élève trop haut dans ce monde."
+    }
+   ]
+  },
+  "umm-sulaym": {
+   "titre": "Chez Oumm Soulaym",
+   "lieu": "La maison d'Oumm Soulaym, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il rend visite à la famille d'Anas, son jeune serviteur, et fait pour lui une prière qui change sa vie.",
+   "lecon": "Une visite apporte la bénédiction : il prie dans la maison et demande le bien pour la famille. La prière faite pour un enfant le suit pendant des années.",
+   "suite": "Dans une autre maison, un garçon malade… et le Prophète ﷺ entre le voir.",
+   "blocs": [
+    "Le Prophète ﷺ rend visite à Oumm Soulaym, la mère d'Anas. Elle lui offre des dattes et du beurre. Il dit :",
+    {
+     "fr": "Remets le beurre et les dattes dans leurs récipients respectifs car je jeûne."
+    },
+    "Puis il se met dans un coin de la maison et prie, et il demande le bien pour Oumm Soulaym et sa famille. Elle dit : ô Messager d'Allah, j'ai une demande particulière : ton serviteur Anas. Alors il ne laisse aucun bien de ce monde ni de l'au-delà sans le demander pour lui, et il dit :",
+    {
+     "fr": "Ô Allah ! Donne-lui (c'est-à-dire à Anas) des biens et des enfants et bénis-le."
+    },
+    "Des années plus tard, Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "je suis l'un des plus riches parmi les Ansar"
+    }
+   ]
+  },
+  "al-ghulam": {
+   "titre": "Au chevet du garçon malade",
+   "lieu": "La maison d'un garçon juif, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il rend visite à son jeune serviteur juif tombé malade.",
+   "lecon": "Il rend visite à son serviteur malade, même s'il est d'une autre religion. La visite elle-même est une miséricorde.",
+   "suite": "Il rend visite à un bédouin fiévreux et lui dit un mot gentil… et le bédouin le lui renvoie !",
+   "blocs": [
+    "Un garçon juif servait le Prophète ﷺ, et il tombe malade. Le Prophète va lui rendre visite, et tu l'accompagnes. Il s'assoit près de sa tête et lui dit :",
+    {
+     "fr": "l’invita à embrasser l’islam"
+    },
+    "Le garçon regarde son père, assis près de lui. Son père lui dit :",
+    {
+     "qui": "Le père du garçon",
+     "fr": "ce dernier lui dit d’obéir à Abul-Qasim"
+    },
+    "Le garçon embrasse l'islam. Le Prophète ﷺ sort en disant :",
+    {
+     "fr": "Louange à Allah qui a sauvé ce garçon du Feu de l’Enfer."
+    }
+   ]
+  },
+  "la-bas-tahur": {
+   "titre": "« Aucun mal ne t'arrivera »",
+   "lieu": "La maison d'un bédouin malade",
+   "temps": "Les années de Médine",
+   "resume": "Il rend visite à un bédouin fiévreux et lui donne des mots d'espoir.",
+   "lecon": "On rend visite au malade avec un mot gentil et de l'espoir. Et les mots que l'on dit sur soi-même comptent.",
+   "suite": "À La Mecque, son compagnon Saad est malade et croit qu'il va mourir.",
+   "blocs": [
+    "Le Prophète ﷺ entre rendre visite à un bédouin malade. Chaque fois qu'il rendait visite à un malade, il lui disait :",
+    {
+     "fr": "Aucun mal ne t’arrivera ! Qu’Allah te guérisse !"
+    },
+    "Mais le bédouin est fatigué et a perdu espoir. Il répond :",
+    {
+     "qui": "Le bédouin",
+     "fr": "Non, c’est une fièvre qui brûle dans le corps d’un vieil homme et qui le mènera à la tombe."
+    },
+    "Le Prophète ﷺ dit :",
+    {
+     "fr": "Oui, alors qu’il en soit ainsi, comme tu le dis."
+    },
+    "Comme s'il disait : si tu refuses tout autre chose, alors qu'il en soit comme tu l'as dit."
+   ]
+  },
+  "ishfi-saadan": {
+   "titre": "« Ô Allah, guéris Saad »",
+   "lieu": "La Mecque",
+   "temps": "Le pèlerinage d'adieu",
+   "resume": "Il pose la main sur le front de son compagnon malade et prie pour lui.",
+   "lecon": "Rendre visite au malade : un conseil sincère, une main posée sur lui, et une prière.",
+   "suite": "Jabir est si malade qu'il ne sait plus rien de ce qui l'entoure… et il se réveille sous quelques gouttes d'eau.",
+   "blocs": [
+    "Saad ibn Abi Waqqas est très malade à La Mecque. Le Prophète ﷺ vient lui rendre visite. Saad lui demande : puis-je donner presque tous mes biens ? Il n'a qu'une seule fille. Le Prophète dit : non. La moitié ? Non. Alors Saad dit : un tiers ? Le Prophète ﷺ dit :",
+    {
+     "fr": "Un tiers, c’est bien, mais même un tiers, c’est beaucoup."
+    },
+    "Puis il pose la main sur le front de Saad, la passe sur son visage et sur son ventre, et dit :",
+    {
+     "fr": "Ô Allah ! Guéris Sa`d et complète son émigration."
+    },
+    "Et Saad dit, bien des années plus tard :",
+    {
+     "qui": "Saad ibn Abi Waqqas",
+     "fr": "Je ressens encore comme le froid de sa main sur mon foie depuis ce jour"
+    }
+   ]
+  },
+  "subba-alayya": {
+   "titre": "« Il a versé sur moi l'eau de ses ablutions »",
+   "lieu": "La maison de Jabir, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Jabir est malade et inconscient. Le Prophète fait ses ablutions et verse l'eau sur lui.",
+   "lecon": "Rendre visite au malade même quand il ne sait plus qui est autour de lui. La visite est une miséricorde, même si le malade ne te voit pas.",
+   "suite": "Une femme malade vient lui demander de prier pour elle… et il lui donne un choix difficile.",
+   "blocs": [
+    "Jabir ibn Abdallah est très malade et ne sait plus ce qui se passe autour de lui. Le Prophète ﷺ vient lui rendre visite. Jabir dit :",
+    {
+     "qui": "Jabir ibn Abdallah",
+     "fr": "Il fit ses ablutions et aspergea le reste de l’eau sur moi. Je repris connaissance"
+    },
+    "Jabir se réveille et interroge le Prophète ﷺ sur son héritage ; alors les versets sur l'héritage sont révélés."
+   ]
+  },
+  "in-shiti-sabarti": {
+   "titre": "« Si tu veux, sois patiente, et le Paradis est à toi »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Une femme malade lui demande de prier pour elle, et il la laisse choisir.",
+   "lecon": "La patience dans la maladie a une grande récompense. Et il respecte le choix du malade.",
+   "suite": "C'est l'heure du repas. Assieds-toi avec lui autour du plat… un petit enfant est avec vous.",
+   "blocs": [
+    "Une femme noire vient voir le Prophète ﷺ et dit : j'ai des crises d'épilepsie et mon corps se découvre, alors prie Allah pour moi. Il dit :",
+    {
+     "fr": "Si tu veux, sois patiente et tu auras le Paradis ; et si tu veux, je demanderai à Allah de te guérir."
+    },
+    "Elle dit : je serai patiente. Puis elle ajoute : mais mon corps se découvre, alors prie Allah pour que cela n'arrive pas. Et il prie pour elle. Des années plus tard, Ibn Abbas dit à son élève Ata :",
+    {
+     "qui": "Abdallah ibn Abbas",
+     "fr": "Veux-tu que je te montre une femme du Paradis ?"
+    }
+   ]
+  },
+  "sammi-allah": {
+   "titre": "« Mon garçon, dis le nom d'Allah »",
+   "lieu": "Autour d'un plat, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il apprend à son beau-fils les bonnes manières à table, en trois petites phrases.",
+   "lecon": "Il enseigne avec quelques mots doux, sans gronder : au nom d'Allah, de la main droite, et devant toi. C'est ainsi qu'on apprend à un enfant.",
+   "suite": "Un invité affamé arrive… et il n'y a que de l'eau dans ses maisons !",
+   "blocs": [
+    "Ils sont assis autour d'un seul plat. À côté de toi, un petit garçon, Omar ibn Abi Salama, qui grandit chez le Messager d'Allah ﷺ. Sa main se promène partout dans le plat, ici et là. Le Prophète le regarde et dit :",
+    {
+     "fr": "Ô garçon ! Dis le nom d’Allah, mange avec ta main droite et mange ce qui est devant toi dans le plat."
+    },
+    "Et bien des années plus tard, Omar dit :",
+    {
+     "qui": "Omar ibn Abi Salama",
+     "fr": "Depuis ce jour-là, j’ai toujours suivi ces conseils en mangeant"
+    }
+   ]
+  },
+  "dayf": {
+   "titre": "La lampe éteinte",
+   "lieu": "La maison d'un homme des Ansar, Médine",
+   "temps": "La nuit",
+   "resume": "Il n'y a que de l'eau dans ses maisons ; alors un homme des Ansar emmène l'invité chez lui et le nourrit dans le noir.",
+   "lecon": "Les maisons du Prophète ﷺ elles-mêmes étaient parfois sans nourriture. La vraie générosité, c'est de faire passer les autres avant soi quand on est soi-même dans le besoin.",
+   "suite": "Sais-tu combien de temps ses maisons sont restées sans feu pour cuisiner ?",
+   "blocs": [
+    "Un homme affamé vient voir le Prophète ﷺ. Il fait demander dans les maisons de ses épouses, et elles répondent :",
+    {
+     "qui": "Les épouses du Prophète ﷺ",
+     "fr": "elles n’avaient rien sauf de l’eau"
+    },
+    "Alors il dit à ses compagnons :",
+    {
+     "fr": "Qui accueillera cet homme ou l’invitera comme hôte ?"
+    },
+    "Un homme des Ansar se lève : moi. Il l'emmène chez lui et dit à sa femme : reçois bien l'invité du Messager d'Allah ﷺ. Elle répond :",
+    {
+     "qui": "La femme de l'homme des Ansar",
+     "fr": "Nous n’avons que le repas de nos enfants."
+    },
+    "Ils se mettent d'accord : elle endort les enfants, puis se lève comme pour arranger la lampe, et l'éteint. Ils restent assis avec l'invité dans le noir, en faisant semblant de manger, et se couchent le ventre vide. Le matin, le Prophète ﷺ dit à l'homme :",
+    {
+     "fr": "Cette nuit, Allah a souri ou s’est émerveillé de votre action."
+    },
+    "Et Allah révèle à leur sujet :",
+    {
+     "verset": true
+    }
+   ]
+  },
+  "al-aswadan": {
+   "titre": "« Les deux noirs : les dattes et l'eau »",
+   "lieu": "Les maisons du Prophète ﷺ, Médine",
+   "temps": "Deux mois entiers",
+   "resume": "Deux mois sans qu'aucun feu pour cuisiner ne soit allumé dans ses maisons.",
+   "lecon": "Il ﷺ vivait très simplement, et il était content. Et un voisin généreux pense à son voisin.",
+   "suite": "Sur le chemin, Abou Hourayra a si faim qu'il s'attache une pierre sur le ventre… et le Prophète ﷺ passe.",
+   "blocs": [
+    "Ourwa interroge sa tante Aïcha sur la vie du Prophète ﷺ. Elle lui dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Nous voyions le croissant de lune, puis un autre, puis encore un autre, ainsi nous voyions trois croissants en deux mois, et aucun feu (pour cuisiner) n’était allumé dans les maisons du Messager d’Allah (ﷺ)."
+    },
+    "Deux mois sans rien cuire ! Ourwa lui demande : mais alors, de quoi viviez-vous ? Elle dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Les deux choses noires : les dattes et l’eau."
+    },
+    "Et elle raconte que des voisins des Ansar avaient des chamelles. Ils lui offraient un peu de leur lait, et il en donnait à boire à sa famille."
+   ]
+  },
+  "abu-hirr": {
+   "titre": "« Aba Hirr »",
+   "lieu": "Un chemin de Médine, puis la maison du Prophète ﷺ",
+   "temps": "Les années de Médine",
+   "resume": "Un homme affamé est assis au bord du chemin. Le Prophète lit son visage et l'invite.",
+   "lecon": "Il voit la faim sur le visage de son compagnon sans qu'il la demande. Il sert tout le monde avant lui, et boit le dernier.",
+   "suite": "Et lui, comment s'asseyait-il pour manger ?",
+   "blocs": [
+    "Abou Hourayra a très faim, si faim qu'il s'attache une pierre sur le ventre. Il s'assoit au bord du chemin où passent les gens. Il dit :",
+    {
+     "qui": "Abou Hourayra",
+     "fr": "Abu-l-Qasim (le Prophète (ﷺ)) est passé, et il a souri en me voyant, car il savait ce que je ressentais et ce qui se voyait sur mon visage"
+    },
+    "Le Prophète ﷺ lui dit :",
+    {
+     "fr": "Ô Aba Hirr (Abu Huraira) !"
+    },
+    "Et il lui dit : suis-moi. Abou Hourayra le suit jusqu'à la maison. Le Prophète trouve un bol de lait qu'on lui a offert, et dit :",
+    {
+     "fr": "Va appeler les gens de la Suffa."
+    },
+    "Les gens de la Suffa sont des pauvres sans famille et sans argent, qui vivent dans la mosquée. Abou Hourayra est triste : il espérait juste une gorgée ! Mais il obéit. Ils arrivent, et le Prophète ﷺ lui dit : prends-le et donne-le-leur. Il tend le bol à chacun, qui boit jusqu'à n'avoir plus soif, et le bol revient à chaque fois… jusqu'à ce que tous aient bu à leur faim. Alors le Prophète ﷺ prend le bol, le regarde et sourit :",
+    {
+     "fr": "Il ne reste que toi et moi."
+    },
+    {
+     "fr": "Assieds-toi et bois."
+    },
+    "Abou Hourayra boit, et le Prophète ﷺ répète : bois, bois… jusqu'à ce qu'il dise :",
+    {
+     "qui": "Abou Hourayra",
+     "fr": "Non, par Allah qui t’a envoyé avec la vérité, je n’ai plus de place (dans mon ventre)."
+    },
+    "Le Prophète ﷺ prend le bol, loue Allah, prononce Son nom, et boit ce qui reste. Il a été le dernier de tous."
+   ]
+  },
+  "la-akulu-muttakian": {
+   "titre": "« Je ne mange pas accoudé »",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il mange sur une simple nappe, assis avec humilité.",
+   "lecon": "Il mange assis comme un homme humble, de ce qu'il y a, et pas à la table des riches.",
+   "suite": "Un simple tailleur l'invite à manger… et Anas découvre ce qu'il aime.",
+   "blocs": [
+    "Tu es assis près de lui ﷺ à l'heure du repas. Il dit à un homme qui est avec lui :",
+    {
+     "fr": "Je ne prends pas mes repas en étant appuyé."
+    },
+    "Et Anas, qui l'a servi pendant de longues années, dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "le Prophète (ﷺ) n’a jamais pris ses repas dans un grand plateau, il n’a jamais mangé de pain fin bien cuit, et il n’a jamais mangé à une table à manger"
+    },
+    "Pas de petits plats d'accompagnement, pas de pain fin et moelleux, pas de table haute. Ils mangeaient sur une nappe étendue par terre."
+   ]
+  },
+  "ad-dubba": {
+   "titre": "Il cherche les morceaux de courge",
+   "lieu": "La maison d'un tailleur, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il accepte l'invitation d'un simple tailleur, et mange ce qu'il aime.",
+   "lecon": "Il répond à l'invitation d'un homme simple comme à celle d'un grand. Et il a ses plats préférés, comme tout le monde.",
+   "suite": "On lui sert un plat qu'il n'a jamais mangé de sa vie… que fait-il ?",
+   "blocs": [
+    "Un tailleur invite le Prophète ﷺ à un repas qu'il a préparé. Anas l'accompagne. Il dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "je l'ai vu chercher à manger les morceaux de courge sur différents côtés du plat"
+    },
+    "Il cherche la courge avec ses doigts tout autour du plat, parce qu'il l'aime. Et Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Depuis ce jour, j'aime manger la courge."
+    },
+    "Et Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Le Messager d’Allah (ﷺ) aimait les choses sucrées et le miel"
+    }
+   ]
+  },
+  "ad-dabb": {
+   "titre": "« Je n'aime pas ça »",
+   "lieu": "La maison de Maymouna, Médine",
+   "temps": "Les années de Médine",
+   "resume": "Un plat qu'il n'aime pas : il ne le critique pas et ne l'interdit pas.",
+   "lecon": "Un plat que tu n'aimes pas : ne le critique pas, et n'empêche pas les autres d'en manger. Laisse les gens manger ce qu'ils aiment.",
+   "suite": "Et quand il boit de l'eau, regarde bien comment il boit.",
+   "blocs": [
+    "Le Prophète ﷺ entre chez Maymouna avec Khalid ibn al-Walid. On lui sert un lézard (dabb) rôti venu du Najd. Il tend la main vers lui, et une des femmes dit : dites au Messager d'Allah ce que vous lui avez servi. C'est du lézard, ô Messager d'Allah. Il retire sa main. Khalid demande : est-ce interdit, ô Messager d'Allah ? Il dit :",
+    {
+     "fr": "Non, mais on n’en trouve pas dans mon pays, alors je n’aime pas ça."
+    },
+    "Khalid dit :",
+    {
+     "qui": "Khalid ibn al-Walid",
+     "fr": "Alors j’ai tiré le lézard vers moi et je l’ai mangé pendant que le Messager d’Allah (ﷺ) me regardait."
+    }
+   ]
+  },
+  "thalathan": {
+   "titre": "Il boit en trois fois",
+   "lieu": "Médine",
+   "temps": "Les années de Médine",
+   "resume": "Il ne boit pas d'un seul coup, mais en trois respirations.",
+   "lecon": "Il boit calmement, en trois fois. Une petite bonne manière à apprendre aux enfants.",
+   "suite": "Il part en voyage. Écoute ce qu'il dit à chaque montée.",
+   "blocs": [
+    "Tu le vois ﷺ boire de l'eau. Il ne la boit pas d'un seul coup. Anas reprenait son souffle deux ou trois fois en buvant, et il racontait cela du Prophète ﷺ :",
+    {
+     "qui": "Thoumama ibn Abdallah",
+     "fr": "disait que le Prophète faisait trois pauses pour respirer pendant qu’il buvait"
+    },
+    "Il éloigne le récipient de sa bouche, respire, puis boit… trois fois."
+   ]
+  },
+  "ayibun": {
+   "titre": "« Nous revenons, repentants »",
+   "lieu": "Le chemin du retour vers Médine",
+   "temps": "La fin du voyage",
+   "resume": "Il dit « Allahou akbar » à chaque montée, et il ne surprend pas sa famille la nuit.",
+   "lecon": "Le voyage, c'est le souvenir d'Allah et la gratitude ; et on rentre chez soi avec de bonnes manières : ne surprends pas ta famille.",
+   "suite": "Pendant un autre voyage, toute l'armée s'arrête… pour un petit collier.",
+   "blocs": [
+    "Tu es avec la caravane, au retour d'un voyage. Chaque fois que vous montez une hauteur, tu entends le Prophète ﷺ dire trois fois « Allahou akbar », puis :",
+    {
+     "fr": "Nul n’a le droit d’être adoré sauf Allah ; Il est Unique et n’a aucun associé. À Lui appartient la royauté, à Lui reviennent toutes les louanges, et Il est Tout-Puissant. Nous revenons repentants, adorant, prosternés et louant notre Seigneur. Il a tenu Sa promesse, donné la victoire à Son serviteur, et Lui seul a vaincu tous les clans (des non-croyants)"
+    },
+    "Vous approchez de Médine. Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Le Prophète (ﷺ) ne rentrait jamais chez lui la nuit après un voyage. Il revenait soit le matin, soit l’après-midi"
+    },
+    "Le matin ou en fin d'après-midi : pour que la famille ait le temps de se préparer à l'accueillir."
+   ]
+  },
+  "al-iqd": {
+   "titre": "Le collier d'Aïcha",
+   "lieu": "Al-Bayda, sur la route",
+   "temps": "Pendant l'un de ses voyages",
+   "resume": "Toute l'armée s'arrête pour chercher le collier de son épouse.",
+   "lecon": "Il n'a pas jugé que le collier de son épouse était une petite chose. Et de ce moment est venu le tayammoum, une facilité pour tous les musulmans.",
+   "suite": "Au retour d'une expédition, un chameau fatigué traîne à l'arrière de l'armée.",
+   "blocs": [
+    "Tu es en voyage avec le Prophète ﷺ. À al-Bayda, un collier d'Aïcha se casse et se perd. Le Prophète ﷺ s'arrête pour qu'on le cherche, et les gens s'arrêtent avec lui, sans eau. Les gens se plaignent à Abou Bakr, qui vient voir sa fille et la gronde. Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Rien ne m’a empêchée de bouger à cause de la douleur, sauf la position du Messager d’Allah (ﷺ) sur ma cuisse."
+    },
+    "Le Prophète ﷺ dort, la tête sur sa cuisse ; alors elle ne bouge pas, pour ne pas le réveiller. Le matin arrive sans eau, et Allah révèle le verset du tayammoum. Oussayd ibn Houdayr dit :",
+    {
+     "qui": "Oussayd ibn Houdayr",
+     "fr": "Ô famille d’Abu Bakr ! Ce n’est pas la première bénédiction qui vient de vous."
+    },
+    "Puis on fait lever le chameau sur lequel Aïcha était montée… et le collier est dessous !"
+   ]
+  },
+  "jamal-jabir": {
+   "titre": "Le chameau de Jabir",
+   "lieu": "Le chemin du retour d'une expédition",
+   "temps": "En route, puis à Médine",
+   "resume": "Un chameau fatigué reste à la traîne. Le Prophète ﷺ vient vers lui… puis l'achète et le rend.",
+   "lecon": "Il marche à l'arrière de l'armée pour aider celui qui reste en arrière. Et il donne d'une manière qui préserve la dignité de l'autre.",
+   "suite": "Les chameaux pressent le pas avec les femmes, et le conducteur chante pour eux… et il lui dit : doucement !",
+   "blocs": [
+    "Tu es avec l'armée sur la route. Le chameau de Jabir est très fatigué, et Jabir reste seul à l'arrière. Le Prophète ﷺ vient vers lui :",
+    {
+     "fr": "Qu'est-ce qui t'arrive ?"
+    },
+    "Jabir dit : mon chameau est lent et fatigué. Le Prophète ﷺ descend, pousse le chameau avec son bâton, puis lui dit de monter :",
+    {
+     "fr": "m'a dit de monter"
+    },
+    "Le chameau part, si vite que Jabir dit :",
+    {
+     "qui": "Jabir ibn Abdallah",
+     "fr": "il est devenu si rapide que j'ai dû le retenir pour qu'il ne dépasse pas le Messager d'Allah (ﷺ)"
+    },
+    "Il retient son chameau pour qu'il ne passe pas devant le Prophète ﷺ ! Puis le Prophète ﷺ lui demande :",
+    {
+     "fr": "Veux-tu vendre ton chameau ?"
+    },
+    "Il le vend pour une once d'or. À Médine, le Prophète demande à Bilal de lui peser le prix, et Bilal lui donne bon poids. Quand Jabir s'en va, le Prophète le rappelle :",
+    {
+     "fr": "Prends ton chameau ainsi que son prix."
+    }
+   ]
+  },
+  "al-qawarir": {
+   "titre": "« Doucement avec les fragiles récipients »",
+   "lieu": "Sur la route",
+   "temps": "Pendant l'un de ses voyages",
+   "resume": "Il demande à l'homme qui conduit les chameaux des femmes d'y aller doucement avec elles.",
+   "lecon": "La douceur envers les femmes : il les compare à un verre fin qu'on porte avec soin.",
+   "suite": "Ils voyagent la nuit et veulent dormir… et Bilal dit : je vous réveillerai.",
+   "blocs": [
+    "Pendant un voyage, les épouses du Prophète ﷺ sont sur des chameaux, et Oumm Soulaym est avec elles. Anjasha conduit les chameaux en chantant pour eux, ce qui les fait aller plus vite. Le Prophète ﷺ lui dit :",
+    {
+     "fr": "Qu’Allah te fasse miséricorde, ô Anjasha ! Conduis les chameaux doucement, car ils transportent des récipients fragiles !"
+    },
+    "Les récipients fragiles, c'est du verre. C'est comme s'il disait : ces femmes sont comme un verre fin, alors ne les bouscule pas."
+   ]
+  },
+  "ya-bilal": {
+   "titre": "« Ô Bilal, et ta promesse ? »",
+   "lieu": "La route, pendant un voyage",
+   "temps": "La nuit, jusqu'au lever du soleil",
+   "resume": "Bilal promet de les réveiller, et le sommeil l'emporte.",
+   "lecon": "Il ne gronde pas celui qui s'est trompé sans le vouloir. Il est doux avec lui, puis ils rattrapent ensemble ce qui a été manqué.",
+   "suite": "Ils se reposent sous les arbres… et il se réveille avec un bédouin debout près de sa tête, son épée à la main !",
+   "blocs": [
+    "Tu voyages de nuit avec le Prophète ﷺ. Certains disent : si seulement nous nous arrêtions pour dormir, ô Messager d'Allah. Il répond :",
+    {
+     "fr": "J’ai peur que vous dormiez et manquiez la prière (du Fajr)."
+    },
+    "Bilal dit : je vous réveillerai. Ils s'endorment, et Bilal s'adosse à sa chamelle… ses yeux se ferment et il s'endort. Le Prophète ﷺ se réveille alors que le bord du soleil est déjà levé :",
+    {
+     "fr": "Ô Bilal ! Qu’en est-il de ta promesse ?"
+    },
+    "Bilal dit : je n'ai jamais dormi d'un sommeil pareil. Le Prophète ﷺ ne se fâche pas. Il dit :",
+    {
+     "fr": "Allah a pris vos âmes quand Il l’a voulu, et Il les a rendues quand Il l’a voulu. Ô Bilal ! Lève-toi et fais l’Adhan pour la prière."
+    },
+    "Ils font leurs ablutions, et quand le soleil est bien haut, il dirige leur prière."
+   ]
+  },
+  "man-yamnauka": {
+   "titre": "« Qui te protégera de moi ? »",
+   "lieu": "Une vallée pleine d'arbres, sur le chemin du retour du Najd",
+   "temps": "La sieste de midi",
+   "resume": "Un bédouin prend son épée pendant qu'il dort… puis il lui pardonne.",
+   "lecon": "La confiance en Allah chasse la peur. Et pardonner quand on a le dessus est l'une de ses plus belles qualités.",
+   "suite": "Devant les forteresses de Khaybar, il dit une phrase qui empêche toute l'armée de dormir.",
+   "blocs": [
+    "Tu reviens d'une expédition. Il fait très chaud. Les gens se dispersent sous les arbres, le Prophète ﷺ s'installe sous un arbre, y accroche son épée, et tout le monde s'endort. Puis il les appelle, et un bédouin est avec lui. Il dit :",
+    {
+     "fr": "Ce bédouin a sorti mon épée pendant que je dormais et quand je me suis réveillé, j’ai trouvé l’épée nue dans sa main"
+    },
+    "Le bédouin a dit : qui te protégera de moi ? Et le Prophète ﷺ a répondu :",
+    {
+     "fr": "Allah."
+    },
+    "Trois fois. Il ne l'a pas puni, et il s'est assis."
+   ]
+  },
+  "ar-raya": {
+   "titre": "« Demain, je donnerai l'étendard »",
+   "lieu": "Khaybar",
+   "temps": "An 7 de l'Hégire",
+   "resume": "Toute une nuit où chacun espère l'étendard, et il le donne à celui qui a mal aux yeux.",
+   "lecon": "Même dans la guerre, guider passe avant combattre : un seul homme guidé vaut mieux que les trésors de ce monde.",
+   "suite": "Une nuit, un bruit effrayant fait peur à tout Médine… qui sort le premier ?",
+   "blocs": [
+    "Tu es devant les forteresses de Khaybar. Le Prophète ﷺ dit :",
+    {
+     "fr": "Demain, je donnerai l’étendard à un homme sous la direction duquel Allah accordera la victoire (aux musulmans)."
+    },
+    "Tu passes la nuit à te demander : qui va le recevoir ? Le matin arrive, et chacun espère que ce sera lui. Il dit :",
+    {
+     "fr": "Où est ‘Ali bin Abi Talib ?"
+    },
+    "On lui répond : il a mal aux yeux, ô Messager d'Allah. Il dit :",
+    {
+     "fr": "Faites-le venir."
+    },
+    "Ali arrive. Le Prophète ﷺ met un peu de sa salive dans ses yeux et prie pour lui, et il guérit comme s'il n'avait jamais eu mal. Puis il lui donne l'étendard. Ali demande : dois-je les combattre jusqu'à ce qu'ils deviennent comme nous ? Il répond :",
+    {
+     "fr": "Avance vers eux calmement, approche-toi, puis invite-les à l’Islam et informe-les de leurs devoirs envers Allah selon l’Islam, car par Allah, si Allah guide une seule personne par toi, c’est mieux pour toi que des centaines de chameaux rouges."
+    },
+    "Les chameaux rouges : les chameaux les plus précieux qu'avaient les Arabes."
+   ]
+  },
+  "wajadnahu-bahran": {
+   "titre": "« Nous l'avons trouvé comme la mer »",
+   "lieu": "Médine",
+   "temps": "La nuit",
+   "resume": "Un bruit dans la nuit fait peur aux gens, et il y arrive avant eux.",
+   "lecon": "Le courageux passe devant les autres quand ils ont peur, et il les rassure.",
+   "suite": "La nuit tombe. Les gens dorment… et lui reste debout à prier jusqu'à ce que ses pieds enflent.",
+   "blocs": [
+    "La nuit à Médine. Un bruit effrayant fait peur aux gens. Ils sortent voir ce que c'est… et le Prophète ﷺ est déjà passé devant eux tous, sur un cheval, et il sait déjà ce qui se passe. Anas dit :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Le Prophète (ﷺ) était le meilleur, le plus courageux et le plus généreux de tous."
+    },
+    "Et le Prophète ﷺ dit du cheval qu'il a monté :",
+    {
+     "fr": "Nous avons trouvé ce cheval très rapide."
+    },
+    "En arabe, il a dit : nous l'avons trouvé « une mer », c'est-à-dire rapide comme la mer, qui ne s'arrête jamais."
+   ]
+  },
+  "qiyam": {
+   "titre": "Jusqu'à ce que ses pieds enflent",
+   "lieu": "Sa maison, la nuit",
+   "temps": "Les années de Médine",
+   "resume": "« Ne devrais-je pas être un serviteur reconnaissant ? »",
+   "lecon": "Pour lui, prier, c'est d'abord dire merci. Plus Allah donne, plus on remercie.",
+   "suite": "Et avant de dormir, il dit deux petites phrases.",
+   "blocs": [
+    "La nuit à Médine, et les gens dorment. La lumière se tient debout en prière, longtemps, jusqu'à ce que ses pieds enflent. Quelqu'un lui dit :",
+    {
+     "qui": "Quelqu'un",
+     "fr": "Allah t’a pardonné tes fautes passées et futures."
+    },
+    {
+     "fr": "Ne devrais-je pas être un serviteur reconnaissant envers Allah ?"
+    }
+   ]
+  },
+  "bismika-amut": {
+   "titre": "« En Ton nom je meurs et je vis »",
+   "lieu": "Sa maison, Médine",
+   "temps": "Au coucher et au réveil",
+   "resume": "Des mots avant de dormir, et des mots au réveil.",
+   "lecon": "Il commence sa journée en louant Allah et la termine en se souvenant de Lui. Des mots courts qu'un enfant peut apprendre en un jour.",
+   "suite": "Sur quel lit dormait-il ?",
+   "blocs": [
+    "La nuit tombe. Le Prophète ﷺ va se coucher et dit, avant de dormir :",
+    {
+     "fr": "Bismika amutu wa ahya."
+    },
+    "Et le matin, quand il se lève, il dit :",
+    {
+     "fr": "Al-hamdu li l-lahil-ladhi ahyana ba'da ma amatana wa ilaihin-nushur."
+    }
+   ]
+  },
+  "al-firash": {
+   "titre": "Son lit et son siwak",
+   "lieu": "Sa maison, Médine",
+   "temps": "La nuit",
+   "resume": "Un matelas de cuir rempli de fibres de palmier, et un siwak chaque fois qu'il se lève.",
+   "lecon": "Il ﷺ vivait simplement, et il prenait soin de sa propreté, même la nuit.",
+   "suite": "La nuit, il frappe à la porte de sa fille… pour la réveiller.",
+   "blocs": [
+    "Tu regardes son lit ﷺ. Aïcha dit :",
+    {
+     "qui": "Aïcha",
+     "fr": "Le matelas du Prophète (ﷺ) était fait d’une housse en cuir remplie de fibres de palmier"
+    },
+    "Du cuir rempli de fibres de palmier. Et quand il se levait la nuit pour prier, Houdhayfa raconte :",
+    {
+     "qui": "Houdhayfa ibn al-Yaman",
+     "fr": "Chaque fois que le Prophète (ﷺ) se levait la nuit, il se nettoyait la bouche avec un siwak"
+    }
+   ]
+  },
+  "ala-tusalliyan": {
+   "titre": "« Vous ne priez pas ? »",
+   "lieu": "La maison d'Ali et Fatima, Médine",
+   "temps": "La nuit",
+   "resume": "Il frappe la nuit à la porte de sa fille pour les réveiller pour la prière.",
+   "lecon": "Il rappelle le bien à sa famille avec douceur, sans les forcer.",
+   "suite": "Un petit garçon passe une nuit chez lui… et le voit se réveiller au milieu de la nuit.",
+   "blocs": [
+    "La nuit à Médine. Le Prophète ﷺ frappe à la porte d'Ali et de sa fille Fatima, et dit :",
+    {
+     "fr": "Est-ce que vous ne priez pas (la nuit) ?"
+    },
+    "Ali répond : ô Messager d'Allah, nos âmes sont entre les mains d'Allah ; s'Il veut nous réveiller, Il nous réveillera. Le Prophète ﷺ s'en va sans rien dire. Puis Ali l'entend, en s'éloignant, se frapper la cuisse et réciter :",
+    {
+     "verset": true
+    }
+   ]
+  },
+  "ibn-abbas-laylan": {
+   "titre": "La nuit d'Ibn Abbas",
+   "lieu": "La maison de Maymouna, Médine",
+   "temps": "Le milieu de la nuit",
+   "resume": "Un enfant passe la nuit chez sa tante et voit la prière de nuit du Prophète ﷺ.",
+   "lecon": "L'enfant apprend en regardant et en imitant. Et celui qui se tient à côté de lui ﷺ est rapproché avec douceur.",
+   "suite": "Une autre nuit, Ibn Abbas l'entend faire une invocation pleine de lumière.",
+   "blocs": [
+    "Abdallah ibn Abbas est un petit garçon. Il passe une nuit chez sa tante Maymouna, l'épouse du Prophète ﷺ. Il dort en travers du coussin. Il raconte :",
+    {
+     "qui": "Abdallah ibn Abbas",
+     "fr": "il se réveilla et se frotta le visage avec ses mains pour enlever les traces de sommeil."
+    },
+    "Il récite la fin de la sourate Al Imran, fait ses ablutions avec l'eau d'une outre suspendue, et se lève pour prier. Le garçon se lève, fait comme lui, et se met à côté de lui. Il raconte :",
+    {
+     "qui": "Abdallah ibn Abbas",
+     "fr": "Il posa sa main droite sur ma tête, prit mon oreille droite et la tourna."
+    },
+    "Il prie deux rak'a par deux rak'a, puis le witr, puis il s'allonge jusqu'à ce que le muezzin vienne, et il sort pour la prière du Fajr."
+   ]
+  },
+  "nuran": {
+   "titre": "« Ô Allah, mets de la lumière dans mon cœur »",
+   "lieu": "La maison de Maymouna, Médine",
+   "temps": "La fin de la nuit",
+   "resume": "Une invocation qu'Ibn Abbas entend la nuit.",
+   "lecon": "Une courte invocation qui remplit de lumière le cœur, l'ouïe et la vue. Apprends-la par cœur.",
+   "suite": "Et la dernière chose qu'il apprend à son compagnon : des mots à dire avant de dormir, chaque nuit.",
+   "blocs": [
+    "Ibn Abbas passe une autre nuit chez sa tante Maymouna. Le Prophète ﷺ prie la nuit, puis sort pour la prière, et dans son invocation il disait :",
+    {
+     "fr": "Allahumma ij‘al fi qalbi nuran, wa fi basari nuran, wa fi sam‘i nuran, wa ‘an yamini nuran, wa ‘an yasari nuran, wa fawqi nuran, wa tahti nuran, wa amami nuran, wa khalfi nuran, waj‘al li nuran."
+    }
+   ]
+  },
+  "idha-atayta-madjaak": {
+   "titre": "« Quand tu vas te coucher »",
+   "lieu": "Médine",
+   "temps": "Avant de dormir",
+   "resume": "Il apprend à son compagnon les derniers mots à dire avant de dormir.",
+   "lecon": "Avant de dormir : les ablutions, se coucher sur le côté droit, et tout confier à Allah.",
+   "suite": "Ta journée avec lui ﷺ est terminée. Veux-tu maintenant vivre les grands moments de sa vie ?",
+   "blocs": [
+    "Le Prophète ﷺ apprend à al-Bara ibn Azib ce qu'il faut faire chaque nuit :",
+    {
+     "fr": "Quand tu veux aller te coucher, fais les ablutions comme pour la prière, puis allonge-toi sur ton côté droit et dis : ‘Allahumma aslamtu wajhi ilaika, wa fawwadtu 'amri ilaika wa alja'tu dhahri ilaika, raghbatan wa rahbatan ilaika, la malja'a wa la manja minka illa ilaika. Amantu bikitabik al-ladhi anzalta wa binabiyyika al-ladhi arsalta.’"
+    },
+    {
+     "fr": "Que ces paroles soient donc les dernières que tu dis avant de dormir."
+    },
+    "Al-Bara les répète pour les apprendre par cœur, et dit : « et en Ton Messager que Tu as envoyé ». Le Prophète ﷺ corrige le mot, tel qu'il l'avait appris :",
+    {
+     "fr": "Non, mais dis : Wa binabiyyika al-ladhi arsalta (en Ton Prophète que Tu as envoyé)."
+    }
+   ]
+  },
+  "hijjat-al-wada": {
+   "titre": "Le sermon du jour du sacrifice",
+   "lieu": "Mina, près de La Mecque",
+   "temps": "Dhoul-Hijja, an 10 de l'Hégire (632)",
+   "resume": "« Votre sang et vos biens… sont sacrés. »",
+   "lecon": "La vie des gens, leurs biens et leur honneur sont sacrés. Et chacun de ceux qui entendent doit transmettre le message.",
+   "suite": "",
+   "blocs": [
+    "Mina, le jour du sacrifice, pendant le pèlerinage d'adieu. Une foule comme on n'en a jamais vu. Il se tient au milieu d'eux et demande :",
+    {
+     "fr": "Quel est ce mois-ci ?"
+    },
+    "Vous répondez : Allah et Son Messager savent mieux. Il se tait, si longtemps que vous pensez qu'il va lui donner un autre nom. Puis il dit : n'est-ce pas Dhoul-Hijja ? Vous répondez : si. Puis il pose la même question sur la ville, puis sur le jour. Puis il dit :",
+    {
+     "fr": "Votre sang, vos biens"
+    },
+    {
+     "qui": "Le rapporteur",
+     "fr": "selon le narrateur Muhammad, il a aussi dit : et votre honneur…"
+    },
+    {
+     "fr": "sont sacrés entre vous, tout comme ce jour-ci, dans cette ville-ci, en ce mois-ci. Et, sans aucun doute, vous rencontrerez votre Seigneur, et Il vous interrogera sur vos actes. Faites attention ! Ne devenez pas mécréants après moi, en vous entre-tuant. Que ceux qui sont présents transmettent ce message à ceux qui sont absents."
+    },
+    "Puis il dit, deux fois :",
+    {
+     "fr": "N’ai-je pas transmis (le message d’Allah) ?"
+    }
+   ]
+  },
+  "kashf-as-sitr": {
+   "titre": "Un sourire derrière le rideau",
+   "lieu": "La Mosquée du Prophète, Médine",
+   "temps": "Un lundi, Rabi al-Awwal, an 11 de l'Hégire",
+   "resume": "Il regarde ses compagnons alignés pour la prière, et il sourit.",
+   "lecon": "La dernière chose qu'il a vue de sa communauté : des rangs de gens qui prient. Rien ne le rendait plus heureux que de voir les gens attachés à la prière.",
+   "suite": "",
+   "blocs": [
+    "Les jours de sa dernière maladie. Abou Bakr dirige la prière. C'est lundi, et les gens sont alignés pour la prière. Le rideau de sa chambre se soulève, et la lumière apparaît, debout, et te regarde. Anas ibn Malik raconte :",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "debout, son visage semblant une page de Coran. Il sourit alors, riant."
+    },
+    "Tu es presque emporté par la joie de le voir. Abou Bakr recule pour rejoindre le rang, pensant qu'il va sortir pour la prière. Il vous fait signe de terminer votre prière, et laisse retomber le rideau.",
+    {
+     "qui": "Anas ibn Malik",
+     "fr": "Il mourut ce jour-là"
+    }
+   ]
+  },
+  "ar-rafiq-al-ala": {
+   "titre": "« Avec le plus haut compagnon »",
+   "lieu": "La maison d'Aïcha, Médine",
+   "temps": "Rabi al-Awwal, an 11 de l'Hégire (632)",
+   "resume": "Ses dernières paroles ﷺ.",
+   "lecon": "Même dans ses derniers instants : le souvenir d'Allah, le siwak, la propreté et l'invocation. On meurt comme on a vécu.",
+   "suite": "",
+   "blocs": [
+    "La maison d'Aïcha. Sa maladie s'est aggravée, et il perd connaissance par moments. Fatima dit :",
+    {
+     "qui": "Fatima",
+     "fr": "Oh, comme mon père souffre !"
+    },
+    {
+     "fr": "Ton père ne souffrira plus après aujourd'hui."
+    },
+    "Aïcha l'écoute avant sa mort, alors qu'il est appuyé contre elle, et l'entend dire :",
+    {
+     "fr": "Ô Allah ! Pardonne-moi, accorde-moi Ta miséricorde et fais-moi rejoindre les plus hauts compagnons (de l’au-delà)."
+    },
+    "Abd ar-Rahman ibn Abi Bakr entre avec un siwak à la main, et le Prophète le regarde. Aïcha sait qu'il aime le siwak : elle le prend et l'assouplit pour lui. Devant lui, il y a un récipient d'eau ; il y trempe les mains, se frotte le visage, et dit :",
+    {
+     "fr": "Nul n’a le droit d’être adoré en dehors d’Allah. La mort a ses souffrances."
+    },
+    "Puis il lève la main et dit :",
+    {
+     "fr": "Avec le plus haut compagnon"
+    },
+    "Jusqu'à ce que son âme soit reprise, et que sa main retombe. Que la paix et les bénédictions d'Allah soient sur lui. Puis Fatima dit :",
+    {
+     "qui": "Fatima",
+     "fr": "Ô mon père ! Qui a répondu à l'appel du Seigneur qui l'a invité ! Ô mon père, dont la demeure est le Jardin du Paradis (c'est-à-dire Al-Firdaus) !"
+    }
+   ]
+  },
+  "man-kana-yabud": {
+   "titre": "« Celui qui adorait Muhammad… »",
+   "lieu": "Médine",
+   "temps": "Le jour de sa mort ﷺ",
+   "resume": "Abou Bakr redonne du calme aux gens après sa mort ﷺ.",
+   "lecon": "Le Prophète ﷺ a transmis le message puis il est mort, et Allah est Vivant et ne meurt jamais. La religion reste après lui, et c'est à nous de la porter.",
+   "suite": "",
+   "blocs": [
+    "La nouvelle se répand dans Médine. Omar se lève et dit :",
+    {
+     "qui": "Omar ibn al-Khattab",
+     "fr": "Par Allah ! Le Messager d’Allah (ﷺ) n’est pas mort !"
+    },
+    "Abou Bakr arrive d'as-Sounh. Il découvre le visage du Messager d'Allah ﷺ, l'embrasse, et dit :",
+    {
+     "qui": "Abou Bakr",
+     "fr": "Que mon père et ma mère soient sacrifiés pour toi, ô Messager d’Allah (ﷺ), tu es bon dans la vie comme dans la mort."
+    },
+    "Puis il sort vers les gens et dit à Omar : toi qui jures, calme-toi. Omar s'assoit. Abou Bakr loue Allah et dit :",
+    {
+     "qui": "Abou Bakr",
+     "fr": "Celui qui adorait Muhammad, Muhammad est mort. Mais celui qui adorait Allah, Allah est Vivant et ne mourra jamais."
+    },
+    "Puis il récite :",
+    {
+     "verset": true
+    },
+    {
+     "verset": true
+    },
+    "Et les gens éclatent en sanglots, et toi aussi tu pleures avec eux."
+   ]
+  }
+ }
+}

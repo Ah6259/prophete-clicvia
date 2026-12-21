@@ -1,0 +1,969 @@
+{
+"_lisez": "écrit par tools/verifier_fr.py",
+"citations": {
+"44cbb2c90b7a": {
+"hadith": 3,
+"ok": true
+},
+"168d23d0faac": {
+"hadith": 3,
+"ok": true
+},
+"24e54f6f2d84": {
+"hadith": 3,
+"ok": true
+},
+"8097ebd03a2b": {
+"hadith": 3,
+"ok": true
+},
+"39f20f7fdb5e": {
+"hadith": 3,
+"ok": true
+},
+"1d7b9f46c658": {
+"hadith": 3,
+"ok": true
+},
+"0f896da411fc": {
+"hadith": 3,
+"ok": true
+},
+"5b6f17a01c1f": {
+"hadith": 3,
+"ok": true
+},
+"44ea4aa3690d": {
+"hadith": 4,
+"ok": true
+},
+"1c11df09d3b1": {
+"hadith": 4770,
+"ok": true
+},
+"a35b58d05222": {
+"hadith": 4770,
+"ok": true
+},
+"d352464b8b50": {
+"hadith": 4770,
+"ok": true
+},
+"026fc57df40a": {
+"hadith": 4770,
+"ok": true
+},
+"96a1cd00701d": {
+"hadith": 4770,
+"ok": true
+},
+"0fb47f8a9576": {
+"hadith": 240,
+"ok": true
+},
+"20f84b532527": {
+"hadith": 240,
+"ok": true
+},
+"897530520908": {
+"hadith": 240,
+"ok": true
+},
+"344b4300a9d0": {
+"hadith": 3231,
+"ok": true
+},
+"2ca13cd949b8": {
+"hadith": 3231,
+"ok": true
+},
+"7b4653294b8e": {
+"hadith": 3231,
+"ok": true
+},
+"21601ea8365f": {
+"hadith": 3231,
+"ok": true
+},
+"d2b973f982cc": {
+"hadith": 3905,
+"ok": true
+},
+"07fc1c9c73d7": {
+"hadith": 3905,
+"ok": true
+},
+"4e4ec689f704": {
+"hadith": 3905,
+"ok": true
+},
+"080651402302": {
+"hadith": 3905,
+"ok": true
+},
+"757dde639d15": {
+"hadith": 3905,
+"ok": true
+},
+"fefcd0b7810e": {
+"hadith": 3653,
+"ok": true
+},
+"398d7ef1f6e8": {
+"hadith": 3653,
+"ok": true
+},
+"79be237f9c7f": {
+"hadith": 3906,
+"ok": true
+},
+"68b358a6d2bb": {
+"hadith": 3906,
+"ok": true
+},
+"331b1e55f742": {
+"hadith": 3906,
+"ok": true
+},
+"72c8d43786dc": {
+"hadith": 3906,
+"ok": true
+},
+"be34ba7d42da": {
+"hadith": 3906,
+"ok": true
+},
+"0c0dffc64b08": {
+"hadith": 3906,
+"ok": true
+},
+"773e5d4909da": {
+"hadith": 3952,
+"ok": true
+},
+"2556a5f0cdd2": {
+"hadith": 3952,
+"ok": true
+},
+"b5871b79ff8f": {
+"hadith": 3953,
+"ok": true
+},
+"291ff4d661d7": {
+"hadith": 4043,
+"ok": true
+},
+"d093adcf1e29": {
+"hadith": 4043,
+"ok": true
+},
+"0eb70b40e4ef": {
+"hadith": 4043,
+"ok": true
+},
+"a0b33f102a33": {
+"hadith": 4043,
+"ok": true
+},
+"f91c95a1c5f9": {
+"hadith": 4043,
+"ok": true
+},
+"545b824c0a82": {
+"hadith": 4043,
+"ok": true
+},
+"729b4548f186": {
+"hadith": 4043,
+"ok": true
+},
+"6b507c6d9490": {
+"hadith": 2834,
+"ok": true
+},
+"ae6decbf3034": {
+"hadith": 2834,
+"ok": true
+},
+"353c80422915": {
+"hadith": 4101,
+"ok": true
+},
+"61ac67780e66": {
+"hadith": 4101,
+"ok": true
+},
+"89c7e85764a6": {
+"hadith": 4101,
+"ok": true
+},
+"45a1af448dd3": {
+"hadith": 2864,
+"ok": true
+},
+"7bbbe0f9cea9": {
+"hadith": 2864,
+"ok": true
+},
+"a9f7ce3f3d25": {
+"hadith": 142,
+"ok": true
+},
+"c76faa740553": {
+"hadith": 150,
+"ok": true
+},
+"c8709aa691b0": {
+"hadith": 168,
+"ok": true
+},
+"5b0daf0e0061": {
+"hadith": 220,
+"ok": true
+},
+"d6e82e5e8dd7": {
+"hadith": 458,
+"ok": true
+},
+"c69c6ead78f9": {
+"hadith": 707,
+"ok": true
+},
+"33efa48fc83b": {
+"hadith": 457,
+"ok": true
+},
+"803bc3ca2a38": {
+"hadith": 457,
+"ok": true
+},
+"c302728f1e4a": {
+"hadith": 457,
+"ok": true
+},
+"9fe9707815e7": {
+"hadith": 2704,
+"ok": true
+},
+"4184f9574012": {
+"hadith": 2704,
+"ok": true
+},
+"52aab6979781": {
+"hadith": 1013,
+"ok": true
+},
+"75950f803dff": {
+"hadith": 1013,
+"ok": true
+},
+"8429844593fd": {
+"hadith": 1013,
+"ok": true
+},
+"95e78a166ad4": {
+"hadith": 428,
+"ok": true
+},
+"3f628d688202": {
+"hadith": 428,
+"ok": true
+},
+"f94e30ed239b": {
+"hadith": 757,
+"ok": true
+},
+"b087de1b7a2b": {
+"hadith": 757,
+"ok": true
+},
+"45e1b0a7dd16": {
+"hadith": 757,
+"ok": true
+},
+"69ff1c4d6baf": {
+"hadith": 3688,
+"ok": true
+},
+"8fd16f793e95": {
+"hadith": 3688,
+"ok": true
+},
+"80fa8c62beeb": {
+"hadith": 3688,
+"ok": true
+},
+"14046b1b08cb": {
+"hadith": 1121,
+"ok": true
+},
+"6ca525361b53": {
+"hadith": 1121,
+"ok": true
+},
+"79f297c3e042": {
+"hadith": 5050,
+"ok": true
+},
+"994abaab776b": {
+"hadith": 5050,
+"ok": true
+},
+"2cf3b7c2ff41": {
+"hadith": 5050,
+"ok": true
+},
+"b33e193a1e6e": {
+"hadith": 5050,
+"ok": true
+},
+"9d8f51b47bbb": {
+"hadith": 6221,
+"ok": true
+},
+"1f5ee5ad484a": {
+"hadith": 676,
+"ok": true
+},
+"54852399386e": {
+"hadith": 5409,
+"ok": true
+},
+"f40670877b40": {
+"hadith": 3560,
+"ok": true
+},
+"5d9da5117cfd": {
+"hadith": 950,
+"ok": true
+},
+"f639f524f053": {
+"hadith": 950,
+"ok": true
+},
+"1d07800c4862": {
+"hadith": 950,
+"ok": true
+},
+"9173b85e149d": {
+"hadith": 950,
+"ok": true
+},
+"435222bcb072": {
+"hadith": 950,
+"ok": true
+},
+"ea773ebb6877": {
+"hadith": 5228,
+"ok": true
+},
+"0540d38dae32": {
+"hadith": 5228,
+"ok": true
+},
+"b935032bc2c1": {
+"hadith": 5228,
+"ok": true
+},
+"9f08d9dfdbf8": {
+"hadith": 3818,
+"ok": true
+},
+"90f7b6b9582a": {
+"hadith": 3818,
+"ok": true
+},
+"2043ea60a21e": {
+"hadith": 3818,
+"ok": true
+},
+"a8efcbcd7c57": {
+"hadith": 4211,
+"ok": true
+},
+"b7384ed651a4": {
+"hadith": 4211,
+"ok": true
+},
+"37f707522b2c": {
+"hadith": 6130,
+"ok": true
+},
+"5f771de94550": {
+"hadith": 6130,
+"ok": true
+},
+"03bbd5d322bd": {
+"hadith": 6203,
+"ok": true
+},
+"b274de231baa": {
+"hadith": 6203,
+"ok": true
+},
+"9dea9d47252f": {
+"hadith": 6038,
+"ok": true
+},
+"10da8f9d06e7": {
+"hadith": 5997,
+"ok": true
+},
+"e0f4428993d7": {
+"hadith": 5997,
+"ok": true
+},
+"b47fdff00843": {
+"hadith": 1303,
+"ok": true
+},
+"651007fb1eb2": {
+"hadith": 1303,
+"ok": true
+},
+"61e4db223afa": {
+"hadith": 1303,
+"ok": true
+},
+"e63f3b13d930": {
+"hadith": 3705,
+"ok": true
+},
+"6f4070d2a6a1": {
+"hadith": 3705,
+"ok": true
+},
+"ae0aecfa7802": {
+"hadith": 3705,
+"ok": true
+},
+"d085a6a2898f": {
+"hadith": 516,
+"ok": true
+},
+"a6e1ebce3aed": {
+"hadith": 5845,
+"ok": true
+},
+"b282224cf0e5": {
+"hadith": 5845,
+"ok": true
+},
+"af015c5d5c13": {
+"hadith": 5845,
+"ok": true
+},
+"e6e6aacfbebc": {
+"hadith": 5845,
+"ok": true
+},
+"05587c6fc4d7": {
+"hadith": 77,
+"ok": true
+},
+"e90af20fbd38": {
+"hadith": 5470,
+"ok": true
+},
+"a2e9342317ba": {
+"hadith": 5470,
+"ok": true
+},
+"f7e8e662f5e3": {
+"hadith": 1491,
+"ok": true
+},
+"643d76af532f": {
+"hadith": 1491,
+"ok": true
+},
+"adca65779ebf": {
+"hadith": 1277,
+"ok": true
+},
+"e7bd01a30fd4": {
+"hadith": 1277,
+"ok": true
+},
+"c809b5086297": {
+"hadith": 1277,
+"ok": true
+},
+"9668fd2523b8": {
+"hadith": 6034,
+"ok": true
+},
+"d52f3b950a48": {
+"hadith": 2122,
+"ok": true
+},
+"c039a1d96038": {
+"hadith": 2122,
+"ok": true
+},
+"d311c13d4874": {
+"hadith": 2122,
+"ok": true
+},
+"7aecf27d380a": {
+"hadith": 5809,
+"ok": true
+},
+"2a6e82e30a52": {
+"hadith": 5809,
+"ok": true
+},
+"7711b149df76": {
+"hadith": 1312,
+"ok": true
+},
+"24ae3f7e74f4": {
+"hadith": 1283,
+"ok": true
+},
+"8617be65b246": {
+"hadith": 1283,
+"ok": true
+},
+"0d4f37423dbc": {
+"hadith": 1283,
+"ok": true
+},
+"d8453d791c04": {
+"hadith": 2076,
+"ok": true
+},
+"50c7c9ff860e": {
+"hadith": 2079,
+"ok": true
+},
+"39f48ef41fef": {
+"hadith": 3549,
+"ok": true
+},
+"4f6f71dba524": {
+"hadith": 3551,
+"ok": true
+},
+"499f5c5f5fff": {
+"hadith": 6092,
+"ok": true
+},
+"ea521cdf4130": {
+"hadith": 3035,
+"ok": true
+},
+"3c62f891bb64": {
+"hadith": 3035,
+"ok": true
+},
+"3787f9610658": {
+"hadith": 3561,
+"ok": true
+},
+"8e0d950e6470": {
+"hadith": 6,
+"ok": true
+},
+"8ca2fb67cfdf": {
+"hadith": 6,
+"ok": true
+},
+"34766e189dda": {
+"hadith": 3562,
+"ok": true
+},
+"48843393e255": {
+"hadith": 6072,
+"ok": true
+},
+"bfac06072b2e": {
+"hadith": 6247,
+"ok": true
+},
+"d105110efccd": {
+"hadith": 3567,
+"ok": true
+},
+"fec03beabdb2": {
+"hadith": 3559,
+"ok": true
+},
+"5dbec3700a26": {
+"hadith": 3559,
+"ok": true
+},
+"f64c735c304a": {
+"hadith": 30,
+"ok": true
+},
+"788338e4d3fa": {
+"hadith": 6009,
+"ok": true
+},
+"9551533c6192": {
+"hadith": 6009,
+"ok": true
+},
+"039960e1f614": {
+"hadith": 6009,
+"ok": true
+},
+"a665ba63deac": {
+"hadith": 3482,
+"ok": true
+},
+"0ab488329917": {
+"hadith": 2872,
+"ok": true
+},
+"2f3dd827c74f": {
+"hadith": 1982,
+"ok": true
+},
+"a742e88a3625": {
+"hadith": 1982,
+"ok": true
+},
+"f66813de471c": {
+"hadith": 1982,
+"ok": true
+},
+"2c15b734fbd7": {
+"hadith": 1356,
+"ok": true
+},
+"14d043b1e6f8": {
+"hadith": 1356,
+"ok": true
+},
+"e03347522bc3": {
+"hadith": 1356,
+"ok": true
+},
+"0c9e34e04697": {
+"hadith": 3616,
+"ok": true
+},
+"26288589b328": {
+"hadith": 3616,
+"ok": true
+},
+"0e4201bc001e": {
+"hadith": 3616,
+"ok": true
+},
+"930eada94f23": {
+"hadith": 5659,
+"ok": true
+},
+"f97d05a3cc38": {
+"hadith": 5659,
+"ok": true
+},
+"2baa99fa7989": {
+"hadith": 5659,
+"ok": true
+},
+"a7f45c0c49ef": {
+"hadith": 194,
+"ok": true
+},
+"65bcc0168100": {
+"hadith": 5652,
+"ok": true
+},
+"f94dd621fdd4": {
+"hadith": 5652,
+"ok": true
+},
+"1c4095e4f68a": {
+"hadith": 5376,
+"ok": true
+},
+"22f538e8230b": {
+"hadith": 5376,
+"ok": true
+},
+"ac9f4f17e6d0": {
+"hadith": 3798,
+"ok": true
+},
+"d0bebc3b6026": {
+"hadith": 3798,
+"ok": true
+},
+"15a3e1bcb609": {
+"hadith": 3798,
+"ok": true
+},
+"0dea299e7148": {
+"hadith": 3798,
+"ok": true
+},
+"c54c0db7f78c": {
+"hadith": 2567,
+"ok": true
+},
+"1d5852fc4219": {
+"hadith": 2567,
+"ok": true
+},
+"6ee797e0949a": {
+"hadith": 6452,
+"ok": true
+},
+"33786c0b30fc": {
+"hadith": 6452,
+"ok": true
+},
+"c5098b111f1b": {
+"hadith": 6452,
+"ok": true
+},
+"1c24e5c130c1": {
+"hadith": 6452,
+"ok": true
+},
+"53c1d6c74e1f": {
+"hadith": 6452,
+"ok": true
+},
+"29bff6bd930d": {
+"hadith": 6452,
+"ok": true
+},
+"21cea6c6e423": {
+"hadith": 5399,
+"ok": true
+},
+"7cdacfab1bce": {
+"hadith": 5386,
+"ok": true
+},
+"17958d136a53": {
+"hadith": 5379,
+"ok": true
+},
+"489df65d623e": {
+"hadith": 5379,
+"ok": true
+},
+"95004f2e004d": {
+"hadith": 5431,
+"ok": true
+},
+"e3f2802f2e37": {
+"hadith": 5391,
+"ok": true
+},
+"ae0ec2f6150c": {
+"hadith": 5391,
+"ok": true
+},
+"6cd71120932a": {
+"hadith": 5631,
+"ok": true
+},
+"3d756af58e8f": {
+"hadith": 1797,
+"ok": true
+},
+"b6f3f3dba2fa": {
+"hadith": 1800,
+"ok": true
+},
+"c81d35db0db9": {
+"hadith": 334,
+"ok": true
+},
+"93c78cdd9426": {
+"hadith": 334,
+"ok": true
+},
+"b9ba368e03f9": {
+"hadith": 2097,
+"ok": true
+},
+"1b8e5cc9eb0d": {
+"hadith": 2097,
+"ok": true
+},
+"8eb676511dc9": {
+"hadith": 2097,
+"ok": true
+},
+"fd037fe3e1c0": {
+"hadith": 2097,
+"ok": true
+},
+"b009840ec824": {
+"hadith": 2097,
+"ok": true
+},
+"8431d81d1606": {
+"hadith": 6149,
+"ok": true
+},
+"0450d85d05a0": {
+"hadith": 595,
+"ok": true
+},
+"b22307b1f364": {
+"hadith": 595,
+"ok": true
+},
+"099e18a7e441": {
+"hadith": 595,
+"ok": true
+},
+"870b2575449b": {
+"hadith": 2910,
+"ok": true
+},
+"d357dd21f605": {
+"hadith": 2910,
+"ok": true
+},
+"c7afb0bb816b": {
+"hadith": 3701,
+"ok": true
+},
+"4c402829084d": {
+"hadith": 3701,
+"ok": true
+},
+"2cfa0172d622": {
+"hadith": 3701,
+"ok": true
+},
+"a92857955ede": {
+"hadith": 3701,
+"ok": true
+},
+"1b6da30da8c0": {
+"hadith": 2820,
+"ok": true
+},
+"c35781694299": {
+"hadith": 2820,
+"ok": true
+},
+"c4d468f51f0d": {
+"hadith": 4836,
+"ok": true
+},
+"2ea064681e93": {
+"hadith": 4836,
+"ok": true
+},
+"6f6fd6fd1694": {
+"hadith": 6312,
+"ok": true
+},
+"73591689a24b": {
+"hadith": 6312,
+"ok": true
+},
+"f170b2204d14": {
+"hadith": 6456,
+"ok": true
+},
+"887b819bea84": {
+"hadith": 245,
+"ok": true
+},
+"0f7cc16d7926": {
+"hadith": 1127,
+"ok": true
+},
+"c5e6357d5e3b": {
+"hadith": 183,
+"ok": true
+},
+"763d1ddf10ca": {
+"hadith": 183,
+"ok": true
+},
+"9805d66ec057": {
+"hadith": 6316,
+"ok": true
+},
+"745066d75084": {
+"hadith": 6311,
+"ok": true
+},
+"632b412953a3": {
+"hadith": 6311,
+"ok": true
+},
+"4c6c8da94d4b": {
+"hadith": 6311,
+"ok": true
+},
+"275fca87ae67": {
+"hadith": 4406,
+"ok": true
+},
+"d6d2d77f8e62": {
+"hadith": 4406,
+"ok": true
+},
+"3f914ff14f67": {
+"hadith": 4406,
+"ok": true
+},
+"0adf0e88da50": {
+"hadith": 4406,
+"ok": true
+},
+"7b2a188873dd": {
+"hadith": 4406,
+"ok": true
+},
+"26a4ef69db75": {
+"hadith": 680,
+"ok": true
+},
+"e1a2a146d8d8": {
+"hadith": 680,
+"ok": true
+},
+"d3d830765d29": {
+"hadith": 4462,
+"ok": true
+},
+"729b265f8b67": {
+"hadith": 4462,
+"ok": true
+},
+"7a3a6288b795": {
+"hadith": 4440,
+"ok": true
+},
+"8772763d290f": {
+"hadith": 4449,
+"ok": true
+},
+"4feb315e3361": {
+"hadith": 4449,
+"ok": true
+},
+"b0c75ed5f854": {
+"hadith": 4462,
+"ok": true
+},
+"608f5fe545e6": {
+"hadith": 3668,
+"ok": true
+},
+"bab9d7351a07": {
+"hadith": 3668,
+"ok": true
+},
+"b67f0b9ded5e": {
+"hadith": 3668,
+"ok": true
+}
+}
+}

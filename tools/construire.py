@@ -8,6 +8,9 @@ Usage (§ 96 : jamais dans le dossier du dépôt) : python tools/construire.py -
 import argparse, hashlib, os, html, json, re, shutil, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from langues import TXT, CHEMINS, NOMS_LANGUES, alts  # noqa: E402
+
 RACINE = Path(__file__).resolve().parent.parent
 DOMAINE = "https://prophete.clicvia.com"
 DATE_DEFAUT = "2026-12-21"   # date d'une scène sans « maj » (mettre « maj » dans scenes.json quand une scène change)
@@ -191,40 +194,37 @@ def illustration(ciel, terrain, petit=False, avec=True):
 
 
 # ---------- gabarit ----------
-NOM_EN = "As If With Him"
-# textes de l'en-tête et du pied de page, par langue (§ 73 : une page = une langue ; § 73.6 hreflang entre les deux versions)
+# textes de l'en-tête et du pied de page, par langue (§ 73 : une page = une langue ; § 73.6 hreflang entre les versions)
 UI = {
     "ar": {"dir": "rtl", "locale": "ar_AR", "saut": "تخطَّ إلى المحتوى", "nom": NOM, "accueil": "/", "menu": "القائمة",
            "liens": '<a href="/#mashahid">المشاهد</a><a href="/manhaj/">المنهج</a>', "theme": "الوضع الداكن", "partager": "شارك هذه الصفحة",
-           "partager_t": "شارك", "autre": ("en", "English", "/en/"),
+           "partager_t": "شارك",
            "pied": """<p>كل كلام النبي ﷺ في هذا الموقع منقول حرفيًا من صحيح البخاري، مع رقم الحديث ورابط إليه. النص السردي من كتابة الموقع لتقريب المشهد.</p>
 <p><a href="/manhaj/">المنهج</a> · <a href="/khososiya/">الخصوصية</a> · <a href="/shorout/">شروط الاستعمال</a> · <!--email_off--><a href="mailto:{c}">رأيك</a><!--/email_off--></p>
 <p>موقع من <a href="https://clicvia.com/ar/" data-goatcounter-click="lien-site/portail">Clicvia</a></p>"""},
-    "en": {"dir": "ltr", "locale": "en_US", "saut": "Skip to content", "nom": NOM_EN, "accueil": "/en/", "menu": "Menu",
-           "liens": '<a href="/en/#scenes">Scenes</a><a href="/en/method/">Method</a>', "theme": "Dark mode", "partager": "Share this page",
-           "partager_t": "Share", "autre": ("ar", "العربية", "/"),
-           "pied": """<p>Every word of the Prophet ﷺ on this site is quoted from Sahih al-Bukhari, with the hadith number and a link to it. English hadith text: the translation of Dr. Muhammad Muhsin Khan, as on sunnah.com. Meanings of the verses: Saheeh International, from QuranEnc.com. The narration is written by the site to bring each scene closer.</p>
-<p><a href="/en/method/">Method</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms of use</a> · <!--email_off--><a href="mailto:{c}">Your feedback</a><!--/email_off--></p>
-<p>A site by <a href="https://clicvia.com/en/" data-goatcounter-click="lien-site/portail">Clicvia</a></p>"""},
 }
+for _l, _x in TXT.items():
+    UI[_l] = {k: _x[k] for k in ("nom", "dir", "locale", "saut", "menu", "liens", "theme", "partager", "partager_t", "pied")}
+    UI[_l]["accueil"] = CHEMINS[_l]["accueil"]
 
 
-def page(titre, description, chemin, corps, empreinte, index=True, og="accueil", jsonld=None, lang="ar", alt=None):
-    """alt = adresse de la même page dans l'autre langue (None : pas d'équivalent, le bouton de langue mène à l'accueil)."""
+def page(titre, description, chemin, corps, empreinte, index=True, og="accueil", jsonld=None, lang="ar", alts_=None):
+    """alts_ = {langue: adresse} de la même page dans chaque langue (absente : le lien de langue mène à l'accueil de cette langue)."""
     u = UI[lang]
+    alts_ = alts_ or {lang: chemin}
+    if lang != "ar" and len(titre) > 60:   # liens_langues.py : titre ≤ 60 caractères (70 en arabe)
+        titre = titre.split(" — ")[0]
     url = DOMAINE + chemin
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    autre_l, autre_nom, autre_acc = u["autre"]
-    lien_langue = (f'<a class="langue" href="{alt or autre_acc}" lang="{autre_l}" hreflang="{autre_l}" '
-                   f'data-goatcounter-click="langue/{autre_l}">{autre_nom}</a>')
-    hl = f'<link rel="alternate" hreflang="{lang}" href="{url}">'
-    if alt:
-        hl += f'<link rel="alternate" hreflang="{autre_l}" href="{DOMAINE + alt}">'
-    hl += f'<link rel="alternate" hreflang="x-default" href="{url if lang == "ar" else DOMAINE + alt if alt else DOMAINE + "/"}">'
+    lien_langue = "".join(f'<a class="langue" href="{alts_.get(l, CHEMINS[l]["accueil"])}" lang="{l}" hreflang="{l}" '
+                          f'data-goatcounter-click="langue/{l}">{NOMS_LANGUES[l]}</a>' for l in CHEMINS if l != lang)
+    hl = "".join(f'<link rel="alternate" hreflang="{l}" href="{DOMAINE + c}">' for l, c in alts_.items())
+    hl += f'<link rel="alternate" hreflang="x-default" href="{DOMAINE + alts_.get("ar", chemin)}">'
     return f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{u['dir']}" data-theme-defaut="dark">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="content-language" content="{lang}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titre)}</title>
 <meta name="description" content="{E(description)}">
@@ -252,7 +252,7 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 <header class="ds-entete"><div class="ds-entete-in">
 <a class="ds-logo logo" href="{u['accueil']}" translate="no"><span class="point" aria-hidden="true"></span>{u['nom']}</a>
 <nav class="menu" aria-label="{u['menu']}">{u['liens']}{lien_langue}
-<button class="partager theme-btn" type="button" hidden aria-label="{u['theme']}" data-goatcounter-click="bouton/theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><g class="soleil"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="partager" type="button" aria-label="{u['partager']}" title="{u['partager_t']}" data-goatcounter-click="bouton/partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></nav>
+<button class="theme-btn partager" type="button" hidden aria-label="{u['theme']}" data-goatcounter-click="bouton/theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><g class="soleil"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="partager" type="button" aria-label="{u['partager']}" title="{u['partager_t']}" data-goatcounter-click="bouton/partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></nav>
 </div></header>
 <main id="contenu">
 {corps}
@@ -302,25 +302,23 @@ def bloc_html(b, hadiths, sid):
     raise SystemExit(f"[{sid}] type inconnu : {b['type']}")
 
 
-ALT_FIXES = {"/manhaj/": "/en/method/", "/khososiya/": "/en/privacy/", "/shorout/": "/en/terms/"}
-
-
-def dire_en(t):
-    """Texte anglais prononcé : ﷺ dit en toutes lettres, signes retirés."""
-    t = t.replace("(ﷺ)", "ﷺ").replace("ﷺ", ", peace be upon him,").replace("`", "")
+def dire_tr(t, lang):
+    """Texte traduit prononcé par la voix de l'appareil : ﷺ dit en toutes lettres, signes retirés."""
+    t = t.replace("(ﷺ)", "ﷺ").replace("ﷺ", TXT[lang]["saw"]).replace("`", "")
     return re.sub(r"\s+", " ", re.sub(r"[«»“”\"*\[\]]", "", t)).replace(" ,", ",").replace(",,", ",").strip()
 
 
-def montrer_en(t):
-    """Citation Muhsin Khan affichée : seul le ` (ʿayn de la translittération) est remplacé par ʿ ; aucun mot changé."""
+def montrer_tr(t):
+    """Citation affichée : seul le ` (ʿayn de la translittération) devient ʿ ; aucun mot changé."""
     return t.replace("`", "ʿ")
 
 
-def bloc_en(ar, en, hadiths, sid, versets):
+def bloc_tr(lang, ar, b, hadiths, sid, versets):
+    x = TXT[lang]; g1, g2 = x["guil"]
     if ar["type"] == "recit":
-        if not isinstance(en, str):
-            raise SystemExit(f"[{sid}] en.json : récit attendu")
-        return f'<p class="recit" data-lire="{E(dire_en(en))}">{E(en)}</p>'
+        if not isinstance(b, str):
+            raise SystemExit(f"[{sid}] {lang}.json : récit attendu")
+        return f'<p class="recit" data-lire="{E(dire_tr(b, lang))}">{E(b)}</p>'
     n = ar["hadith"]
     t = extraire(hadiths[str(n)]["texte"], ar["cherche"])
     ref = (f'<a class="ref" href="https://sunnah.com/bukhari:{n}" rel="noopener" '
@@ -329,22 +327,20 @@ def bloc_en(ar, en, hadiths, sid, versets):
     if ar["type"] == "verset":
         sens = versets.get(ar["ayat"])
         if not sens:
-            raise SystemExit(f"[{sid}] en.json : sens anglais du verset {ar['ayat']} absent (QuranEnc, Saheeh International)")
+            raise SystemExit(f"[{sid}] {lang}.json : sens du verset {ar['ayat']} absent (QuranEnc)")
         return (f'<figure class="verset" data-ayat="{ar["ayat"]}"><blockquote class="ds-coran" lang="ar" dir="rtl">﴿{E(t)}﴾</blockquote>'
-                f'<p class="sens">{E(sens)}</p><p class="ref">Meaning: Saheeh International (QuranEnc) · {ref}</p>{var_ar}</figure>')
-    if not isinstance(en, dict) or not en.get("en"):
-        raise SystemExit(f"[{sid}] en.json : citation attendue ({ar['type']})")
-    var = f'<p class="variante">{E(en["variante"][:1].upper() + en["variante"][1:])}</p>' if en.get("variante") else ""
+                f'<p class="sens">{E(sens)}</p><p class="ref">{x["sens"]} · {ref}</p>{var_ar}</figure>')
+    if not isinstance(b, dict) or not b.get(lang):
+        raise SystemExit(f"[{sid}] {lang}.json : citation attendue ({ar['type']})")
+    var = f'<p class="variante">{E(b["variante"][:1].upper() + b["variante"][1:])}</p>' if b.get("variante") else ""
     orig = f'<p class="orig" lang="ar" dir="rtl">«{E(t)}»</p>'
+    cit = f'<blockquote class="cit">{g1}{E(montrer_tr(b[lang]))}{g2}</blockquote>{var}{orig}{var_ar}{ref}</figure>'
     if ar["type"] == "parole":
-        return (f'<figure class="parole" data-lire="{E(dire_en("The Messenger of Allah ﷺ said: " + en["en"]))}"><figcaption>'
-                f'<span class="point" aria-hidden="true"></span>The Messenger of Allah ﷺ said</figcaption>'
-                f'<blockquote class="cit">“{E(montrer_en(en["en"]))}”</blockquote>{var}{orig}{var_ar}{ref}</figure>')
-    qui = en.get("qui")
-    if not qui:
-        raise SystemExit(f"[{sid}] en.json : « qui » manquant pour une parole de compagnon")
-    return (f'<figure class="qawl" data-lire="{E(dire_en(qui + ": " + en["en"]))}"><figcaption>{E(qui)}</figcaption>'
-            f'<blockquote class="cit">“{E(montrer_en(en["en"]))}”</blockquote>{var}{orig}{var_ar}{ref}</figure>')
+        return (f'<figure class="parole" data-lire="{E(dire_tr(x["il_a_dit"] + " : " + b[lang], lang))}"><figcaption>'
+                f'<span class="point" aria-hidden="true"></span>{x["il_a_dit"]}</figcaption>' + cit)
+    if not b.get("qui"):
+        raise SystemExit(f"[{sid}] {lang}.json : « qui » manquant pour une parole de compagnon")
+    return f'<figure class="qawl" data-lire="{E(dire_tr(b["qui"] + " : " + b[lang], lang))}"><figcaption>{E(b["qui"])}</figcaption>' + cit
 
 
 VERIF = ('<p class="verif">✓ كل نص منقول في هذا المشهد تحقّقنا منه حرفًا بحرف في ثلاث نسخ مستقلة من صحيح البخاري: '
@@ -422,7 +418,7 @@ def construire(sortie):
               "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"},
               "citation": [{"@type": "CreativeWork", "name": f"صحيح البخاري {n}", "url": f"https://sunnah.com/bukhari:{n}"} for n in s["hadiths"]]}
         ecrire(chemin, page(f'{s["titre"]} — {NOM}، سيرة النبي ﷺ', f'{s["resume"]} مشهد من حياة النبي ﷺ من صحيح البخاري.', chemin, corps, emp,
-                            og=s["id"], jsonld=ld, alt=f"/en/scene/{s['id']}/"))
+                            og=s["id"], jsonld=ld, alts_=alts("scene", s["id"])))
 
     # accueil
     def carte(s):
@@ -474,7 +470,7 @@ def construire(sortie):
                      "عِش سيرة النبي ﷺ كأنك تراه: مشاهد مرتبة من حياته، وكل كلمة قالها منقولة حرفيًا من صحيح البخاري مع رقم الحديث.", "/", corps, emp,
                      jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "ar",
                              "description": "سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا",
-                             "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}}, alt="/en/"))
+                             "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}}, alts_=alts("accueil")))
 
     # pages fixes
     fixes = {
@@ -517,136 +513,129 @@ def construire(sortie):
                             og="accueil", jsonld=({"@context": "https://schema.org", "@type": "VideoObject", "name": f"{NOM} — فيديو تعريفي",
                                                    "description": desc, "thumbnailUrl": DOMAINE + "/assets/video/couverture.jpg",
                                                    "contentUrl": DOMAINE + "/assets/video/presentation.mp4", "uploadDate": "2026-12-21",
-                                                   "duration": "PT23S", "inLanguage": "ar"} if chemin == "/video/" else None), alt=ALT_FIXES.get(chemin)))
+                                                   "duration": "PT23S", "inLanguage": "ar"} if chemin == "/video/" else None), alts_=(alts(chemin.strip("/")) if chemin.strip("/") in CHEMINS["ar"] else None)))
     ecrire("/404", page(f"الصفحة غير موجودة — {NOM}", "الصفحة غير موجودة.", "/404.html",
                         '<article class="lecture"><h1>هذه الصفحة غير موجودة</h1><p><a class="ds-btn" href="/#mashahid">كل المشاهد</a></p></article>',
                         emp, index=False))
-    # ---------- version anglaise /en/ (Ahmed 21/12/2026 : « alors fais anglais ») ----------
-    en = json.loads((RACINE / "donnees/en.json").read_text(encoding="utf-8"))
-    PARCOURS_EN = {"kubra": ("The great moments of his life ﷺ", "From the cave of Hira to the farewell, in order"),
-                   "yawm": ("His day ﷺ in detail", "A whole day with him: at home, in the mosque, in the market, with the sick… to live like him")}
-    for s in liste:
-        e = en["scenes"].get(s["id"])
-        if not e or len(e["blocs"]) != len(s["blocs"]):
-            raise SystemExit(f"[{s['id']}] donnees/en.json : scène absente ou blocs non alignés avec scenes.json")
-    for s in liste:
-        e = en["scenes"][s["id"]]
-        chemin = f"/en/scene/{s['id']}/"
-        urls.append(chemin)
-        blocs = "\n".join(bloc_en(ar, b, hadiths, s["id"], en["versets"]) for ar, b in zip(s["blocs"], e["blocs"]))
-        p = par(s); ch = chemins[p]; j = ch.index(s)
-        prec = ch[j - 1] if j else None
-        suiv = ch[j + 1] if j + 1 < len(ch) else None
-        autre = "yawm" if p == "kubra" else "kubra"
-        if suiv:
-            es = en["scenes"][suiv["id"]]
-            accroche = e.get("suite") or es["resume"]
-            teaser = (f'<a class="ds-carte prochain" href="/en/scene/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}"'
-                      f' data-lire="{E(dire_en(accroche + " Next scene: " + es["titre"]))}">'
-                      f'<span class="accroche">{E(accroche)}</span>'
-                      f'<span class="aller">Next scene: {E(es["titre"])} →</span></a>')
-        else:
-            teaser = (f'<a class="ds-carte prochain" href="/en/scene/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}"'
-                      f' data-lire="{E(dire_en((e.get("suite") or "") + " " + PARCOURS_EN[autre][0]))}">'
-                      + (f'<span class="accroche">{E(e["suite"])}</span>' if e.get("suite") else "")
-                      + f'<span class="res">This path ends here. {E(PARCOURS_EN[autre][1])}</span>'
-                      f'<span class="aller">Continue with: {E(PARCOURS_EN[autre][0])} →</span></a>')
-        nav = '<nav class="suite" aria-label="Scenes">'
-        nav += f'<a href="/en/scene/{prec["id"]}/">← {E(en["scenes"][prec["id"]]["titre"])}</a>' if prec else "<span></span>"
-        nav += f'<a href="/en/#{p}">All scenes of this path</a></nav>'
-        chap = en["chapitres"][s["chapitre"]][0]
-        lecon = (f'<aside class="lecon" data-lire="{E(dire_en("What this scene teaches you: " + e["lecon"]))}"><h2>What this scene teaches you</h2><p>{E(e["lecon"])}</p>'
-                 f'<p class="note">This paragraph is written by the site; it is not part of the hadith.</p></aside>') if e.get("lecon") else ""
-        corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere"))}</div>'
-                 f'<article class="lecture"><p class="chap">{E(PARCOURS_EN[p][0])} · {E(chap)} · Scene {j + 1} of {len(ch)}</p>'
-                 f'<h1 data-lire="{E(dire_en(e["titre"]))}">{E(e["titre"])}</h1><p class="meta">{E(e["lieu"])} · {E(e["temps"])}</p>'
-                 f'<p class="ecoute"><button id="ecouter" class="ecoute-btn" type="button" hidden aria-label="Listen to the scene" title="Listen to the scene" data-goatcounter-click="bouton/ecouter"></button>'
-                 f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
-                 f'{blocs}{lecon}{teaser}{nav}</article>')
-        maj[chemin] = s.get("maj", DATE_DEFAUT)
-        ld = {"@context": "https://schema.org", "@type": "Article", "headline": e["titre"], "inLanguage": "en", "url": DOMAINE + chemin,
-              "description": e["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
-              "isPartOf": {"@type": "WebSite", "name": NOM_EN, "url": DOMAINE + "/en/"},
-              "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"},
-              "citation": [{"@type": "CreativeWork", "name": f"Sahih al-Bukhari {n}", "url": f"https://sunnah.com/bukhari:{n}"} for n in s["hadiths"]]}
-        ecrire(chemin, page(f'{e["titre"]} — {NOM_EN}, the life of the Prophet ﷺ', f'{e["resume"]} A scene from the life of the Prophet ﷺ, from Sahih al-Bukhari.',
-                            chemin, corps, emp, og=s["id"], jsonld=ld, lang="en", alt=f"/mashhad/{s['id']}/"))
+    # ---------- versions traduites /en/ et /fr/ (Ahmed 21/12/2026 : « alors fais anglais », puis « maintenant fais le français ») ----------
+    ARIA_AR = 'aria-label="مشهد مرسوم؛ الدائرة المضيئة ترمز إلى موضع النبي ﷺ"'
+    trad = {}
+    for L, x in TXT.items():
+        D = json.loads((RACINE / f"donnees/{L}.json").read_text(encoding="utf-8")); trad[L] = D
+        P = x["parcours"]; C = CHEMINS[L]
+        aria = f'aria-label="{E(x["art"])}"'
+        for s in liste:
+            e = D["scenes"].get(s["id"])
+            if not e or len(e["blocs"]) != len(s["blocs"]):
+                raise SystemExit(f"[{s['id']}] donnees/{L}.json : scène absente ou blocs non alignés avec scenes.json")
+        for s in liste:
+            e = D["scenes"][s["id"]]
+            chemin = C["scene"].format(s["id"])
+            urls.append(chemin)
+            blocs = "\n".join(bloc_tr(L, ar, b, hadiths, s["id"], D["versets"]) for ar, b in zip(s["blocs"], e["blocs"]))
+            p = par(s); ch = chemins[p]; j = ch.index(s)
+            prec = ch[j - 1] if j else None
+            suiv = ch[j + 1] if j + 1 < len(ch) else None
+            autre = "yawm" if p == "kubra" else "kubra"
+            if suiv:
+                es = D["scenes"][suiv["id"]]
+                accroche = e.get("suite") or es["resume"]
+                teaser = (f'<a class="ds-carte prochain" href="{C["scene"].format(suiv["id"])}" data-goatcounter-click="lien-site/suivant-{suiv["id"]}"'
+                          f' data-lire="{E(dire_tr(accroche + " " + x["suivant"] + " " + es["titre"], L))}">'
+                          f'<span class="accroche">{E(accroche)}</span>'
+                          f'<span class="aller">{x["suivant"]} {E(es["titre"])} {x["fl"]}</span></a>')
+            else:
+                teaser = (f'<a class="ds-carte prochain" href="{C["scene"].format(chemins[autre][0]["id"])}" data-goatcounter-click="lien-site/parcours-{autre}"'
+                          f' data-lire="{E(dire_tr((e.get("suite") or "") + " " + P[autre][0], L))}">'
+                          + (f'<span class="accroche">{E(e["suite"])}</span>' if e.get("suite") else "")
+                          + f'<span class="res">{x["fin"]} {E(P[autre][1])}</span>'
+                          f'<span class="aller">{x["continuer"]} {E(P[autre][0])} {x["fl"]}</span></a>')
+            nav = f'<nav class="suite" aria-label="{x["nav"]}">'
+            nav += f'<a href="{C["scene"].format(prec["id"])}">{x["fl_prec"]} {E(D["scenes"][prec["id"]]["titre"])}</a>' if prec else "<span></span>"
+            nav += f'<a href="{C["accueil"]}#{p}">{x["toutes"]}</a></nav>'
+            chap = D["chapitres"][s["chapitre"]][0]
+            lecon = (f'<aside class="lecon" data-lire="{E(dire_tr(x["lecon_t"] + " : " + e["lecon"], L))}"><h2>{x["lecon_t"]}</h2><p>{E(e["lecon"])}</p>'
+                     f'<p class="note">{x["lecon_note"]}</p></aside>') if e.get("lecon") else ""
+            corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere")).replace(ARIA_AR, aria)}</div>'
+                     f'<article class="lecture"><p class="chap">{E(P[p][0])} · {E(chap)} · {x["scene_n"].format(j + 1, len(ch))}</p>'
+                     f'<h1 data-lire="{E(dire_tr(e["titre"], L))}">{E(e["titre"])}</h1><p class="meta">{E(e["lieu"])} · {E(e["temps"])}</p>'
+                     f'<p class="ecoute"><button id="ecouter" class="ecoute-btn" type="button" hidden aria-label="{x["ecouter"]}" title="{x["ecouter"]}" data-goatcounter-click="bouton/ecouter"></button>'
+                     f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
+                     f'{blocs}{lecon}{teaser}{nav}</article>')
+            maj[chemin] = s.get("maj", DATE_DEFAUT)
+            ld = {"@context": "https://schema.org", "@type": "Article", "headline": e["titre"], "inLanguage": L, "url": DOMAINE + chemin,
+                  "description": e["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
+                  "isPartOf": {"@type": "WebSite", "name": x["nom"], "url": DOMAINE + C["accueil"]},
+                  "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"},
+                  "citation": [{"@type": "CreativeWork", "name": f"Sahih al-Bukhari {n}", "url": f"https://sunnah.com/bukhari:{n}"} for n in s["hadiths"]]}
+            ecrire(chemin, page(f'{e["titre"]} — {x["nom"]}', e["resume"] + x["desc_suffixe"] if len(e["resume"] + x["desc_suffixe"]) <= 155 else e["resume"],
+                                chemin, corps, emp, og=s["id"], jsonld=ld, lang=L, alts_=alts("scene", s["id"])))
 
-    def carte_en(s):
-        n = chemins[par(s)].index(s) + 1; e = en["scenes"][s["id"]]
-        return (f'<li><a class="ds-carte scene" href="/en/scene/{s["id"]}/" data-goatcounter-click="lien-site/mashhad-{s["id"]}">'
-                f'<span class="num">{n}</span><span><strong>{E(e["titre"])}</strong>'
-                f'<span class="lieu">{E(e["lieu"])}</span><span class="res">{E(e["resume"])}</span></span></a></li>')
-    sec = {"kubra": [], "yawm": []}
-    for c in scenes["chapitres"]:
-        items = [s for s in liste if s["chapitre"] == c["id"]]
-        if not items:
-            continue
-        if c.get("themes"):
-            for th in c["themes"]:
-                its = [s for s in items if s.get("theme") == th["id"]]
-                if its:
-                    sec["yawm"].append(f'<h3 class="chap-titre">{E(en["themes"][th["id"]])}</h3><ol class="scenes">' + "".join(carte_en(s) for s in its) + "</ol>")
-        else:
-            ct, cs = en["chapitres"][c["id"]]
-            sec["kubra"].append(f'<h3 class="chap-titre">{E(ct)} <small>{E(cs)}</small></h3><ol class="scenes">' + "".join(carte_en(s) for s in items) + "</ol>")
-    choix = "".join(
-        f'<a class="ds-carte porte" href="#{p}" data-goatcounter-click="bouton/parcours-{p}"><strong>{E(PARCOURS_EN[p][0])}</strong>'
-        f'<span class="res">{E(PARCOURS_EN[p][1])}</span><span class="petit">{len(chemins[p])} scenes →</span></a>' for p in ("yawm", "kubra"))
-    corps = (f'<section class="haut"><div class="haut-art clair" aria-hidden="true">{astre(suffixer(illustration("jour", "montagne"), "j"), False).replace("#5B4630", "#E4CFA6").replace('fill="#FFF4D6" opacity=".8"', 'fill="#FFD86B"')}</div>'
-             f'<div class="haut-art sombre">{astre(suffixer(illustration("nuit", "montagne"), "n"), True)}</div><div class="haut-txt">'
-             f'<h1>As if with him<br>The Prophet’s life ﷺ</h1>'
-             f'<p class="phrase">Live his life ﷺ scene by scene, every word he said from Sahih al-Bukhari.</p>'
-             f'<p class="choix-titre">Where do you want to start?</p><div class="portes">{choix}</div>'
-             f'<p class="raccourcis"><a href="/en/method/">How this site is written</a></p></div></section>'
-             f'<section class="lecture" id="scenes"><div class="a-savoir"><p class="legende"><span class="point" aria-hidden="true"></span>'
-             f'In every scene, the circle of light shows where the Prophet ﷺ is. We never depict him, out of respect.</p></div>'
-             f'<h2 id="yawm">{E(PARCOURS_EN["yawm"][0])}</h2><p class="ajout">A whole day with him ﷺ, from dawn to night: how he lived, so we can live like him.</p>'
-             + "".join(sec["yawm"]) + f'<h2 id="kubra">{E(PARCOURS_EN["kubra"][0])}</h2>' + "".join(sec["kubra"])
-             + '<p class="ajout">New scenes are added regularly.</p></section>')
-    urls.append("/en/"); maj["/en/"] = DATE_DEFAUT
-    ecrire("/en/", page(f"{NOM_EN} — the life of the Prophet ﷺ from Sahih al-Bukhari, scene by scene",
-                        "Live the life of the Prophet ﷺ as if you saw him: scenes from his life in order, and every word he said quoted from Sahih al-Bukhari with the hadith number.",
-                        "/en/", corps, emp, lang="en", alt="/",
-                        jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": NOM_EN, "url": DOMAINE + "/en/", "inLanguage": "en",
-                                "description": "The life of the Prophet ﷺ from Sahih al-Bukhari, scene by scene",
-                                "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}}))
-    fixes_en = {
-        "/en/method/": ("Method", "How the scenes of this site are written: the words of the Prophet ﷺ quoted from Sahih al-Bukhari, the narration written by the site, and no depiction of him.", f"""<h1>How this site is written</h1>
-<p>1. <strong>We never write the words of the Prophet ﷺ ourselves.</strong> Every quote under “The Messenger of Allah ﷺ said” is taken from Sahih al-Bukhari. The Arabic original is always shown under the English, word for word, with the hadith number.</p>
-<p>2. <strong>The English hadith text</strong> is the translation of Dr. Muhammad Muhsin Khan, as published on <a href="https://sunnah.com/bukhari" rel="noopener">sunnah.com</a>. Before a scene is published, the site’s program looks for each English quote in three copies of this translation (<a href="https://github.com/fawazahmed0/hadith-api" rel="noopener">fawazahmed0/hadith-api</a>, <a href="https://github.com/AhmedBaset/hadith-json" rel="noopener">hadith-json</a> and the <a href="https://www.npmjs.com/package/sunnah" rel="noopener">sunnah</a> package). If one copy differs by a word, the difference is shown under the quote.</p>
-<p>3. <strong>The verses of the Quran</strong> are shown in Arabic. Their meaning in English is the Saheeh International translation, copied from <a href="https://quranenc.com/en/browse/english_saheeh" rel="noopener">QuranEnc.com</a>. We never translate a verse ourselves.</p>
-<p>4. <strong>The narration</strong> (the place, the time, what “you see”) is written by the site, to bring the scene closer. It stays within what the hadith says.</p>
-<p>5. <strong>We never depict the Prophet ﷺ</strong>, neither his face nor his body. His place in the scene is a circle of light, only as a symbol.</p>
-<p>6. <strong>Numbers</strong> are the hadith numbers of sunnah.com; each one is a link to the full text. <strong>Dates</strong> are approximate, to help put the scenes in order.</p>
-<p>If you see a mistake, write to us: <!--email_off--><a href="mailto:{COURRIEL}">{COURRIEL}</a><!--/email_off--></p>"""),
-        "/en/privacy/": ("Privacy", "Privacy policy of As If With Him: no account, no cookies, and only an anonymous count of visits.", """<h1>Privacy</h1>
-<p>We do not ask you for any information, and we do not use cookies.</p>
-<p>We count visits anonymously (GoatCounter), without tracking you and without keeping your address.</p>
-<p>If you write to us by e-mail, we use your message only to answer you, we give it to no one, and we delete it when it is no longer needed.</p>
-<p>The “Listen” button uses your own device’s voice, so the text is not sent to any service. The recitation of the verses comes from everyayah.com, only when you press the button.</p>
-<p>No ads, nothing sold, and your visit is never linked to an account or a name.</p>"""),
-        "/en/terms/": ("Terms of use", "Terms of use of As If With Him: a free site, hadith texts from Sahih al-Bukhari, scenes may be shared with the source.", """<h1>Terms of use</h1>
-<p>The site is free. The Arabic hadith texts are from Sahih al-Bukhari. The English hadith text is the translation of Dr. Muhammad Muhsin Khan (sunnah.com); the meanings of the verses are from Saheeh International (QuranEnc.com). The narration and drawings are the site’s own work, and you may share them with the source.</p>
-<p>This site does not replace the books of the Sira and the scholars; always go back to the text of the hadith under each scene.</p>
-<p>The drawings are symbolic: they do not depict the Prophet ﷺ or any companion; the circle of light only marks his place in the scene.</p>
-<p>The recited verses are by Sheikh Mishary Alafasy, from everyayah.com. If you find a mistake in a text or a number, tell us and we will fix it quickly.</p>"""),
-    }
-    retour = {v: k for k, v in ALT_FIXES.items()}
-    for chemin, (ti, desc, contenu) in fixes_en.items():
-        urls.append(chemin); maj[chemin] = DATE_DEFAUT
-        ecrire(chemin, page(f"{ti} — {NOM_EN}", desc, chemin, f'<article class="lecture">{contenu}</article>', emp, lang="en", alt=retour[chemin]))
+        def carte_tr(s):
+            n = chemins[par(s)].index(s) + 1; e = D["scenes"][s["id"]]
+            return (f'<li><a class="ds-carte scene" href="{C["scene"].format(s["id"])}" data-goatcounter-click="lien-site/mashhad-{s["id"]}">'
+                    f'<span class="num">{n}</span><span><strong>{E(e["titre"])}</strong>'
+                    f'<span class="lieu">{E(e["lieu"])}</span><span class="res">{E(e["resume"])}</span></span></a></li>')
+        sec = {"kubra": [], "yawm": []}
+        for c in scenes["chapitres"]:
+            items = [s for s in liste if s["chapitre"] == c["id"]]
+            if not items:
+                continue
+            if c.get("themes"):
+                for th in c["themes"]:
+                    its = [s for s in items if s.get("theme") == th["id"]]
+                    if its:
+                        sec["yawm"].append(f'<h3 class="chap-titre">{E(D["themes"][th["id"]])}</h3><ol class="scenes">' + "".join(carte_tr(s) for s in its) + "</ol>")
+            else:
+                ct, cs = D["chapitres"][c["id"]]
+                sec["kubra"].append(f'<h3 class="chap-titre">{E(ct)} <small>{E(cs)}</small></h3><ol class="scenes">' + "".join(carte_tr(s) for s in items) + "</ol>")
+        choix = "".join(
+            f'<a class="ds-carte porte" href="#{p}" data-goatcounter-click="bouton/parcours-{p}"><strong>{E(P[p][0])}</strong>'
+            f'<span class="res">{E(P[p][1])}</span><span class="petit">{x["n_scenes"].format(len(chemins[p]))} {x["fl"]}</span></a>' for p in ("yawm", "kubra"))
+        corps = (f'<section class="haut"><div class="haut-art clair" aria-hidden="true">{astre(suffixer(illustration("jour", "montagne"), "j"), False).replace("#5B4630", "#E4CFA6").replace('fill="#FFF4D6" opacity=".8"', 'fill="#FFD86B"').replace(ARIA_AR, aria)}</div>'
+                 f'<div class="haut-art sombre">{astre(suffixer(illustration("nuit", "montagne"), "n"), True).replace(ARIA_AR, aria)}</div><div class="haut-txt">'
+                 f'<h1>{x["h1"]}</h1><p class="phrase">{x["phrase"]}</p>'
+                 f'<p class="choix-titre">{x["choix"]}</p><div class="portes">{choix}</div>'
+                 f'<p class="raccourcis"><a href="{C["manhaj"]}">{x["raccourci"]}</a></p></div></section>'
+                 f'<section class="lecture" id="{x["ancre"]}"><div class="a-savoir"><p class="legende"><span class="point" aria-hidden="true"></span>'
+                 f'{x["legende"]}</p></div>'
+                 f'<h2 id="yawm">{E(P["yawm"][0])}</h2><p class="ajout">{x["intro_yawm"]}</p>'
+                 + "".join(sec["yawm"]) + f'<h2 id="kubra">{E(P["kubra"][0])}</h2>' + "".join(sec["kubra"])
+                 + f'<p class="ajout">{x["ajout"]}</p></section>')
+        urls.append(C["accueil"]); maj[C["accueil"]] = DATE_DEFAUT
+        ecrire(C["accueil"], page(x["titre_acc"], x["desc_acc"], C["accueil"], corps, emp, lang=L, alts_=alts("accueil"),
+                                  jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": x["nom"], "url": DOMAINE + C["accueil"], "inLanguage": L,
+                                          "description": x["desc_acc"], "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}}))
+        for cle_f, (ti, desc, contenu) in x["fixes"].items():
+            chemin = C[cle_f]
+            urls.append(chemin); maj[chemin] = DATE_DEFAUT
+            ecrire(chemin, page(f"{ti} — {x['nom']}", desc, chemin, f'<article class="lecture">{contenu.replace("{c}", COURRIEL)}</article>', emp,
+                                lang=L, alts_=alts(cle_f)))
 
-    (sortie / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                        + "".join(f"<url><loc>{DOMAINE}{u}</loc><lastmod>{maj.get(u) or max(maj.values())}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
+    def alternates(u):   # liens entre langues dans le plan du site (liens_langues.py, point e)
+        for cle_a in ("accueil", "manhaj", "khososiya", "shorout"):
+            a = alts(cle_a)
+            if u in a.values():
+                return a
+        m = re.fullmatch(r"/(?:mashhad|en/scene|fr/scene)/([^/]+)/", u)
+        return alts("scene", m.group(1)) if m else None
+    def bloc_url(u):
+        a = alternates(u)
+        x = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{DOMAINE}{c}"/>' for l, c in a.items()) + \
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{DOMAINE}{a["ar"]}"/>' if a else ""
+        return f"<url><loc>{DOMAINE}{u}</loc><lastmod>{maj.get(u) or max(maj.values())}</lastmod>{x}</url>\n"
+    (sortie / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                        + "".join(bloc_url(u) for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
     (sortie / "robots.txt").write_text((RACINE / "assets/robots-commun.txt").read_text(encoding="utf-8").rstrip() + f"\n\nSitemap: {DOMAINE}/sitemap.xml\n",
                                        encoding="utf-8", newline="\n")
     llms = [f"# {NOM} — سيرة النبي ﷺ من صحيح البخاري", "",
             "> مشاهد مرتبة من حياة النبي ﷺ، يعيشها القارئ كأنه حاضر. كل كلام النبي ﷺ منقول حرفيًا من صحيح البخاري مع رقم الحديث ورابط sunnah.com.", "",
-            f"Site indépendant publié par Clicvia (https://clicvia.com/). Adresse : {DOMAINE}/ . Langue : arabe.", "", "## المشاهد"]
+            f"Site indépendant publié par Clicvia (https://clicvia.com/). Adresse : {DOMAINE}/ . Langues : arabe, anglais (/en/), français (/fr/).", "", "## المشاهد"]
     llms += [f"- [{s['titre']}]({DOMAINE}/mashhad/{s['id']}/) : {s['resume']} (البخاري {'، '.join(map(str, s['hadiths']))})" for s in liste]
-    llms += ["", f"## English version ({DOMAINE}/en/)", "", "Hadith quotes: Muhsin Khan translation (sunnah.com), checked in 3 copies; verse meanings: Saheeh International (QuranEnc).", ""]
-    llms += [f"- [{en['scenes'][s['id']]['titre']}]({DOMAINE}/en/scene/{s['id']}/) : {en['scenes'][s['id']]['resume']} (Bukhari {', '.join(map(str, s['hadiths']))})" for s in liste]
+    for L, x in TXT.items():
+        D = trad[L]
+        llms += ["", f"## {NOMS_LANGUES[L]} ({DOMAINE}{CHEMINS[L]['accueil']})", "", x["llms"], ""]
+        llms += [f"- [{D['scenes'][s['id']]['titre']}]({DOMAINE}{CHEMINS[L]['scene'].format(s['id'])}) : {D['scenes'][s['id']]['resume']} (Bukhari {', '.join(map(str, s['hadiths']))})" for s in liste]
     (sortie / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8", newline="\n")
     cle = "377f054ba9c5ed40d6796adc8d87d1e8"   # clé IndexNow commune (publique), comme tous les sites clicvia
     (sortie / f"{cle}.txt").write_text(cle + "\n", encoding="utf-8", newline="\n")

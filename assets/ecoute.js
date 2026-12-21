@@ -7,7 +7,8 @@
 (function () {
   var b = document.getElementById("ecouter");
   if (!b) return;
-  var EN = document.documentElement.lang === "en", LG = EN ? /^en/i : /^ar/i;   // pages /en/ : voix anglaise, textes anglais
+  var LANGUE = document.documentElement.lang, EN = LANGUE !== "ar", FR = LANGUE === "fr";   // pages /en/ et /fr/ : voix et textes de la page
+  var LG = new RegExp("^" + LANGUE, "i");
   var S = window.speechSynthesis, elts = [];
   var audio = new Audio(), i = 0, morceaux = [], m = 0, actif = false, voix = null, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var msg = null;
@@ -22,7 +23,8 @@
   function aide() {
     var t;
     if (EN) {
-      msg.innerHTML = "<strong>No English voice on this device.</strong> Install one in your device's text-to-speech settings, then reload the page." +
+      msg.innerHTML = FR ? "<strong>Pas de voix française sur cet appareil.</strong> Installe-en une dans les réglages « synthèse vocale » de ton appareil, puis recharge la page." +
+        " Ou appuie encore sur « Écouter » pour entendre seulement la récitation des versets." : "<strong>No English voice on this device.</strong> Install one in your device's text-to-speech settings, then reload the page." +
         " Or press “Listen” again to hear only the recitation of the verses.";
       msg.hidden = false; aideVue = true; return;
     }
@@ -41,7 +43,8 @@
   var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
   function etiquette() {
-    var t = EN ? (actif ? "Pause" : (i || m ? "Continue listening" : "Listen to the scene")) :
+    var t = FR ? (actif ? "Pause" : (i || m ? "Continuer l’écoute" : "Écouter la scène")) :
+            EN ? (actif ? "Pause" : (i || m ? "Continue listening" : "Listen to the scene")) :
                  (actif ? "إيقاف مؤقت" : (i || m ? "تابع الاستماع" : "استمع إلى المشهد"));
     b.innerHTML = actif ? PAUSE : HP; b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", actif);
   }
@@ -58,7 +61,7 @@
   function jouer() {
     if (!actif) return;
     if (i >= elts.length) {
-      var n = document.querySelector(EN ? 'a.prochain[href^="/en/scene/"]' : 'a.prochain[href^="/mashhad/"]');
+      var n = document.querySelector(EN ? 'a.prochain[href^="/' + LANGUE + '/scene/"]' : 'a.prochain[href^="/mashhad/"]');
       if (n && voix) return charger(n.getAttribute("href"));   // sans voix arabe : pas d enchaînement (seuls les versets seraient lus)
       actif = false; i = 0; etiquette(); marquer(); return;
     }

@@ -118,4 +118,8 @@ html[lang=en] [lang=ar]{font-family:var(--ds-police-ar)}
 .sens{margin:.4rem 0 0;font-style:italic}
 .langue{font-weight:600}
 /* petit téléphone : le lien « المنهج / Method » quitte l'en-tête (il reste sur l'accueil et en bas de page) pour garder la langue, le thème et le partage */
-@media (max-width:420px){.menu a[href$="/manhaj/"],.menu a[href$="/method/"]{display:none}}
+/* 3 langues : sur petit téléphone, seuls les liens de langue restent dans l'en-tête (scènes et méthode : accueil et bas de page) */
+@media (max-width:420px){.menu a:not(.langue){display:none}}
+html[lang=fr] body{font-family:var(--ds-police);line-height:1.7}
+html[lang=fr] [lang=ar]{font-family:var(--ds-police-ar)}
+@media (max-width:420px){.ds-entete-in{gap:.4rem;padding-inline:.7rem}.menu{gap:.45rem}.logo{font-size:.95rem;gap:.35rem}}
