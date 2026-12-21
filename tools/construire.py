@@ -262,6 +262,7 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 </div></footer>
 <script src="/assets/partage.js?v={empreinte['partage']}" defer></script>
 <script src="/assets/ecoute.js?v={empreinte['ecoute']}" defer></script>
+<script src="/assets/memoire.js?v={empreinte['memoire']}" defer></script>
 <script src="/assets/stats.js?v=1"></script>
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
@@ -360,6 +361,7 @@ def construire(sortie):
            "theme": hashlib.sha1((RACINE / "assets/theme.js").read_bytes()).hexdigest()[:8],
            "partage": hashlib.sha1((RACINE / "assets/partage.js").read_bytes()).hexdigest()[:8],
            "ecoute": hashlib.sha1((RACINE / "assets/ecoute.js").read_bytes()).hexdigest()[:8],
+           "memoire": hashlib.sha1((RACINE / "assets/memoire.js").read_bytes()).hexdigest()[:8],
            "site": hashlib.sha1((RACINE / "assets/site.css").read_bytes()).hexdigest()[:8]}
     liste = scenes["scenes"]
     nb_h = len({n for s in liste for n in s["hadiths"]})
