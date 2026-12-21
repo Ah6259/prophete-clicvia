@@ -44,7 +44,7 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .haut h1{color:var(--ds-encre)}
 .phrase{font-size:1.1rem;margin:.4rem 0}
 .chiffre{margin:.2rem 0 1rem;color:var(--p-fonce)}
-.raccourcis{display:flex;gap:1.2rem;margin:.9rem 0 0}.raccourcis a{color:var(--ds-encre);min-height:44px;display:inline-flex;align-items:center}
+.raccourcis{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:.9rem 0 0}.raccourcis a{color:var(--ds-encre);min-height:44px;display:inline-flex;align-items:center}
 .haut .porte{box-shadow:0 2px 10px rgba(15,40,60,.12)}
 @media (prefers-color-scheme:dark){
 .haut{color:#fff;background:#0B1530}.haut-art.clair{display:none}.haut-art.sombre{display:block}
