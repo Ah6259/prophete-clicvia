@@ -17,7 +17,9 @@
       try { collecter(document.styleSheets[i].cssRules); } catch (e) { /* feuille d'un autre domaine */ }
     }
   }
-  function lire() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+  // 21/12/2026 (Ahmed) : un site peut choisir son mode quand le visiteur n'a rien choisi : <html data-theme-defaut="dark"> (prophete)
+  var DEFAUT = document.documentElement.getAttribute("data-theme-defaut");
+  function lire() { try { return localStorage.getItem(K) || DEFAUT; } catch (e) { return DEFAUT; } }
   function appliquer(m) {
     lister();
     ORIG.forEach(function (x) {

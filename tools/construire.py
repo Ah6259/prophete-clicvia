@@ -195,7 +195,7 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
     url = DOMAINE + chemin
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme-defaut="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -223,7 +223,7 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 <body>
 <a class="saut" href="#contenu">تخطَّ إلى المحتوى</a>
 <header class="ds-entete"><div class="ds-entete-in">
-<a class="ds-logo logo" href="/"><span class="point" aria-hidden="true"></span>{NOM}</a>
+<a class="ds-logo logo" href="/" translate="no"><span class="point" aria-hidden="true"></span>{NOM}</a>
 <nav class="menu" aria-label="القائمة"><a href="/#mashahid">المشاهد</a><a href="/manhaj/">المنهج</a>
 <button class="partager theme-btn" type="button" hidden aria-label="الوضع الداكن" data-goatcounter-click="bouton/theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><g class="soleil"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="partager" type="button" aria-label="شارك هذه الصفحة" title="شارك" data-goatcounter-click="bouton/partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></nav>
 </div></header>
@@ -383,8 +383,14 @@ def construire(sortie):
         for i in ("ciel", "lum", "halo"):
             svg = svg.replace(f'id="{i}"', f'id="{i}{s}"').replace(f"url(#{i})", f"url(#{i}{s})")
         return svg
-    corps = (f'<section class="haut"><div class="haut-art clair" aria-hidden="true">{suffixer(illustration("jour", "montagne"), "j").replace("#5B4630", "#E4CFA6").replace('fill="#FFF4D6" opacity=".8"', 'fill="#FFD86B"')}</div>'
-             f'<div class="haut-art sombre">{suffixer(illustration("nuit", "montagne"), "n")}</div><div class="haut-txt">'
+    def astre(svg, nuit):   # 21/12/2026 (Ahmed) : soleil (clair) / lune (sombre) DANS la partie visible au téléphone (centre du dessin)
+        a = ('<circle cx="345" cy="48" r="22" fill="#FFF6DC" opacity=".12"/><circle cx="345" cy="48" r="12" fill="#FFF6DC"/>'
+             '<circle cx="351" cy="44" r="10" fill="#0D1834"/>' if nuit else
+             '<circle cx="345" cy="48" r="26" fill="#FFD45E" opacity=".25"/><circle cx="345" cy="48" r="14" fill="#FFC93C"/>')
+        i = svg.index("/>", svg.index('<rect width="800" height="300"')) + 2
+        return svg[:i] + a + svg[i:]
+    corps = (f'<section class="haut"><div class="haut-art clair" aria-hidden="true">{astre(suffixer(illustration("jour", "montagne"), "j"), False).replace("#5B4630", "#E4CFA6").replace('fill="#FFF4D6" opacity=".8"', 'fill="#FFD86B"')}</div>'
+             f'<div class="haut-art sombre">{astre(suffixer(illustration("nuit", "montagne"), "n"), True)}</div><div class="haut-txt">'
              f'<h1>كأنك معه<br>سيرة النبي ﷺ</h1>'
              f'<p class="phrase">عِش حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها من صحيح البخاري.</p>'
              f'<p class="choix-titre">من أين تبدأ؟</p><div class="portes">{choix}</div>'

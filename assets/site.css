@@ -100,3 +100,10 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .prochain .aller{display:block;align-self:stretch;margin-top:.6rem;padding:.7rem 1rem;border-radius:12px;background:var(--ds-p);color:var(--ds-fond);
   font-weight:800;font-size:1.05rem;text-align:center;line-height:1.5}
 .prochain:hover .aller,.prochain:focus-visible .aller{filter:brightness(1.08)}
+/* 21/12/2026 (Ahmed) : en-tête jamais cassé mot par mot (page traduite par le téléphone, petits écrans) : nom du site non traduit,
+   tout sur une ligne ; le menu se serre (petite police) avant de passer à la ligne */
+.ds-entete-in{flex-wrap:nowrap;gap:.5rem}
+.logo{white-space:nowrap;flex:none}
+.menu{gap:.75rem;min-width:0;flex-wrap:nowrap}
+.menu a{white-space:nowrap}
+@media (max-width:420px){.menu{gap:.5rem}.menu a{font-size:.9rem}}
