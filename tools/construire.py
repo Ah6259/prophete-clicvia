@@ -87,7 +87,7 @@ def illustration(ciel, terrain, petit=False, avec=True):
         for k in range(40):
             x, y = (k * 197) % 800, (k * 71) % 150
             d.append(f'<circle cx="{x}" cy="{y}" r="{1 + k % 3 * .5}" fill="#fff" opacity="{.35 + (k % 4) * .15:.2f}"/>')
-        d.append('<circle cx="660" cy="60" r="20" fill="#F4F1E1" opacity=".9"/>')
+        d.append('<circle cx="660" cy="60" r="20" fill="#FFF6DC"/>')
     elif ciel in ("jour", "aube", "crepuscule"):
         y = {"jour": 55, "aube": 230, "crepuscule": 215}[ciel]
         d.append(f'<circle cx="140" cy="{y}" r="34" fill="#FFF4D6" opacity=".8"/>')
@@ -322,7 +322,12 @@ def construire(sortie):
         f'<span class="res">{E(PARCOURS[p][1])}</span><span class="petit">{compter(len(chemins[p]), "مشهدًا", "مشهد", "مشاهد")} ←</span></a>' for p in ("kubra", "yawm"))
     cartes = [f'<h2 id="kubra">{E(PARCOURS["kubra"][0])}</h2>'] + sections["kubra"] + \
              [f'<h2 id="yawm">{E(PARCOURS["yawm"][0])}</h2><p class="ajout">كيف كان يعيش ﷺ يومًا بيوم، لنتعلّم منه.</p>'] + sections["yawm"]
-    corps = (f'<section class="haut"><div class="haut-art">{illustration("nuit", "montagne")}</div><div class="haut-txt">'
+    def suffixer(svg, s):   # deux dessins dans la même page : identifiants de dégradés distincts
+        for i in ("ciel", "lum", "halo"):
+            svg = svg.replace(f'id="{i}"', f'id="{i}{s}"').replace(f"url(#{i})", f"url(#{i}{s})")
+        return svg
+    corps = (f'<section class="haut"><div class="haut-art clair" aria-hidden="true">{suffixer(illustration("jour", "montagne"), "j").replace("#5B4630", "#E4CFA6").replace('fill="#FFF4D6" opacity=".8"', 'fill="#FFD86B"')}</div>'
+             f'<div class="haut-art sombre">{suffixer(illustration("nuit", "montagne"), "n")}</div><div class="haut-txt">'
              f'<h1>كأنك معه<br>سيرة النبي ﷺ</h1>'
              f'<p class="phrase">عِش حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها من صحيح البخاري.</p>'
              f'<p class="chiffre"><strong>{compter(len(liste), "مشهدًا", "مشهد", "مشاهد")}</strong> · <strong>{compter(nb_p, "قولًا", "قول", "أقوال")}</strong> من كلامه ﷺ · من <strong>{compter(nb_h, "حديثًا", "حديث", "أحاديث")}</strong></p>'
