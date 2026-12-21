@@ -71,7 +71,19 @@ def main(sortie):
         f = sortie / "fr/scene" / s["id"] / "index.html"
         if not f.exists() or '<html lang="fr" dir="ltr"' not in f.read_text(encoding="utf-8")[:200]:
             defauts.append(f"{s['id']} : page française absente ou pas en français")
-    pages = list(sortie.rglob("*.html"))
+    # 21/12/2026 (Ahmed) : récit vocalisé pour la voix ; mêmes lettres que le texte affiché, assez de voyelles
+    voy = json.loads((RACINE / "donnees/voyelles.json").read_text(encoding="utf-8"))
+    har = re.compile("[ً-ْٰ]")
+    for s in scenes["scenes"]:
+        v = voy.get(s["id"], {})
+        textes = [(k, s[k], v.get(k)) for k in ("titre", "resume", "lecon", "suite") if s.get(k)]
+        textes += [(f"bloc {i}", b["texte"], v.get("blocs", {}).get(str(i))) for i, b in enumerate(s["blocs"]) if b["type"] == "recit"]
+        for k, t, tv in textes:
+            if not tv or har.sub("", tv) != har.sub("", t):
+                defauts.append(f"{s['id']} : {k} sans voyelles pour la voix ou lettres différentes (donnees/voyelles.json)")
+            elif len(har.findall(tv)) < 0.5 * len(re.findall("[ء-ي]", t)):
+                defauts.append(f"{s['id']} : {k} trop peu vocalisé pour la voix")
+    pages =list(sortie.rglob("*.html"))
     for p in pages:
         t = p.read_text(encoding="utf-8")
         if "/assets/stats.js" not in t or "gc.zgo.at/count.js" not in t:

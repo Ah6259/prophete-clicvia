@@ -272,12 +272,28 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 
 def dire(t):
     """Texte prononcé par la voix de l'appareil : ﷺ dit en toutes lettres, guillemets et signes retirés."""
-    return re.sub(r"\s+", " ", re.sub("[«»﴿﴾*]", "", t.replace("ﷺ", " صلى الله عليه وسلم"))).strip()
+    return re.sub(r"\s+", " ", re.sub("[«»﴿﴾*]", "", t.replace("ﷺ", " صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ"))).strip()
 
 
-def bloc_html(b, hadiths, sid):
+HARAKAT = re.compile("[\u064B-\u0652\u0670]")
+VOY = {}   # donnees/voyelles.json : récit vocalisé, SEULEMENT pour la voix (21/12/2026, Ahmed) ; l'écran garde le texte d'origine
+
+
+def voc(sid, champ, t, i=None):
+    """Version vocalisée de t pour la voix ; refusée si une seule lettre diffère du texte affiché."""
+    v = VOY.get(sid, {}).get(champ)
+    if i is not None:
+        v = (v or {}).get(str(i))
+    if not v:
+        raise SystemExit(f"[{sid}] voyelles.json : {champ}{'' if i is None else ' ' + str(i)} sans version vocalisée")
+    if HARAKAT.sub("", v) != HARAKAT.sub("", t):
+        raise SystemExit(f"[{sid}] voyelles.json : {champ}{'' if i is None else ' ' + str(i)} ne correspond plus au texte affiché")
+    return v
+
+
+def bloc_html(b, hadiths, sid, i=None):
     if b["type"] == "recit":
-        return f'<p class="recit" data-lire="{E(dire(b["texte"]))}">{E(b["texte"])}</p>'
+        return f'<p class="recit" data-lire="{E(dire(voc(sid, "blocs", b["texte"], i)))}">{E(b["texte"])}</p>'
     h = hadiths.get(str(b["hadith"]))
     if not h:
         raise SystemExit(f"[{sid}] hadith {b['hadith']} absent de donnees/hadiths.json : lancer tools/importer_hadiths.py")
@@ -291,7 +307,7 @@ def bloc_html(b, hadiths, sid):
     if b.get("variante"):   # écart entre les copies de Bukhari (tools/verifier_sources.py) : toujours affiché, jamais caché
         lien += f'<p class="variante">اختلاف بين النسخ: {E(b["variante"])}</p>'
     if b["type"] == "parole":
-        return (f'<figure class="parole" data-lire="{E(dire("قال رسول الله ﷺ: " + t))}"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
+        return (f'<figure class="parole" data-lire="{E(dire("قَالَ رَسُولُ اللَّهِ ﷺ: " + t))}"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
                 f'<blockquote class="ds-coran">«{E(t)}»</blockquote>{lien}</figure>')
     if b["type"] == "qawl":
         return (f'<figure class="qawl" data-lire="{E(dire(b["qui"] + ": " + t))}"><figcaption>{E(b["qui"])}</figcaption>'
@@ -354,6 +370,7 @@ VERIF = ('<p class="verif">✓ كل نص منقول في هذا المشهد ت�
 def construire(sortie):
     scenes = json.loads((RACINE / "donnees/scenes.json").read_text(encoding="utf-8"))
     hadiths = json.loads((RACINE / "donnees/hadiths.json").read_text(encoding="utf-8"))["hadiths"]
+    VOY.update(json.loads((RACINE / "donnees/voyelles.json").read_text(encoding="utf-8")))
     if sortie.exists():
         shutil.rmtree(sortie)
     shutil.copytree(RACINE / "assets", sortie / "assets")
@@ -382,20 +399,21 @@ def construire(sortie):
     for k, s in enumerate(liste):
         chemin = f"/mashhad/{s['id']}/"
         urls.append(chemin)
-        blocs = "\n".join(bloc_html(b, hadiths, s["id"]) for b in s["blocs"])
+        blocs = "\n".join(bloc_html(b, hadiths, s["id"], i) for i, b in enumerate(s["blocs"]))
         p = par(s); ch = chemins[p]; j = ch.index(s)
         prec = ch[j - 1] if j else None
         suiv = ch[j + 1] if j + 1 < len(ch) else None
         autre = "yawm" if p == "kubra" else "kubra"
         if suiv:
             accroche = s.get("suite") or suiv["resume"]
+            accroche_v = voc(s["id"], "suite", s["suite"]) if s.get("suite") else voc(suiv["id"], "resume", suiv["resume"])
             teaser = (f'<a class="ds-carte prochain" href="/mashhad/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}"'
-                      f' data-lire="{E(dire(accroche + " المشهد التالي: " + suiv["titre"]))}">'
+                      f' data-lire="{E(dire(accroche_v + " الْمَشْهَدُ التَّالِي: " + voc(suiv["id"], "titre", suiv["titre"])))}">'
                       f'<span class="accroche">{E(accroche)}</span>'
                       f'<span class="aller">المشهد التالي: {E(suiv["titre"])} ←</span></a>')
         else:
             teaser = (f'<a class="ds-carte prochain" href="/mashhad/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}"'
-                      f' data-lire="{E(dire((s.get("suite") or "") + " " + PARCOURS[autre][0]))}">'
+                      f' data-lire="{E(dire((voc(s["id"], "suite", s["suite"]) if s.get("suite") else "") + " " + PARCOURS[autre][0]))}">'
                       + (f'<span class="accroche">{E(s["suite"])}</span>' if s.get("suite") else "")
                       + f'<span class="res">انتهى هذا الطريق. {E(PARCOURS[autre][1])}</span>'
                       f'<span class="aller">تابع مع: {E(PARCOURS[autre][0])} ←</span></a>')
@@ -403,13 +421,13 @@ def construire(sortie):
         nav += f'<a href="/mashhad/{prec["id"]}/">→ {E(prec["titre"])}</a>' if prec else "<span></span>"
         nav += f'<a href="/#{p}">كل مشاهد هذا الطريق</a></nav>'
         chap = next(c for c in scenes["chapitres"] if c["id"] == s["chapitre"])
-        lecon = (f'<aside class="lecon" data-lire="{E(dire("ما تتعلّمه من هذا المشهد: " + s["lecon"]))}"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
+        lecon = (f'<aside class="lecon" data-lire="{E(dire("مَا تَتَعَلَّمُهُ مِنْ هَذَا الْمَشْهَدِ: " + voc(s["id"], "lecon", s["lecon"])))}"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
                  f'<p class="note">هذه الفقرة من كتابة الموقع، وليست من نص الحديث.</p></aside>') if s.get("lecon") else ""
         legende = ('<p class="legende">بعد وفاته ﷺ لا تظهر الدائرة المضيئة في المشهد.</p>' if s.get("sans_lumiere") else
                    '<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>')
         corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere"))}</div>'
                  f'<article class="lecture"><p class="chap">{E(PARCOURS[p][0])} · {E(chap["titre"])} · المشهد {j + 1} من {len(ch)}</p>'
-                 f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
+                 f'<h1 data-lire="{E(dire(voc(s["id"], "titre", s["titre"])))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
                  f'<p class="ecoute"><button id="ecouter" class="ecoute-btn" type="button" hidden aria-label="استمع إلى المشهد" title="استمع إلى المشهد" data-goatcounter-click="bouton/ecouter"></button>'
                  f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
                  f'{blocs}{lecon}{teaser}{nav}</article>')
