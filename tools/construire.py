@@ -289,10 +289,9 @@ def construire(sortie):
         corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere"))}</div>'
                  f'<article class="lecture"><p class="chap">{E(PARCOURS[p][0])} · {E(chap["titre"])} · المشهد {j + 1} من {len(ch)}</p>'
                  f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
-                 f'{legende}'
-                 f'<p class="ecoute"><button id="ecouter" class="ds-btn" type="button" hidden data-goatcounter-click="bouton/ecouter">▶ استمع إلى المشهد</button>'
+                 f'<p class="ecoute"><button id="ecouter" class="ecoute-btn" type="button" hidden aria-label="استمع إلى المشهد" title="استمع إلى المشهد" data-goatcounter-click="bouton/ecouter"></button>'
                  f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
-                 f'{blocs}{lecon}{teaser}<section class="sources"><h2>المصدر</h2>{VERIF}{"".join(sources)}</section>{nav}</article>')
+                 f'{blocs}{lecon}{teaser}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
         maj[chemin] = s.get("maj", DATE_DEFAUT)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["titre"], "inLanguage": "ar", "url": DOMAINE + chemin,
               "description": s["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
@@ -338,7 +337,9 @@ def construire(sortie):
              f'<p class="chiffre"><strong>{compter(len(liste), "مشهدًا", "مشهد", "مشاهد")}</strong> · <strong>{compter(nb_p, "قولًا", "قول", "أقوال")}</strong> من كلامه ﷺ · من <strong>{compter(nb_h, "حديثًا", "حديث", "أحاديث")}</strong></p>'
              f'<p class="choix-titre">من أين تبدأ؟</p><div class="portes">{choix}</div>'
              f'<p class="raccourcis"><a href="/manhaj/">كيف كُتب هذا الموقع؟</a><a href="/video/">▶ فيديو تعريفي</a></p></div></section>'
-             f'<section class="lecture" id="mashahid">{"".join(cartes)}'
+             f'<section class="lecture" id="mashahid"><div class="a-savoir"><p class="legende"><span class="point" aria-hidden="true"></span>'
+             f'في كل مشهد، الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>'
+             f'{VERIF.replace("في هذا المشهد", "في هذا الموقع")}</div>{"".join(cartes)}'
              f'<p class="ajout">تُضاف مشاهد جديدة تباعًا، بالترتيب.</p>'
              f'<p class="ajout"><a href="/video/" data-goatcounter-click="lien-site/video">▶ فيديو تعريفي بالموقع</a></p></section>')
     ecrire("/", page(f"{NOM} — سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا",

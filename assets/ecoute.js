@@ -31,7 +31,13 @@
       "<br>بعد التثبيت، أعد تحميل الصفحة. أو اضغط «استمع» مرة أخرى لتسمع تلاوة الآيات فقط.";
     msg.hidden = false; aideVue = true;
   }
-  function etiquette() { b.textContent = actif ? "⏸ إيقاف مؤقت" : (i || m ? "▶ تابع الاستماع" : "▶ استمع إلى المشهد"); b.setAttribute("aria-pressed", actif); }
+  // petit bouton rond « haut-parleur » (Ahmed 21/12 : comme sur les autres sites, pas un grand bouton)
+  var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+  function etiquette() {
+    var t = actif ? "إيقاف مؤقت" : (i || m ? "تابع الاستماع" : "استمع إلى المشهد");
+    b.innerHTML = actif ? PAUSE : HP; b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", actif);
+  }
   function marquer() {
     elts.forEach(function (e, k) { e.classList.toggle("lu", k === i && actif); });
     if (actif && elts[i]) elts[i].scrollIntoView({ block: "center", behavior: calme ? "auto" : "smooth" });
