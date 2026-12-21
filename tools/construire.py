@@ -480,7 +480,7 @@ def construire(sortie):
              f'<h1>كأنك معه<br>سيرة النبي ﷺ</h1>'
              f'<p class="phrase">عِش حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها من صحيح البخاري.</p>'
              f'<p class="choix-titre">من أين تبدأ؟</p><div class="portes">{choix}</div>'
-             f'<p class="raccourcis"><a href="/manhaj/">كيف كُتب هذا الموقع؟</a><a href="/video/">▶ فيديو تعريفي</a></p></div></section>'
+             f'<p class="raccourcis"><a href="/manhaj/">كيف كُتب هذا الموقع؟</a></p></div></section>'
              f'<section class="lecture" id="mashahid"><div class="a-savoir"><p class="legende"><span class="point" aria-hidden="true"></span>'
              f'في كل مشهد، الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>'
              f'</div>{"".join(cartes)}'   # 21/12/2026 (Ahmed) : ligne des chiffres et ligne « vérifié dans 3 copies » retirées de l'accueil (expliqué dans /manhaj/)

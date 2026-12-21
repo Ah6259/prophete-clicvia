@@ -8,7 +8,7 @@
   var b = document.getElementById("ecouter");
   if (!b) return;
   var LANGUE = document.documentElement.lang, EN = LANGUE !== "ar", FR = LANGUE === "fr";   // pages /en/ et /fr/ : voix et textes de la page
-  var LG = new RegExp("^" + LANGUE, "i");
+  var LG = new RegExp("^" + LANGUE, "i"), DEF = { ar: "ar-SA", en: "en-US", fr: "fr-FR" }[LANGUE] || LANGUE;
   var S = window.speechSynthesis, elts = [];
   var audio = new Audio(), i = 0, morceaux = [], m = 0, actif = false, voix = null, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var msg = null;
@@ -71,7 +71,7 @@
     if (!actif) return;
     if (i >= elts.length) {
       var n = document.querySelector(EN ? 'a.prochain[href^="/' + LANGUE + '/scene/"]' : 'a.prochain[href^="/mashhad/"]');
-      if (n && voix && parle) return charger(n.getAttribute("href"));   // enchaînement seulement si la voix a VRAIMENT parlé dans cette scène
+      if (n && parle) return charger(n.getAttribute("href"));   // enchaînement seulement si la voix a VRAIMENT parlé dans cette scène
       actif = false; entame = false; i = 0; etiquette(); marquer(); return;
     }
     var e = elts[i]; marquer();
@@ -82,13 +82,14 @@
       audio.onended = jouer; audio.onerror = jouer; audio.play().catch(function () { suivant(); });
       return;
     }
-    if (!S || !voix) return suivant();   // sans voix arabe : seulement les versets (après l'aide, voir le clic)
+    if (!S) return suivant();   // navigateur sans voix : seulement les versets (après l'aide, voir le clic)
     if (!morceaux.length) morceaux = couper(e.dataset.lire);
     if (m >= morceaux.length) return suivant();
     // 21/12/2026 (Ahmed, téléphone : « il saute à la fin de la page sans rien écouter ») : une voix qui échoue sans bruit
     // (erreur, fin immédiate, ou rien du tout) ne fait plus défiler la scène : un essai sans voix imposée, puis arrêt + aide.
     var u = new SpeechSynthesisUtterance(morceaux[m++]), j = ++jeton, parti = false, fini = false;
-    u.lang = voix.lang; if (!sansVoix) u.voice = voix; u.rate = 0.85; u.pitch = 1;
+    // 21/12/2026 (Ahmed, Samsung Internet : voix arabe installée mais liste des voix vide) : on essaie quand même avec la langue seule
+    u.lang = voix ? voix.lang : DEF; if (voix && !sansVoix) u.voice = voix; u.rate = 0.85; u.pitch = 1;
     function echec() { if (fini || j !== jeton) return; fini = true; clearTimeout(garde); rate(); }
     u.onstart = function () { if (j !== jeton) return; parti = true; parle = true; echecs = 0; clearTimeout(garde); };
     u.onend = function () { if (fini || j !== jeton) return; if (!parti) return echec(); fini = true; setTimeout(jouer, 250); };
@@ -100,7 +101,7 @@
   function rate() {   // la voix n'a pas parlé : on reprend le même morceau une fois, sans imposer la voix ; sinon on s'arrête
     if (!actif) return;
     m--; echecs++;
-    if (echecs === 1) { sansVoix = true; setTimeout(jouer, 300); return; }
+    if (echecs === 1 && voix) { sansVoix = true; setTimeout(jouer, 300); return; }
     actif = false; entame = false; etiquette(); marquer(); aide(true);
   }
   function charger(url) {   // scène suivante sans quitter la page : la lecture continue
@@ -118,7 +119,7 @@
     if (actif) { actif = false; if (S) S.cancel(); audio.pause(); if (m) m--; }
     else {
       if (S) choisir();
-      if ((!S || !voix) && !aideVue) { aide(); return; }   // 1er clic sans voix arabe : l'aide, rien ne démarre
+      if (!S && !aideVue) { aide(); return; }   // navigateur sans lecture vocale : l'aide, rien ne démarre (liste des voix vide = on essaie quand même)
       actif = true; entame = true; jouer();
     }
     etiquette(); marquer();
