@@ -65,7 +65,8 @@ def lumiere(x, y, r=26):
             f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#lum)"/>')
 
 
-def illustration(ciel, terrain, petit=False):
+def illustration(ciel, terrain, petit=False, avec=True):
+    lum = lumiere if avec else (lambda *a, **k: "")   # après sa mort ﷺ : pas de cercle de lumière
     haut, bas, sol = CIELS[ciel]
     d = [f'<svg class="art" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" role="img" '
          f'aria-label="مشهد مرسوم؛ الدائرة المضيئة ترمز إلى موضع النبي ﷺ">',
@@ -87,20 +88,20 @@ def illustration(ciel, terrain, petit=False):
     if terrain == "montagne":
         d.append(f'<path d="M0 300 L0 230 L160 150 L300 60 L420 120 L520 90 L800 240 L800 300Z" fill="{sol}"/>'
                  '<path d="M270 175 q30 -34 60 0 v24 h-60z" fill="#000" opacity=".55"/>')
-        d.append(lumiere(300, 182, 16))
+        d.append(lum(300, 182, 16))
     elif terrain == "ville":
         d.append(f'<path d="M0 300 V250 h60 v-30 h50 v40 h40 v-55 h70 v45 h60 v-25 h80 v35 h50 v-50 h90 v40 h70 v-20 h60 v30 h70 V300Z" fill="{sol}"/>')
-        d.append(lumiere(400, 232, 18))
+        d.append(lum(400, 232, 18))
     elif terrain == "kaaba":
         d.append(f'<path d="M0 300 V255 Q400 235 800 255 V300Z" fill="{sol}"/>'
                  '<path d="M330 252 V170 L410 155 L470 172 V250 L410 262Z" fill="#111"/>'
                  '<path d="M330 186 L410 171 L470 188 V195 L410 178 L330 193Z" fill="#C9A227"/>'
                  '<path d="M410 155 V262" stroke="#000" stroke-width="2"/>')
-        d.append(lumiere(560, 232, 18))
+        d.append(lum(560, 232, 18))
     elif terrain == "desert":
         d.append(f'<path d="M0 300 V220 Q150 180 300 215 T600 205 T800 215 V300Z" fill="{sol}" opacity=".75"/>'
                  f'<path d="M0 300 V250 Q200 220 400 250 T800 245 V300Z" fill="{sol}"/>')
-        d.append(lumiere(430, 228, 18))
+        d.append(lum(430, 228, 18))
     elif terrain == "palmiers":
         d.append(f'<path d="M0 300 V245 Q400 225 800 245 V300Z" fill="{sol}"/>')
         for x, h in ((90, 120), (170, 95), (620, 130), (700, 100)):
@@ -109,19 +110,19 @@ def illustration(ciel, terrain, petit=False):
                      f'<path d="M{x+2} {top} q-40 5 -55 30 M{x+2} {top} q40 5 55 30 M{x+2} {top} q-25 -20 -50 -10 M{x+2} {top} q25 -20 50 -10" '
                      f'stroke="{sol}" stroke-width="6" fill="none" stroke-linecap="round"/>')
         d.append('<rect x="340" y="205" width="120" height="40" fill="#6B5537" opacity=".9"/>')
-        d.append(lumiere(400, 230, 18))
+        d.append(lum(400, 230, 18))
     elif terrain == "interieur":   # pièce : mur de terre, fenêtre en arc sur le ciel, lampe, natte
         d.append('<path d="M0 0H800V300H0Z M560 70 v110 h110 v-110 a55 55 0 0 0 -110 0Z" fill="#5A4329" fill-rule="evenodd"/>'
                  '<rect x="0" y="250" width="800" height="50" fill="#3E2E1C"/><rect x="180" y="238" width="300" height="16" rx="4" fill="#8A6A3C"/>'
                  '<circle cx="110" cy="120" r="34" fill="#FFD27A" opacity=".18"/><path d="M100 132h20l-4 14h-12z" fill="#2B1F12"/>'
                  '<path d="M110 118c6 6 4 12 0 14c-4-2-6-8 0-14z" fill="#FFC95C"/>')
-        d.append(lumiere(330, 210, 20))
+        d.append(lum(330, 210, 20))
     elif terrain == "mosquee":    # piliers en troncs de palmier, toit de palmes
         d.append(f'<rect x="0" y="0" width="800" height="46" fill="{sol}"/>')
         for x in (70, 230, 390, 550, 710):
             d.append(f'<rect x="{x}" y="46" width="22" height="214" fill="{sol}"/>')
         d.append(f'<rect x="0" y="258" width="800" height="42" fill="{sol}" opacity=".9"/>')
-        d.append(lumiere(470, 222, 18))
+        d.append(lum(470, 222, 18))
     d.append("</svg>")
     return "".join(d)
 
@@ -249,10 +250,12 @@ def construire(sortie):
         chap = next(c for c in scenes["chapitres"] if c["id"] == s["chapitre"])
         lecon = (f'<aside class="lecon" data-lire="{E(dire("ما تتعلّمه من هذا المشهد: " + s["lecon"]))}"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
                  f'<p class="note">هذه الفقرة من كتابة الموقع، وليست من نص الحديث.</p></aside>') if s.get("lecon") else ""
-        corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"])}</div>'
+        legende = ('<p class="legende">بعد وفاته ﷺ لا تظهر الدائرة المضيئة في المشهد.</p>' if s.get("sans_lumiere") else
+                   '<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>')
+        corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere"))}</div>'
                  f'<article class="lecture"><p class="chap">{E(chap["titre"])} · المشهد {k + 1}</p>'
                  f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
-                 f'<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>'
+                 f'{legende}'
                  f'<p class="ecoute"><button id="ecouter" class="ds-btn" type="button" hidden data-goatcounter-click="bouton/ecouter">▶ استمع إلى المشهد</button>'
                  f'<span id="ecouter-msg" hidden>لا يوجد صوت عربي على هذا الجهاز؛ ستُسمع الآيات فقط.</span></p>'
                  f'{blocs}{lecon}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
