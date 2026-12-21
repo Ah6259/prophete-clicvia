@@ -11,7 +11,7 @@
 // Bouton « ↑ الأعلى » (Ahmed 21/12/2026 : revenir vite en haut quand on est au milieu des scènes) : visible après avoir descendu.
 (function () {
   var b = document.createElement("button");
-  b.type = "button"; b.className = "vers-haut"; b.hidden = true; b.textContent = "↑ الأعلى";
+  b.type = "button"; b.className = "vers-haut"; b.hidden = true; b.textContent = "↑"; b.setAttribute("aria-label", "العودة إلى الأعلى"); b.title = "العودة إلى الأعلى";
   b.setAttribute("aria-label", "العودة إلى أعلى الصفحة"); b.setAttribute("data-goatcounter-click", "bouton/haut");
   document.body.appendChild(b);
   var calme = matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -107,3 +107,6 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .menu{gap:.75rem;min-width:0;flex-wrap:nowrap}
 .menu a{white-space:nowrap}
 @media (max-width:420px){.menu{gap:.5rem}.menu a{font-size:.9rem}}
+/* 21/12/2026 (Ahmed) : bouton « ↑ » = petit rond, ne cache plus le texte des cartes */
+.vers-haut{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:1.3rem;line-height:1;opacity:.92}
+.vers-haut[hidden]{display:none}

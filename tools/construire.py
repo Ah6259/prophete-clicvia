@@ -369,7 +369,7 @@ def construire(sortie):
             for th in c["themes"]:
                 its = [s for s in items if s.get("theme") == th["id"]]
                 if its:
-                    sections["yawm"].append(f'<h3 class="chap-titre">{E(th["titre"])} <small>{len(its)}</small></h3><ol class="scenes">'
+                    sections["yawm"].append(f'<h3 class="chap-titre">{E(th["titre"])}</h3><ol class="scenes">'
                                             + "".join(carte(s) for s in its) + "</ol>")
         else:
             sections["kubra"].append(f'<h3 class="chap-titre">{E(c["titre"])} <small>{E(c["sous"])}</small></h3><ol class="scenes">'
