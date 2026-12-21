@@ -1,0 +1,55 @@
+/* prophete.clicvia.com — seulement la couleur d'identité et ce qui est propre au site ; le reste = clicvia-ds (§ 91) */
+*,*::before,*::after{box-sizing:border-box}
+:root{--p:#0F6B5A;--p-fonce:#0B5345;--p-clair:#E3F1EC;--p-sombre:#62C7AE;--p-fonce-sombre:#8FD9C5;--p-clair-sombre:#123129;
+  --or:#B07A10;--parole-fond:#FBF5E6;--qawl-fond:var(--ds-surface-2)}
+@media (prefers-color-scheme:dark){:root{--or:#F2B33D;--parole-fond:#2A2414}}
+body{margin:0;background:var(--ds-fond);color:var(--ds-encre);font-family:var(--ds-police-ar);line-height:1.9}
+a{color:var(--ds-p)}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;color:var(--ds-encre)}
+.point{display:inline-block;width:.8em;height:.8em;border-radius:50%;flex:none;
+  background:radial-gradient(circle,#FFFDF5 0,#FFE9A8 55%,#F2B33D 100%);box-shadow:0 0 .6em #F2B33D}
+.menu{display:flex;gap:1rem}.menu a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lecture{max-width:42rem;margin:0 auto;padding:1.25rem 1rem 2rem}
+.art{display:block;width:100%;height:100%}
+.scene-art{height:clamp(170px,32vw,300px);overflow:hidden}
+.chap{margin:0;color:var(--ds-doux);font-size:var(--ds-t-sm)}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.4;margin:.2rem 0}
+.meta{margin:0 0 .6rem;color:var(--ds-doux);font-size:var(--ds-t-sm)}
+.legende{display:flex;gap:.5rem;align-items:center;font-size:var(--ds-t-xs);color:var(--ds-doux);
+  border-block:1px solid var(--ds-ligne,#d6dbe1);padding:.4rem 0;margin:0 0 1.2rem}
+.recit{font-size:1.06rem;margin:0 0 1.1rem}
+figure{margin:0 0 1.3rem;padding:.8rem 1rem;border-radius:var(--ds-r)}
+figure blockquote{margin:0;font-size:1.45rem;line-height:2}
+figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);font-weight:700;margin-bottom:.2rem}
+.parole{background:var(--parole-fond);border-inline-start:5px solid var(--or)}
+.parole figcaption{color:var(--or)}
+.qawl{background:var(--qawl-fond);border-inline-start:5px solid var(--ds-doux)}
+.qawl figcaption{color:var(--ds-doux)}
+.qawl blockquote{font-size:1.3rem}
+.verset{text-align:center;border:1px solid var(--ds-p);background:var(--ds-p-clair)}
+.ref{display:inline-block;font-size:var(--ds-t-xs);color:var(--ds-doux);margin-top:.2rem;min-height:24px}
+.sources h2{font-size:1.1rem;margin-top:2rem}
+.source{border:1px solid var(--ds-ligne,#d6dbe1);border-radius:var(--ds-r);padding:.5rem .9rem;margin-bottom:.6rem;background:var(--ds-surface)}
+.source summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.source .ds-coran{font-size:1.2rem;line-height:2.1}
+.suite{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem}
+.suite a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+/* accueil (§ 97 : titre, 1 phrase, 1 chiffre, 1 bouton, 2 raccourcis) */
+.haut{position:relative;color:#fff;background:#0B1530}
+.haut-art{position:absolute;inset:0;opacity:.85}
+.haut-txt{position:relative;max-width:42rem;margin:0 auto;padding:2.2rem 1rem 2.4rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.haut h1{color:#fff}
+.phrase{font-size:1.1rem;margin:.4rem 0}
+.chiffre{margin:.2rem 0 1rem;color:#FFE9A8}
+.raccourcis{display:flex;gap:1.2rem;margin:.9rem 0 0}.raccourcis a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+.chap-titre{margin:1.6rem 0 .6rem;font-size:1.15rem}.chap-titre small{font-weight:400;color:var(--ds-doux);font-size:.85rem}
+.scenes{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.scene{display:flex;gap:.9rem;align-items:flex-start;text-decoration:none;color:var(--ds-encre);padding:.8rem 1rem}
+.scene strong{display:block}
+.num{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--ds-p-clair);color:var(--ds-p);font-weight:700}
+.lieu,.res{display:block;font-size:var(--ds-t-sm);color:var(--ds-doux);line-height:1.6}
+.ajout{color:var(--ds-doux);font-size:var(--ds-t-sm);margin-top:1rem}
+.ds-pied p{font-size:var(--ds-t-sm)}
+/* lien « تخطَّ إلى المحتوى » : caché, visible au clavier ; jamais hors écran en RTL (sinon la page déborde de 23 px) */
+.saut{position:absolute;top:0;inset-inline-start:0;transform:translateY(-120%);background:var(--ds-p);color:#fff;padding:.6rem 1rem;z-index:9}
+.saut:focus{transform:none}
