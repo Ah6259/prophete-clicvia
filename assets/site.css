@@ -71,9 +71,9 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .portes{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 @media(max-width:520px){.portes{grid-template-columns:1fr}}
 .porte,.prochain{display:flex;flex-direction:column;gap:.25rem;text-decoration:none;text-shadow:none;color:var(--ds-encre);min-height:44px}
-.porte strong{font-size:1.1rem;color:var(--p)}
+.porte strong{font-size:1.1rem;color:var(--ds-p)}
 .porte .res,.prochain .res{color:var(--ds-doux);font-size:var(--ds-t-sm)}
-.porte .petit,.prochain .petit{font-weight:700;color:var(--p);font-size:var(--ds-t-sm)}
-.prochain{margin:2rem 0 1rem;border-inline-start:4px solid var(--p)}
+.porte .petit,.prochain .petit{font-weight:700;color:var(--ds-p);font-size:var(--ds-t-sm)}
+.prochain{margin:2rem 0 1rem;border-inline-start:4px solid var(--ds-p)}
 .prochain strong{font-size:1.15rem}
 #kubra,#yawm{scroll-margin-top:1rem;margin-top:2rem}
