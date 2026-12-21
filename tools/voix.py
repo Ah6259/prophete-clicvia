@@ -48,7 +48,7 @@ def main(sid, modele, sortie):
             urllib.request.urlretrieve(f"https://everyayah.com/data/Alafasy_128kbps/{v}.mp3", mp3)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ar", "22050", "-ac", "1", str(f)], check=True)
         liste += [f, tmp / "pause.wav"]
-    (tmp / "liste.txt").write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in liste), encoding="utf-8")
+    (tmp / "liste.txt").write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in liste), encoding="utf-8", newline="\n")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(tmp / "liste.txt"),
                     "-af", "loudnorm=I=-18", "-ac", "1", "-b:a", "48k", str(sortie / f"{sid}.mp3")], check=True)
     print(f"{sid}.mp3 : {len(liste) // 2} morceaux")
