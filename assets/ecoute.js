@@ -20,11 +20,11 @@
   if (S) { choisir(); S.onvoiceschanged = choisir; }
   // Pas de voix arabe sur l'appareil (demande d'Ahmed, 21/12/2026) : on explique comment l'installer, selon l'appareil
   var ua = navigator.userAgent, aideVue = false;
-  function aide() {
+  function aide(panne) {
     var t;
     if (EN) {
-      msg.innerHTML = FR ? "<strong>Pas de voix française sur cet appareil.</strong> Installe-en une dans les réglages « synthèse vocale » de ton appareil, puis recharge la page." +
-        " Ou appuie encore sur « Écouter » pour entendre seulement la récitation des versets." : "<strong>No English voice on this device.</strong> Install one in your device's text-to-speech settings, then reload the page." +
+      msg.innerHTML = FR ? "<strong>" + (panne ? "La voix de l’appareil n’a pas pu lire la scène." : "Pas de voix française sur cet appareil.") + "</strong> Installe-en une dans les réglages « synthèse vocale » de ton appareil, puis recharge la page." +
+        " Ou appuie encore sur « Écouter » pour entendre seulement la récitation des versets." : "<strong>" + (panne ? "The device voice could not read the scene." : "No English voice on this device.") + "</strong> Install one in your device's text-to-speech settings, then reload the page." +
         " Or press “Listen” again to hear only the recitation of the verses.";
       msg.hidden = false; aideVue = true; return;
     }
@@ -35,7 +35,7 @@
       ' <a href="ms-settings:speech">افتح إعدادات الكلام</a>. أو افتح هذا الموقع في متصفح Microsoft Edge: فيه أصوات عربية جاهزة.';
     else if (/Mac/i.test(ua)) t = "على ماك: إعدادات النظام ← تسهيلات الاستخدام ← المحتوى المنطوق ← صوت النظام ← إدارة الأصوات ← العربية.";
     else t = "ثبّت صوتًا عربيًا من إعدادات «تحويل النص إلى كلام» في جهازك.";
-    msg.innerHTML = "<strong>لا يوجد صوت عربي على هذا الجهاز.</strong> " + t +
+    msg.innerHTML = (panne ? "<strong>لم يستطع صوت الجهاز أن يقرأ المشهد.</strong> قد يكون الصوت العربي غير مُنزَّل بالكامل. " : "<strong>لا يوجد صوت عربي على هذا الجهاز.</strong> ") + t +
       "<br>بعد التثبيت، أعد تحميل الصفحة. أو اضغط «استمع» مرة أخرى لتسمع تلاوة الآيات فقط.";
     msg.hidden = false; aideVue = true;
   }
@@ -62,7 +62,7 @@
     if (!actif) return;
     if (i >= elts.length) {
       var n = document.querySelector(EN ? 'a.prochain[href^="/' + LANGUE + '/scene/"]' : 'a.prochain[href^="/mashhad/"]');
-      if (n && voix) return charger(n.getAttribute("href"));   // sans voix arabe : pas d enchaînement (seuls les versets seraient lus)
+      if (n && voix && parle) return charger(n.getAttribute("href"));   // enchaînement seulement si la voix a VRAIMENT parlé dans cette scène
       actif = false; i = 0; etiquette(); marquer(); return;
     }
     var e = elts[i]; marquer();
@@ -76,10 +76,23 @@
     if (!S || !voix) return suivant();   // sans voix arabe : seulement les versets (après l'aide, voir le clic)
     if (!morceaux.length) morceaux = couper(e.dataset.lire);
     if (m >= morceaux.length) return suivant();
-    var u = new SpeechSynthesisUtterance(morceaux[m++]);
-    u.lang = voix.lang; u.voice = voix; u.rate = 0.85; u.pitch = 1;
-    u.onend = function () { setTimeout(jouer, 250); }; u.onerror = function () { setTimeout(jouer, 250); };
+    // 21/12/2026 (Ahmed, téléphone : « il saute à la fin de la page sans rien écouter ») : une voix qui échoue sans bruit
+    // (erreur, fin immédiate, ou rien du tout) ne fait plus défiler la scène : un essai sans voix imposée, puis arrêt + aide.
+    var u = new SpeechSynthesisUtterance(morceaux[m++]), j = ++jeton, parti = false, fini = false;
+    u.lang = voix.lang; if (!sansVoix) u.voice = voix; u.rate = 0.85; u.pitch = 1;
+    function echec() { if (fini || j !== jeton) return; fini = true; clearTimeout(garde); rate(); }
+    u.onstart = function () { if (j !== jeton) return; parti = true; parle = true; echecs = 0; clearTimeout(garde); };
+    u.onend = function () { if (fini || j !== jeton) return; if (!parti) return echec(); fini = true; setTimeout(jouer, 250); };
+    u.onerror = function (ev) { if (ev && (ev.error === "interrupted" || ev.error === "canceled") && !actif) return; echec(); };
+    var garde = setTimeout(function () { if (!parti) { try { S.cancel(); } catch (x) {} echec(); } }, 6000);
     S.speak(u);
+  }
+  var jeton = 0, echecs = 0, parle = false, sansVoix = false;
+  function rate() {   // la voix n'a pas parlé : on reprend le même morceau une fois, sans imposer la voix ; sinon on s'arrête
+    if (!actif) return;
+    m--; echecs++;
+    if (echecs === 1) { sansVoix = true; setTimeout(jouer, 300); return; }
+    actif = false; etiquette(); marquer(); aide(true);
   }
   function charger(url) {   // scène suivante sans quitter la page : la lecture continue
     fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (html) {
@@ -104,7 +117,7 @@
   function monter(continuer) {
     b = document.getElementById("ecouter"); msg = document.getElementById("ecouter-msg");
     if (!b) { actif = false; return; }
-    elts = [].slice.call(document.querySelectorAll("[data-lire],[data-ayat]")); i = 0; m = 0; morceaux = [];
+    elts = [].slice.call(document.querySelectorAll("[data-lire],[data-ayat]")); i = 0; m = 0; morceaux = []; parle = false; echecs = 0;
     b.addEventListener("click", clic); b.hidden = false; etiquette();
     if (continuer && actif) jouer();
   }
