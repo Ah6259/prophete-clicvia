@@ -332,6 +332,8 @@ def construire(sortie):
             f"Site indépendant publié par Clicvia (https://clicvia.com/). Adresse : {DOMAINE}/ . Langue : arabe.", "", "## المشاهد"]
     llms += [f"- [{s['titre']}]({DOMAINE}/mashhad/{s['id']}/) : {s['resume']} (البخاري {'، '.join(map(str, s['hadiths']))})" for s in liste]
     (sortie / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8", newline="\n")
+    cle = "377f054ba9c5ed40d6796adc8d87d1e8"   # clé IndexNow commune (publique), comme tous les sites clicvia
+    (sortie / f"{cle}.txt").write_text(cle + "\n", encoding="utf-8", newline="\n")
     (sortie / "CNAME").write_text("prophete.clicvia.com\n", encoding="utf-8", newline="\n")
     print(f"OK : {len(liste)} scènes, {nb_p} paroles du Prophète ﷺ vérifiées mot pour mot, {len(urls)} pages -> {sortie}")
 
