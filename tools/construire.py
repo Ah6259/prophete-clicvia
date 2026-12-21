@@ -232,6 +232,10 @@ def construire(sortie):
     nb_p = sum(1 for s in liste for b in s["blocs"] if b["type"] == "parole")
     urls = ["/"]
     maj = {}
+    PARCOURS = {"kubra": ("المحطات الكبرى في حياته ﷺ", "من غار حراء إلى الوداع، بالترتيب"),
+                "yawm": ("يومه ﷺ بالتفصيل", "في بيته، في المسجد، في السوق، في السفر، عند المريض…")}
+    par = lambda s: "yawm" if s["chapitre"] == "yawm" else "kubra"
+    chemins = {p: [s for s in liste if par(s) == p] for p in PARCOURS}
 
     def ecrire(chemin, contenu):
         f = sortie / chemin.strip("/") / "index.html" if chemin != "/404" else sortie / "404.html"
@@ -250,24 +254,32 @@ def construire(sortie):
                            f'<p class="ds-coran">{E(texte_complet(h["texte"]))}</p>'
                            f'<p><a href="https://sunnah.com/bukhari:{n}" rel="noopener" data-goatcounter-click="sortie/sunnah-{n}">'
                            f'اقرأه على sunnah.com</a></p></details>')
-        prec = liste[k - 1] if k else None
-        suiv = liste[k + 1] if k + 1 < len(liste) else None
+        p = par(s); ch = chemins[p]; j = ch.index(s)
+        prec = ch[j - 1] if j else None
+        suiv = ch[j + 1] if j + 1 < len(ch) else None
+        autre = "yawm" if p == "kubra" else "kubra"
+        if suiv:
+            teaser = (f'<a class="ds-carte prochain" href="/mashhad/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}">'
+                      f'<span class="petit">المشهد التالي ←</span><strong>{E(suiv["titre"])}</strong><span class="res">{E(suiv["resume"])}</span></a>')
+        else:
+            teaser = (f'<a class="ds-carte prochain" href="/mashhad/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}">'
+                      f'<span class="petit">انتهى هذا الطريق. تابع مع ←</span><strong>{E(PARCOURS[autre][0])}</strong>'
+                      f'<span class="res">{E(PARCOURS[autre][1])}</span></a>')
         nav = '<nav class="suite" aria-label="المشاهد">'
         nav += f'<a href="/mashhad/{prec["id"]}/">→ {E(prec["titre"])}</a>' if prec else "<span></span>"
-        nav += f'<a href="/mashhad/{suiv["id"]}/">{E(suiv["titre"])} ←</a>' if suiv else '<a href="/#mashahid">كل المشاهد ←</a>'
-        nav += "</nav>"
+        nav += f'<a href="/#{p}">كل مشاهد هذا الطريق</a></nav>'
         chap = next(c for c in scenes["chapitres"] if c["id"] == s["chapitre"])
         lecon = (f'<aside class="lecon" data-lire="{E(dire("ما تتعلّمه من هذا المشهد: " + s["lecon"]))}"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
                  f'<p class="note">هذه الفقرة من كتابة الموقع، وليست من نص الحديث.</p></aside>') if s.get("lecon") else ""
         legende = ('<p class="legende">بعد وفاته ﷺ لا تظهر الدائرة المضيئة في المشهد.</p>' if s.get("sans_lumiere") else
                    '<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>')
         corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere"))}</div>'
-                 f'<article class="lecture"><p class="chap">{E(chap["titre"])} · المشهد {k + 1}</p>'
+                 f'<article class="lecture"><p class="chap">{E(PARCOURS[p][0])} · {E(chap["titre"])} · المشهد {j + 1} من {len(ch)}</p>'
                  f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
                  f'{legende}'
                  f'<p class="ecoute"><button id="ecouter" class="ds-btn" type="button" hidden data-goatcounter-click="bouton/ecouter">▶ استمع إلى المشهد</button>'
                  f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
-                 f'{blocs}{lecon}<section class="sources"><h2>المصدر</h2>{VERIF}{"".join(sources)}</section>{nav}</article>')
+                 f'{blocs}{lecon}{teaser}<section class="sources"><h2>المصدر</h2>{VERIF}{"".join(sources)}</section>{nav}</article>')
         maj[chemin] = s.get("maj", DATE_DEFAUT)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["titre"], "inLanguage": "ar", "url": DOMAINE + chemin,
               "description": s["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
@@ -278,25 +290,37 @@ def construire(sortie):
                             og=s["id"], jsonld=ld))
 
     # accueil
-    cartes = []
+    def carte(s):
+        n = chemins[par(s)].index(s) + 1
+        return (f'<li><a class="ds-carte scene" href="/mashhad/{s["id"]}/" data-goatcounter-click="lien-site/mashhad-{s["id"]}">'
+                f'<span class="num">{n}</span><span><strong>{E(s["titre"])}</strong>'
+                f'<span class="lieu">{E(s["lieu"])}</span><span class="res">{E(s["resume"])}</span></span></a></li>')
+    sections = {"kubra": [], "yawm": []}
     for c in scenes["chapitres"]:
-        items = [(k, s) for k, s in enumerate(liste) if s["chapitre"] == c["id"]]
+        items = [s for s in liste if s["chapitre"] == c["id"]]
         if not items:
             continue
-        cartes.append(f'<h3 class="chap-titre">{E(c["titre"])} <small>{E(c["sous"])}</small></h3><ol class="scenes">')
-        for k, s in items:
-            cartes.append(f'<li><a class="ds-carte scene" href="/mashhad/{s["id"]}/" data-goatcounter-click="lien-site/mashhad-{s["id"]}">'
-                          f'<span class="num">{k + 1}</span><span><strong>{E(s["titre"])}</strong>'
-                          f'<span class="lieu">{E(s["lieu"])}</span><span class="res">{E(s["resume"])}</span></span></a></li>')
-        cartes.append("</ol>")
-    premier = liste[0]
+        if c.get("themes"):
+            for th in c["themes"]:
+                its = [s for s in items if s.get("theme") == th["id"]]
+                if its:
+                    sections["yawm"].append(f'<h3 class="chap-titre">{E(th["titre"])} <small>{len(its)}</small></h3><ol class="scenes">'
+                                            + "".join(carte(s) for s in its) + "</ol>")
+        else:
+            sections["kubra"].append(f'<h3 class="chap-titre">{E(c["titre"])} <small>{E(c["sous"])}</small></h3><ol class="scenes">'
+                                     + "".join(carte(s) for s in items) + "</ol>")
+    choix = "".join(
+        f'<a class="ds-carte porte" href="#{p}" data-goatcounter-click="bouton/parcours-{p}"><strong>{E(PARCOURS[p][0])}</strong>'
+        f'<span class="res">{E(PARCOURS[p][1])}</span><span class="petit">{len(chemins[p])} مشهدًا ←</span></a>' for p in ("kubra", "yawm"))
+    cartes = [f'<h2 id="kubra">{E(PARCOURS["kubra"][0])}</h2>'] + sections["kubra"] + \
+             [f'<h2 id="yawm">{E(PARCOURS["yawm"][0])}</h2><p class="ajout">كيف كان يعيش ﷺ يومًا بيوم، لنتعلّم منه.</p>'] + sections["yawm"]
     corps = (f'<section class="haut"><div class="haut-art">{illustration("nuit", "montagne")}</div><div class="haut-txt">'
              f'<h1>كأنك معه<br>سيرة النبي ﷺ</h1>'
              f'<p class="phrase">عِش حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها من صحيح البخاري.</p>'
              f'<p class="chiffre"><strong>{len(liste)}</strong> مشاهد · <strong>{nb_p}</strong> من كلامه ﷺ · <strong>{nb_h}</strong> حديثًا</p>'
-             f'<a class="ds-btn ds-btn--large" href="/mashhad/{premier["id"]}/" data-goatcounter-click="bouton/commencer">ابدأ: {E(premier["titre"])}</a>'
-             f'<p class="raccourcis"><a href="#mashahid">كل المشاهد</a><a href="/manhaj/">كيف كُتب هذا الموقع؟</a></p></div></section>'
-             f'<section class="lecture" id="mashahid"><h2>المشاهد بالترتيب</h2>{"".join(cartes)}'
+             f'<p class="choix-titre">من أين تبدأ؟</p><div class="portes">{choix}</div>'
+             f'<p class="raccourcis"><a href="/manhaj/">كيف كُتب هذا الموقع؟</a><a href="/video/">▶ فيديو تعريفي</a></p></div></section>'
+             f'<section class="lecture" id="mashahid">{"".join(cartes)}'
              f'<p class="ajout">تُضاف مشاهد جديدة تباعًا، بالترتيب.</p>'
              f'<p class="ajout"><a href="/video/" data-goatcounter-click="lien-site/video">▶ فيديو تعريفي بالموقع</a></p></section>')
     ecrire("/", page(f"{NOM} — سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا",
