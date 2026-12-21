@@ -83,51 +83,108 @@ def illustration(ciel, terrain, petit=False, avec=True):
          '<radialGradient id="halo"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/>'
          '<stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>',
          '<rect width="800" height="300" fill="url(#ciel)"/>']
+    sous_toit = terrain in ("mosquee", "interieur")
     if ciel == "nuit":
         for k in range(40):
             x, y = (k * 197) % 800, (k * 71) % 150
             d.append(f'<circle cx="{x}" cy="{y}" r="{1 + k % 3 * .5}" fill="#fff" opacity="{.35 + (k % 4) * .15:.2f}"/>')
-        d.append('<circle cx="660" cy="60" r="20" fill="#FFF6DC"/>')
-    elif ciel in ("jour", "aube", "crepuscule"):
+        if not sous_toit:
+            d.append('<circle cx="660" cy="60" r="34" fill="#FFF6DC" opacity=".12"/><circle cx="660" cy="60" r="20" fill="#FFF6DC"/>')
+    elif ciel in ("jour", "aube", "crepuscule") and not sous_toit:
         y = {"jour": 55, "aube": 230, "crepuscule": 215}[ciel]
-        d.append(f'<circle cx="140" cy="{y}" r="34" fill="#FFF4D6" opacity=".8"/>')
+        coul = {"jour": "#FFD45E", "aube": "#FFC27A", "crepuscule": "#FF9F5A"}[ciel]
+        d.append(f'<circle cx="140" cy="{y}" r="56" fill="{coul}" opacity=".18"/><circle cx="140" cy="{y}" r="30" fill="{coul}"/>')
     if terrain == "montagne":
         d.append(f'<path d="M0 300 L0 230 L160 150 L300 60 L420 120 L520 90 L800 240 L800 300Z" fill="{sol}"/>'
                  '<path d="M270 175 q30 -34 60 0 v24 h-60z" fill="#000" opacity=".55"/>')
         d.append(lum(300, 182, 16))
-    elif terrain == "ville":
-        d.append(f'<path d="M0 300 V250 h60 v-30 h50 v40 h40 v-55 h70 v45 h60 v-25 h80 v35 h50 v-50 h90 v40 h70 v-20 h60 v30 h70 V300Z" fill="{sol}"/>')
-        d.append(lum(400, 232, 18))
+    elif terrain == "ville":   # maisons de terre à toits plats : parapets, portes en arc, fenêtres (allumées la nuit), palmiers
+        fen = "#FFC96B" if ciel == "nuit" else "#2B1E12"
+        maisons = ((0, 200, 120), (115, 175, 95), (205, 215, 130), (330, 190, 110), (480, 205, 120), (595, 180, 100), (690, 200, 110))
+        for x, y, w in maisons:
+            d.append(f'<rect x="{x}" y="{y}" width="{w}" height="{300 - y}" fill="{sol}"/>'
+                     f'<path d="M{x} {y} h{w}" stroke="#000" stroke-opacity=".25" stroke-width="5"/>'
+                     f'<rect x="{x + w * .2:.0f}" y="{y + 22}" width="12" height="14" rx="2" fill="{fen}"/>'
+                     f'<rect x="{x + w * .65:.0f}" y="{y + 22}" width="12" height="14" rx="2" fill="{fen}"/>'
+                     f'<path d="M{x + w * .42:.0f} 300 v-30 a10 10 0 0 1 20 0 v30z" fill="#1E140B"/>')
+        d.append(f'<path d="M455 300 q6 -60 -2 -110" stroke="{sol}" stroke-width="8" fill="none"/>'
+                 f'<path d="M453 190 q-34 4 -46 26 M453 190 q34 4 46 26 M453 190 q-24 -18 -44 -10 M453 190 q24 -18 44 -10" stroke="{sol}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+                 '<rect x="0" y="288" width="800" height="12" fill="#000" opacity=".25"/>')
+        d.append(lum(400, 262, 18))
     elif terrain == "kaaba":
         d.append(f'<path d="M0 300 V255 Q400 235 800 255 V300Z" fill="{sol}"/>'
                  '<path d="M330 252 V170 L410 155 L470 172 V250 L410 262Z" fill="#111"/>'
                  '<path d="M330 186 L410 171 L470 188 V195 L410 178 L330 193Z" fill="#C9A227"/>'
                  '<path d="M410 155 V262" stroke="#000" stroke-width="2"/>')
         d.append(lum(560, 232, 18))
-    elif terrain == "desert":
-        d.append(f'<path d="M0 300 V220 Q150 180 300 215 T600 205 T800 215 V300Z" fill="{sol}" opacity=".75"/>'
-                 f'<path d="M0 300 V250 Q200 220 400 250 T800 245 V300Z" fill="{sol}"/>')
-        d.append(lum(430, 228, 18))
-    elif terrain == "palmiers":
+    elif terrain == "desert":   # dunes en trois couches, petite caravane au loin, rochers
+        d.append(f'<path d="M0 300 V205 Q140 170 290 200 T600 190 T800 200 V300Z" fill="{sol}" opacity=".55"/>'
+                 f'<path d="M0 300 V228 Q170 200 360 226 T800 222 V300Z" fill="{sol}" opacity=".8"/>'
+                 f'<path d="M0 300 V252 Q220 226 420 252 T800 246 V300Z" fill="{sol}"/>')
+        chameau = ('<path d="M{x} 206 q2 -10 9 -10 q4 -8 9 0 q3 -6 8 -2 l4 -8 q3 -2 4 2 l-3 10 q-2 6 -6 8 v10 h-2 v-9 h-14 v9 h-2 v-10 q-5 -2 -7 0z" '
+                   'fill="#1A120A" opacity=".8"/>')
+        d.append("".join(chameau.format(x=x) for x in (560, 600, 640)))
+        d.append(f'<ellipse cx="160" cy="262" rx="28" ry="10" fill="#000" opacity=".25"/><ellipse cx="700" cy="270" rx="18" ry="7" fill="#000" opacity=".25"/>')
+        d.append(lum(430, 236, 18))
+    elif terrain == "palmiers":   # palmeraie : troncs annelés, palmes pleines, puits de pierre
         d.append(f'<path d="M0 300 V245 Q400 225 800 245 V300Z" fill="{sol}"/>')
-        for x, h in ((90, 120), (170, 95), (620, 130), (700, 100)):
+        for x, h, s in ((60, 135, 1), (150, 100, -1), (250, 120, 1), (560, 140, -1), (650, 105, 1), (740, 125, -1)):
             top = 245 - h
-            d.append(f'<path d="M{x} 248 Q{x+6} {top+50} {x+2} {top}" stroke="{sol}" stroke-width="7" fill="none"/>'
-                     f'<path d="M{x+2} {top} q-40 5 -55 30 M{x+2} {top} q40 5 55 30 M{x+2} {top} q-25 -20 -50 -10 M{x+2} {top} q25 -20 50 -10" '
-                     f'stroke="{sol}" stroke-width="6" fill="none" stroke-linecap="round"/>')
-        d.append('<rect x="340" y="205" width="120" height="40" fill="#6B5537" opacity=".9"/>')
-        d.append(lum(400, 230, 18))
-    elif terrain == "interieur":   # pièce : mur de terre, fenêtre en arc sur le ciel, lampe, natte
-        d.append('<path d="M0 0H800V300H0Z M560 70 v110 h110 v-110 a55 55 0 0 0 -110 0Z" fill="#5A4329" fill-rule="evenodd"/>'
-                 '<rect x="0" y="250" width="800" height="50" fill="#3E2E1C"/><rect x="180" y="238" width="300" height="16" rx="4" fill="#8A6A3C"/>'
-                 '<circle cx="110" cy="120" r="34" fill="#FFD27A" opacity=".18"/><path d="M100 132h20l-4 14h-12z" fill="#2B1F12"/>'
-                 '<path d="M110 118c6 6 4 12 0 14c-4-2-6-8 0-14z" fill="#FFC95C"/>')
-        d.append(lum(330, 210, 20))
-    elif terrain == "mosquee":    # piliers en troncs de palmier, toit de palmes
-        d.append(f'<rect x="0" y="0" width="800" height="46" fill="{sol}"/>')
-        for x in (70, 230, 390, 550, 710):
-            d.append(f'<rect x="{x}" y="46" width="22" height="214" fill="{sol}"/>')
-        d.append(f'<rect x="0" y="258" width="800" height="42" fill="{sol}" opacity=".9"/>')
+            d.append(f'<path d="M{x} 248 Q{x + 8 * s} {top + 50} {x + 3 * s} {top}" stroke="{sol}" stroke-width="8" fill="none"/>'
+                     + "".join(f'<path d="M{x - 4} {y} h8" stroke="#000" stroke-opacity=".25" stroke-width="2"/>' for y in range(top + 20, 245, 14))
+                     + "".join(f'<path d="M{x + 3 * s} {top} q{dx} {dy} {dx * 1.6:.0f} {dy * 2 + 26}" stroke="{sol}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+                               for dx, dy in ((-34, 2), (34, 2), (-24, -14), (24, -14), (-10, -16), (10, -16))))
+        d.append('<ellipse cx="400" cy="246" rx="46" ry="9" fill="#6E6152"/><rect x="354" y="214" width="92" height="32" fill="#8C7D69"/>'
+                 + "".join(f'<path d="M354 {y} h92" stroke="#5E5244" stroke-width="2"/>' for y in (224, 235)) +
+                 '<ellipse cx="400" cy="214" rx="46" ry="9" fill="#9E8F7A"/><ellipse cx="400" cy="214" rx="34" ry="6" fill="#1E1A14"/>'
+                 '<path d="M362 214 V176 M438 214 V176 M356 176 H444" stroke="#4A3A26" stroke-width="5"/>')
+        d.append(lum(470, 232, 18))
+    elif terrain == "interieur":   # pièce en terre : poutres de palmier, fenêtre en arc (cadre, barreaux, ciel dehors), niche à lampe, natte
+        dehors = {"nuit": '<path d="M648 92a14 14 0 1 0 10 24a11 11 0 1 1 -10 -24z" fill="#F6EBC8"/>'
+                          '<circle cx="585" cy="88" r="1.6" fill="#fff"/><circle cx="604" cy="112" r="1.2" fill="#fff"/><circle cx="660" cy="150" r="1.3" fill="#fff"/>',
+                  "jour": '<circle cx="650" cy="100" r="16" fill="#FFE7A3"/>',
+                  "aube": '<circle cx="640" cy="178" r="18" fill="#FFD7A0"/>',
+                  "crepuscule": '<circle cx="600" cy="176" r="18" fill="#FFB26B"/>'}[ciel]
+        jour_clair = ciel in ("jour", "aube")
+        d.append('<defs><linearGradient id="mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E5234"/><stop offset="1" stop-color="#4B3723"/></linearGradient>'
+                 '<radialGradient id="lampe"><stop offset="0" stop-color="#FFD27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>'
+                 '<clipPath id="baie"><path d="M565 196V112a55 55 0 0 1 110 0V196Z"/></clipPath></defs>')
+        # dehors (dans la baie) : ciel du moment, astre, palmier
+        d.append('<g clip-path="url(#baie)">' + dehors +
+                 '<path d="M612 200 q4 -40 -2 -70" stroke="#1E1710" stroke-width="5" fill="none"/>'
+                 '<path d="M610 130 q-26 2 -36 20 M610 130 q26 2 36 20 M610 130 q-18 -14 -34 -8 M610 130 q18 -14 34 -8" stroke="#1E1710" stroke-width="4" fill="none" stroke-linecap="round"/></g>')
+        # mur percé de la baie, poutres, niche et lampe
+        d.append('<path d="M0 0H800V300H0Z M565 196V112a55 55 0 0 1 110 0V196Z" fill="url(#mur)" fill-rule="evenodd"/>'
+                 '<ellipse cx="250" cy="90" rx="120" ry="40" fill="#fff" opacity=".035"/><ellipse cx="470" cy="160" rx="90" ry="30" fill="#000" opacity=".05"/>'
+                 '<rect x="0" y="0" width="800" height="16" fill="#2E2115"/>'
+                 + "".join(f'<circle cx="{x}" cy="22" r="7" fill="#3A2A1A"/>' for x in range(40, 800, 90)) +
+                 '<path d="M565 196V112a55 55 0 0 1 110 0V196" fill="none" stroke="#2B1D10" stroke-width="9"/>'
+                 '<path d="M601 70V196M639 70V196M565 140H675" stroke="#2B1D10" stroke-width="3.5" clip-path="url(#baie)"/>'
+                 '<rect x="552" y="194" width="136" height="11" rx="2" fill="#86643A"/>'
+                 '<path d="M78 176V112a32 32 0 0 1 64 0V176Z" fill="#33251A"/><circle cx="110" cy="138" r="46" fill="url(#lampe)"/>'
+                 '<path d="M94 166h32l-5 10h-22z M98 160h24v6h-24z" fill="#B9874C"/><path d="M122 162q10 -2 12 -8" stroke="#B9874C" stroke-width="3" fill="none"/>'
+                 '<path d="M110 140c7 7 5 15 0 18c-5 -3 -7 -11 0 -18z" fill="#FFC95C"/>')
+        if jour_clair:   # rayon de jour qui entre par la fenêtre
+            d.append('<path d="M570 196 L690 196 L560 262 L380 262Z" fill="#FFF3D0" opacity=".10"/>')
+        # sol, banquette basse, natte tressée
+        d.append('<rect x="0" y="250" width="800" height="50" fill="#3A2B1B"/>'
+                 '<rect x="0" y="222" width="150" height="30" rx="4" fill="#5E4428"/><rect x="0" y="216" width="150" height="10" rx="4" fill="#8C6A3E"/>'
+                 '<path d="M190 252 L560 252 L600 296 L150 296Z" fill="#A5844F"/>'
+                 + "".join(f'<path d="M{190 - k * 4} {256 + k * 4} H{560 + k * 4}" stroke="#6E5530" stroke-width="1" opacity=".45"/>' for k in range(10)) +
+                 '<path d="M190 252 L150 296 M560 252 L600 296" stroke="#6E5530" stroke-width="2"/>')
+        d.append(lum(370, 206, 20))
+    elif terrain == "mosquee":    # mosquée du Prophète ﷺ : toit de palmes, piliers en troncs, minbar à 3 marches, sol de cailloux
+        d.append('<rect x="0" y="130" width="800" height="132" fill="#7A6043"/>'
+                 + "".join(f'<path d="M0 {y} H800" stroke="#5E4830" stroke-width="1.5"/>' for y in range(146, 262, 16))
+                 + "".join(f'<path d="M{x + (y // 16 % 2) * 20} {y} v16" stroke="#5E4830" stroke-width="1.5"/>' for y in range(130, 258, 16) for x in range(0, 800, 40)))
+        d.append('<rect x="0" y="0" width="800" height="44" fill="#4A3A22"/>'
+                 + "".join(f'<path d="M{x} 44 q8 14 0 26 M{x + 10} 44 q-6 12 2 22" stroke="#6B5530" stroke-width="3" fill="none"/>' for x in range(0, 800, 26)))
+        for x in (60, 220, 380, 540, 700):
+            d.append(f'<rect x="{x}" y="44" width="24" height="216" fill="#5A4428"/>'
+                     + "".join(f'<path d="M{x} {y} h24" stroke="#3E2E1A" stroke-width="2"/>' for y in range(64, 260, 22)))
+        d.append('<path d="M130 262V220h22v14h22v14h22v14Z" fill="#7A5A34"/><path d="M130 220h22" stroke="#4A3620" stroke-width="3"/>')
+        d.append('<rect x="0" y="258" width="800" height="42" fill="#B99A6A"/>'
+                 + "".join(f'<circle cx="{(k * 53) % 800}" cy="{266 + (k * 7) % 30}" r="{1.5 + k % 3}" fill="#8C7048" opacity=".6"/>' for k in range(60)))
         d.append(lum(470, 222, 18))
     d.append("</svg>")
     return "".join(d)
