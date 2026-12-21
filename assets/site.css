@@ -77,3 +77,6 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .prochain{margin:2rem 0 1rem;border-inline-start:4px solid var(--ds-p)}
 .prochain strong{font-size:1.15rem}
 #kubra,#yawm{scroll-margin-top:1rem;margin-top:2rem}
+.theme-btn{margin-inline-end:.4rem}.theme-btn[hidden]{display:none}
+.theme-btn .soleil{display:none}
+@media (prefers-color-scheme:dark){.theme-btn .lune{display:none}.theme-btn .soleil{display:inline}}

@@ -161,13 +161,14 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 <link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={empreinte['ds']}">
 <link rel="stylesheet" href="/assets/site.css?v={empreinte['site']}">
+<script src="/assets/theme.js?v={empreinte['theme']}"></script>
 </head>
 <body>
 <a class="saut" href="#contenu">تخطَّ إلى المحتوى</a>
 <header class="ds-entete"><div class="ds-entete-in">
 <a class="ds-logo logo" href="/"><span class="point" aria-hidden="true"></span>{NOM}</a>
 <nav class="menu" aria-label="القائمة"><a href="/#mashahid">المشاهد</a><a href="/manhaj/">المنهج</a>
-<button class="partager" type="button" aria-label="شارك هذه الصفحة" title="شارك" data-goatcounter-click="bouton/partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></nav>
+<button class="partager theme-btn" type="button" hidden aria-label="الوضع الداكن" data-goatcounter-click="bouton/theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="lune" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/><g class="soleil"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button><button class="partager" type="button" aria-label="شارك هذه الصفحة" title="شارك" data-goatcounter-click="bouton/partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></nav>
 </div></header>
 <main id="contenu">
 {corps}
@@ -230,6 +231,7 @@ def construire(sortie):
         shutil.rmtree(sortie)
     shutil.copytree(RACINE / "assets", sortie / "assets")
     emp = {"ds": hashlib.sha1((RACINE / "assets/clicvia-ds/clicvia-ds.css").read_bytes()).hexdigest()[:8],
+           "theme": hashlib.sha1((RACINE / "assets/theme.js").read_bytes()).hexdigest()[:8],
            "partage": hashlib.sha1((RACINE / "assets/partage.js").read_bytes()).hexdigest()[:8],
            "ecoute": hashlib.sha1((RACINE / "assets/ecoute.js").read_bytes()).hexdigest()[:8],
            "site": hashlib.sha1((RACINE / "assets/site.css").read_bytes()).hexdigest()[:8]}

@@ -1,6 +1,6 @@
 // Bouton « شارك » : partage du téléphone, sinon copie du lien (comme les autres sites clicvia).
 (function () {
-  var b = document.querySelector(".partager");
+  var b = document.querySelector(".partager:not(.theme-btn)");
   if (!b) return;
   b.addEventListener("click", function () {
     var d = { title: document.title, url: location.href.split("#")[0] };
