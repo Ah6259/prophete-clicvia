@@ -1,5 +1,5 @@
 /* clicvia-ds : bouton mode sombre / clair + bouton « ↑ » (retour en haut), COMMUNS à tous les sites (Ahmed 21/12/2026, THEME.BOUTON).
-   À charger dans <head> JUSTE APRÈS les feuilles de style (après style.css du site s'il suit le module) :  <script defer src="/assets/clicvia-ds/theme.js?v=…"></script>
+   À charger dans <head> JUSTE APRÈS les feuilles de style (après style.css du site s'il suit le module) :  balise script defer vers /assets/clicvia-ds/theme.js?v=… (jamais de balise fermante écrite ici : un test qui copie ce fichier dans la page serait coupé)
    - Sans cookie : le choix est gardé dans localStorage ; sans choix, le site suit le réglage de l'appareil.
    - Rien à dupliquer : il réécrit les règles @media (prefers-color-scheme: …) de TOUTES les feuilles du site.
    - Le bouton : si la page a déjà un <button class="theme-btn">, il est utilisé ; sinon il est créé dans l'en-tête
