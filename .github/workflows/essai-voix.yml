@@ -1,0 +1,36 @@
+# ESSAI (21/12/2026) : fichier audio d'une scène avec la voix libre Piper (arabe) + récitation Alafasy pour les versets.
+# Lancement à la main seulement ; le MP3 est rendu comme « artifact » pour qu'Ahmed l'écoute. Rien n'est publié.
+name: essai-voix
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: id de la scene
+        default: ghar-hira
+permissions:
+  contents: read
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Piper et ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q piper-tts
+      - name: Telecharger la voix arabe
+        run: |
+          B=https://huggingface.co/rhasspy/piper-voices/resolve/v1.0.0/ar/ar_JO/kareem/medium
+          curl -sL -o ar.onnx $B/ar_JO-kareem-medium.onnx
+          curl -sL -o ar.onnx.json $B/ar_JO-kareem-medium.onnx.json
+          curl -sL $B/MODEL_CARD | head -30
+      - name: Fabriquer le MP3
+        run: python tools/voix.py "${{ inputs.scene }}" ar.onnx audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: essai-voix
+          path: audio/*.mp3
