@@ -258,7 +258,10 @@ def bloc_html(b, hadiths, sid):
     t = extraire(h["texte"], b["cherche"])
     if not t:
         raise SystemExit(f"[{sid}] INTROUVABLE mot pour mot dans Bukhari {b['hadith']} : « {b['cherche']} »")
-    lien = f'<a class="ref" href="#h{b["hadith"]}">البخاري {b["hadith"]}</a>'
+    # 21/12/2026 (Ahmed) : la référence n'est écrite QU'UNE FOIS, sous la citation ; elle ouvre le texte complet sur sunnah.com
+    # (plus de partie « المصدر » en bas de la scène : jamais deux fois la même chose sur un écran)
+    lien = (f'<a class="ref" href="https://sunnah.com/bukhari:{b["hadith"]}" rel="noopener" '
+            f'data-goatcounter-click="sortie/sunnah-{b["hadith"]}">البخاري {b["hadith"]}</a>')
     if b.get("variante"):   # écart entre les copies de Bukhari (tools/verifier_sources.py) : toujours affiché, jamais caché
         lien += f'<p class="variante">اختلاف بين النسخ: {E(b["variante"])}</p>'
     if b["type"] == "parole":
@@ -312,13 +315,6 @@ def construire(sortie):
         chemin = f"/mashhad/{s['id']}/"
         urls.append(chemin)
         blocs = "\n".join(bloc_html(b, hadiths, s["id"]) for b in s["blocs"])
-        sources = []
-        for n in s["hadiths"]:
-            h = hadiths[str(n)]
-            sources.append(f'<details class="source" id="h{n}"><summary>صحيح البخاري، حديث رقم {n} — النص الكامل</summary>'
-                           f'<p class="ds-coran">{E(texte_complet(h["texte"]))}</p>'
-                           f'<p><a href="https://sunnah.com/bukhari:{n}" rel="noopener" data-goatcounter-click="sortie/sunnah-{n}">'
-                           f'اقرأه على sunnah.com</a></p></details>')
         p = par(s); ch = chemins[p]; j = ch.index(s)
         prec = ch[j - 1] if j else None
         suiv = ch[j + 1] if j + 1 < len(ch) else None
@@ -328,13 +324,13 @@ def construire(sortie):
             teaser = (f'<a class="ds-carte prochain" href="/mashhad/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}"'
                       f' data-lire="{E(dire(accroche + " المشهد التالي: " + suiv["titre"]))}">'
                       f'<span class="accroche">{E(accroche)}</span>'
-                      f'<span class="petit">المشهد التالي ←</span><strong>{E(suiv["titre"])}</strong></a>')
+                      f'<span class="aller">المشهد التالي: {E(suiv["titre"])} ←</span></a>')
         else:
             teaser = (f'<a class="ds-carte prochain" href="/mashhad/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}"'
                       f' data-lire="{E(dire((s.get("suite") or "") + " " + PARCOURS[autre][0]))}">'
                       + (f'<span class="accroche">{E(s["suite"])}</span>' if s.get("suite") else "")
-                      + f'<span class="petit">انتهى هذا الطريق. تابع مع ←</span><strong>{E(PARCOURS[autre][0])}</strong>'
-                      f'<span class="res">{E(PARCOURS[autre][1])}</span></a>')
+                      + f'<span class="res">انتهى هذا الطريق. {E(PARCOURS[autre][1])}</span>'
+                      f'<span class="aller">تابع مع: {E(PARCOURS[autre][0])} ←</span></a>')
         nav = '<nav class="suite" aria-label="المشاهد">'
         nav += f'<a href="/mashhad/{prec["id"]}/">→ {E(prec["titre"])}</a>' if prec else "<span></span>"
         nav += f'<a href="/#{p}">كل مشاهد هذا الطريق</a></nav>'
@@ -348,7 +344,7 @@ def construire(sortie):
                  f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
                  f'<p class="ecoute"><button id="ecouter" class="ecoute-btn" type="button" hidden aria-label="استمع إلى المشهد" title="استمع إلى المشهد" data-goatcounter-click="bouton/ecouter"></button>'
                  f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
-                 f'{blocs}{lecon}{teaser}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
+                 f'{blocs}{lecon}{teaser}{nav}</article>')
         maj[chemin] = s.get("maj", DATE_DEFAUT)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["titre"], "inLanguage": "ar", "url": DOMAINE + chemin,
               "description": s["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
@@ -419,7 +415,7 @@ def construire(sortie):
 <li><a href="https://github.com/mhashim6/Open-Hadith-Data" rel="noopener">Open-Hadith-Data</a>: قاعدة أخرى كاملة للكتب التسعة.</li>
 </ul>
 <p>تُقارن الكلمات بعد حذف التشكيل وتوحيد الرسم (أ إ ا، ة ه، ى ي). إن اختلفت نسخة في كلمة، كُتب الاختلاف تحت النص في المشهد نفسه، ولا يُخفى.</p>
-<p>٦. <strong>الأرقام</strong> هي أرقام الأحاديث كما في sunnah.com، وتحت كل مشهد النص الكامل للحديث ورابط إليه.</p>
+<p>٦. <strong>الأرقام</strong> هي أرقام الأحاديث كما في sunnah.com، ورقم الحديث تحت كل قول رابطٌ إلى نصه الكامل.</p>
 <p>٧. <strong>التواريخ</strong> تقريبية، للمساعدة على ترتيب المشاهد.</p>
 <p>إن رأيت خطأ، فاكتب إلينا: <!--email_off--><a href="mailto:""" + COURRIEL + '">' + COURRIEL + "</a><!--/email_off--></p>"),
         "/khososiya/": ("الخصوصية", "سياسة الخصوصية لموقع كأنك معه: لا حساب، لا ملفات تعريف ارتباط، وعدّ مجهول الهوية للزيارات فقط.", """<h1>الخصوصية</h1>

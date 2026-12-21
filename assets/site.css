@@ -94,3 +94,9 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .ecoute-btn[hidden]{display:none}.ecoute-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ecoute-btn[aria-pressed="true"]{border-color:var(--ds-p);background:var(--ds-p-clair)}
 .a-savoir{margin:0 0 1rem}
+
+/* 21/12/2026 (Ahmed) : bouton « المشهد التالي » bien clair, sur sa propre ligne, jamais coupé au milieu */
+.prochain .accroche{display:block}
+.prochain .aller{display:block;align-self:stretch;margin-top:.6rem;padding:.7rem 1rem;border-radius:12px;background:var(--ds-p);color:var(--ds-fond);
+  font-weight:800;font-size:1.05rem;text-align:center;line-height:1.5}
+.prochain:hover .aller,.prochain:focus-visible .aller{filter:brightness(1.08)}
