@@ -28,6 +28,18 @@ def main(sortie):
                 defauts.append(f"{s['id']} : hadith {b['hadith']} cité mais absent de la liste « hadiths » (pas de texte complet)")
             if not extraire(hadiths[str(b["hadith"])]["texte"], b["cherche"]):
                 defauts.append(f"{s['id']} : introuvable dans Bukhari {b['hadith']} : {b['cherche']}")
+    # § vérification dans 3 copies de Bukhari (tools/verifier_sources.py, demande d'Ahmed 21/12/2026)
+    import hashlib
+    verif = json.loads((RACINE / "donnees/verification.json").read_text(encoding="utf-8"))["paroles"]
+    for s in scenes["scenes"]:
+        for b in s["blocs"]:
+            if b["type"] == "recit":
+                continue
+            v = verif.get(hashlib.sha1(f'{b["hadith"]}|{b["cherche"]}'.encode("utf-8")).hexdigest()[:12])
+            if not v:
+                defauts.append(f"{s['id']} : texte pas encore vérifié dans les 3 sources (python tools/verifier_sources.py) : {b['cherche'][:40]}")
+            elif v["nb"] < 3 and not (v["nb"] >= 2 and b.get("variante")):
+                defauts.append(f"{s['id']} : trouvé dans {v['nb']}/3 sources seulement : {b['cherche'][:40]}")
     pages = list(sortie.rglob("*.html"))
     for p in pages:
         t = p.read_text(encoding="utf-8")

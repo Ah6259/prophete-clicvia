@@ -13,6 +13,21 @@
            v.filter(function (x) { return /^ar/i.test(x.lang); })[0] || null;
   }
   if (S) { choisir(); S.onvoiceschanged = choisir; }
+  // Pas de voix arabe sur l'appareil (demande d'Ahmed, 21/12/2026) : on explique comment l'installer, selon l'appareil
+  var ua = navigator.userAgent, aideVue = false;
+  function aide() {
+    var t;
+    if (/Android/i.test(ua)) t = "على أندرويد: الإعدادات ← النظام (أو الإدارة العامة) ← تحويل النص إلى كلام ← محرّك Google ← تثبيت بيانات الصوت ← العربية." +
+      ' <a href="intent:#Intent;action=com.android.settings.TTS_SETTINGS;end">افتح إعدادات الصوت</a>';
+    else if (/iPhone|iPad|iPod/i.test(ua)) t = "على آيفون أو آيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية ← نزّل صوتًا.";
+    else if (/Windows/i.test(ua)) t = "على ويندوز: الإعدادات ← الوقت واللغة ← الكلام ← إضافة أصوات ← العربية." +
+      ' <a href="ms-settings:speech">افتح إعدادات الكلام</a>. أو افتح هذا الموقع في متصفح Microsoft Edge: فيه أصوات عربية جاهزة.';
+    else if (/Mac/i.test(ua)) t = "على ماك: إعدادات النظام ← تسهيلات الاستخدام ← المحتوى المنطوق ← صوت النظام ← إدارة الأصوات ← العربية.";
+    else t = "ثبّت صوتًا عربيًا من إعدادات «تحويل النص إلى كلام» في جهازك.";
+    msg.innerHTML = "<strong>لا يوجد صوت عربي على هذا الجهاز.</strong> " + t +
+      "<br>بعد التثبيت، أعد تحميل الصفحة. أو اضغط «استمع» مرة أخرى لتسمع تلاوة الآيات فقط.";
+    msg.hidden = false; aideVue = true;
+  }
   function etiquette() { b.textContent = actif ? "⏸ إيقاف مؤقت" : (i || m ? "▶ تابع الاستماع" : "▶ استمع إلى المشهد"); b.setAttribute("aria-pressed", actif); }
   function marquer() {
     elts.forEach(function (e, k) { e.classList.toggle("lu", k === i && actif); });
@@ -35,7 +50,7 @@
       audio.onended = jouer; audio.onerror = jouer; audio.play().catch(function () { suivant(); });
       return;
     }
-    if (!S || !voix) { if (msg) msg.hidden = false; return suivant(); }
+    if (!S || !voix) return suivant();   // sans voix arabe : seulement les versets (après l'aide, voir le clic)
     if (!morceaux.length) morceaux = couper(e.dataset.lire);
     if (m >= morceaux.length) return suivant();
     var u = new SpeechSynthesisUtterance(morceaux[m++]);
@@ -45,7 +60,11 @@
   }
   b.addEventListener("click", function () {
     if (actif) { actif = false; if (S) S.cancel(); audio.pause(); if (m) m--; }
-    else { actif = true; jouer(); }
+    else {
+      if (S) choisir();
+      if ((!S || !voix) && !aideVue) { aide(); return; }   // 1er clic sans voix arabe : l'aide, rien ne démarre
+      actif = true; jouer();
+    }
     etiquette(); marquer();
   });
   b.hidden = false; etiquette();

@@ -195,6 +195,8 @@ def bloc_html(b, hadiths, sid):
     if not t:
         raise SystemExit(f"[{sid}] INTROUVABLE mot pour mot dans Bukhari {b['hadith']} : « {b['cherche']} »")
     lien = f'<a class="ref" href="#h{b["hadith"]}">البخاري {b["hadith"]}</a>'
+    if b.get("variante"):   # écart entre les copies de Bukhari (tools/verifier_sources.py) : toujours affiché, jamais caché
+        lien += f'<p class="variante">اختلاف بين النسخ: {E(b["variante"])}</p>'
     if b["type"] == "parole":
         return (f'<figure class="parole" data-lire="{E(dire("قال رسول الله ﷺ: " + t))}"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
                 f'<blockquote class="ds-coran">«{E(t)}»</blockquote>{lien}</figure>')
@@ -206,6 +208,13 @@ def bloc_html(b, hadiths, sid):
             raise SystemExit(f"[{sid}] verset sans « ayat » (sourate+verset, ex. 096001) : jamais lu par une voix de synthèse")
         return f'<figure class="verset" data-ayat="{b["ayat"]}"><blockquote class="ds-coran">﴿{E(t)}﴾</blockquote>{lien}</figure>'
     raise SystemExit(f"[{sid}] type inconnu : {b['type']}")
+
+
+VERIF = ('<p class="verif">✓ كل نص منقول في هذا المشهد تحقّقنا منه حرفًا بحرف في ثلاث نسخ مستقلة من صحيح البخاري: '
+         '<a href="https://github.com/fawazahmed0/hadith-api" rel="noopener">fawazahmed0</a>، '
+         '<a href="https://github.com/AhmedBaset/hadith-json" rel="noopener">نص sunnah.com</a>، '
+         '<a href="https://github.com/mhashim6/Open-Hadith-Data" rel="noopener">Open-Hadith-Data</a>. '
+         '<a href="/manhaj/">كيف؟</a></p>')
 
 
 def construire(sortie):
@@ -257,8 +266,8 @@ def construire(sortie):
                  f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
                  f'{legende}'
                  f'<p class="ecoute"><button id="ecouter" class="ds-btn" type="button" hidden data-goatcounter-click="bouton/ecouter">▶ استمع إلى المشهد</button>'
-                 f'<span id="ecouter-msg" hidden>لا يوجد صوت عربي على هذا الجهاز؛ ستُسمع الآيات فقط.</span></p>'
-                 f'{blocs}{lecon}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
+                 f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
+                 f'{blocs}{lecon}<section class="sources"><h2>المصدر</h2>{VERIF}{"".join(sources)}</section>{nav}</article>')
         maj[chemin] = s.get("maj", DATE_DEFAUT)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["titre"], "inLanguage": "ar", "url": DOMAINE + chemin,
               "description": s["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
@@ -303,8 +312,15 @@ def construire(sortie):
 <p>٢. <strong>كلام الصحابة والآيات</strong> منقولة كذلك من نص الحديث، مع رقمه.</p>
 <p>٣. <strong>النص السردي</strong> (المكان، الوقت، ما «تراه» أنت) من كتابة الموقع، ليقرّب لك المشهد. يبقى في حدود ما يذكره الحديث، ويظهر بخط مختلف حتى لا يختلط بالرواية.</p>
 <p>٤. <strong>لا نصوّر النبي ﷺ</strong>، لا وجهًا ولا جسدًا. موضعه في المشهد دائرة من الضوء، رمزًا فقط.</p>
-<p>٥. <strong>الأرقام</strong> هي أرقام الأحاديث كما في sunnah.com، وتحت كل مشهد النص الكامل للحديث ورابط إليه.</p>
-<p>٦. <strong>التواريخ</strong> تقريبية، للمساعدة على ترتيب المشاهد.</p>
+<p>٥. <strong>ثلاث نسخ للتحقق.</strong> قبل نشر أي مشهد، يبحث برنامج الموقع عن كل جملة منقولة في ثلاث نسخ كاملة ومستقلة من صحيح البخاري:</p>
+<ul>
+<li><a href="https://github.com/fawazahmed0/hadith-api" rel="noopener">fawazahmed0/hadith-api</a>: النص المشكول الذي يعرضه الموقع، بأرقام sunnah.com.</li>
+<li><a href="https://github.com/AhmedBaset/hadith-json" rel="noopener">hadith-json</a>: نص موقع <a href="https://sunnah.com/bukhari" rel="noopener">sunnah.com</a>.</li>
+<li><a href="https://github.com/mhashim6/Open-Hadith-Data" rel="noopener">Open-Hadith-Data</a>: قاعدة أخرى كاملة للكتب التسعة.</li>
+</ul>
+<p>تُقارن الكلمات بعد حذف التشكيل وتوحيد الرسم (أ إ ا، ة ه، ى ي). إن اختلفت نسخة في كلمة، كُتب الاختلاف تحت النص في المشهد نفسه، ولا يُخفى.</p>
+<p>٦. <strong>الأرقام</strong> هي أرقام الأحاديث كما في sunnah.com، وتحت كل مشهد النص الكامل للحديث ورابط إليه.</p>
+<p>٧. <strong>التواريخ</strong> تقريبية، للمساعدة على ترتيب المشاهد.</p>
 <p>إن رأيت خطأ، فاكتب إلينا: <!--email_off--><a href="mailto:""" + COURRIEL + '">' + COURRIEL + "</a><!--/email_off--></p>"),
         "/khososiya/": ("الخصوصية", "سياسة الخصوصية لموقع كأنك معه: لا حساب، لا ملفات تعريف ارتباط، وعدّ مجهول الهوية للزيارات فقط.", """<h1>الخصوصية</h1>
 <p>لا نطلب منك أي معلومة، ولا نستعمل ملفات تعريف الارتباط (cookies).</p>
