@@ -62,3 +62,4 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .partager{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ds-ligne,#d6dbe1);background:var(--ds-surface);color:var(--ds-encre);cursor:pointer}
 .partager svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.partager.copie{border-color:var(--ds-p)}
 .ecoute span[hidden]{display:none}
+.video{display:block;width:100%;max-width:360px;height:auto;margin:1rem auto;border-radius:var(--ds-r-lg);background:#000}

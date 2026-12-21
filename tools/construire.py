@@ -151,7 +151,7 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 <link rel="alternate" hreflang="ar" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
 {ld}
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; media-src https://everyayah.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; media-src 'self' https://everyayah.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={empreinte['ds']}">
 <link rel="stylesheet" href="/assets/site.css?v={empreinte['site']}">
@@ -288,7 +288,8 @@ def construire(sortie):
              f'<a class="ds-btn ds-btn--large" href="/mashhad/{premier["id"]}/" data-goatcounter-click="bouton/commencer">ابدأ: {E(premier["titre"])}</a>'
              f'<p class="raccourcis"><a href="#mashahid">كل المشاهد</a><a href="/manhaj/">كيف كُتب هذا الموقع؟</a></p></div></section>'
              f'<section class="lecture" id="mashahid"><h2>المشاهد بالترتيب</h2>{"".join(cartes)}'
-             f'<p class="ajout">تُضاف مشاهد جديدة تباعًا، بالترتيب، حتى آخر أيامه ﷺ.</p></section>')
+             f'<p class="ajout">تُضاف مشاهد جديدة تباعًا، بالترتيب.</p>'
+             f'<p class="ajout"><a href="/video/" data-goatcounter-click="lien-site/video">▶ فيديو تعريفي بالموقع</a></p></section>')
     ecrire("/", page(f"{NOM} — سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا",
                      "عِش سيرة النبي ﷺ كأنك تراه: مشاهد مرتبة من حياته، وكل كلمة قالها منقولة حرفيًا من صحيح البخاري مع رقم الحديث.", "/", corps, emp,
                      jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "ar",
@@ -317,9 +318,19 @@ def construire(sortie):
 <p>الرسوم رمزية: لا تمثّل النبي ﷺ ولا أحدًا من الصحابة، والدائرة المضيئة رمز لموضعه في المشهد فقط.</p>
 <p>تلاوة الآيات المسموعة للشيخ مشاري العفاسي، من موقع everyayah.com. إن وجدت خطأ في نص أو رقم، فأخبرنا لنصححه سريعًا.</p>"""),
     }
+    # page vidéo (§ 37.24) : lancement automatique sans le son ; la vidéo est muette (pas de musique sur ce site)
+    fixes["/video/"] = ("فيديو تعريفي", "فيديو قصير يعرّف بموقع كأنك معه: سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا، مع الاستماع إلى المشاهد.",
+        '<h1>كأنك معه في ٢٣ ثانية</h1>'
+        '<video class="video" src="/assets/video/presentation.mp4" poster="/assets/video/couverture.jpg" autoplay muted loop playsinline controls '
+        'width="1080" height="1920"></video>'
+        f'<p><a class="ds-btn" href="/" data-goatcounter-click="bouton/video-accueil">ادخل الموقع</a></p>')
     for chemin, (t, desc, contenu) in fixes.items():
         urls.append(chemin); maj[chemin] = DATE_DEFAUT
-        ecrire(chemin, page(f"{t} — {NOM}", desc, chemin, f'<article class="lecture">{contenu}</article>', emp))
+        ecrire(chemin, page(f"{t} — {NOM}", desc, chemin, f'<article class="lecture">{contenu}</article>', emp,
+                            og="accueil", jsonld=({"@context": "https://schema.org", "@type": "VideoObject", "name": f"{NOM} — فيديو تعريفي",
+                                                   "description": desc, "thumbnailUrl": DOMAINE + "/assets/video/couverture.jpg",
+                                                   "contentUrl": DOMAINE + "/assets/video/presentation.mp4", "uploadDate": "2026-12-21",
+                                                   "duration": "PT23S", "inLanguage": "ar"} if chemin == "/video/" else None)))
     ecrire("/404", page(f"الصفحة غير موجودة — {NOM}", "الصفحة غير موجودة.", "/404.html",
                         '<article class="lecture"><h1>هذه الصفحة غير موجودة</h1><p><a class="ds-btn" href="/#mashahid">كل المشاهد</a></p></article>',
                         emp, index=False))
