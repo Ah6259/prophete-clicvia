@@ -18,6 +18,12 @@ E = html.escape
 
 
 # ---------- recherche exacte d'un extrait dans un hadith ----------
+def compter(n, acc, gen, pluriel):
+    """Nombre + mot arabe accordé : 3-10 pluriel, 11-99 singulier accusatif, sinon singulier génitif (100, 200…)."""
+    r = n % 100
+    return f"{n} " + (pluriel if 3 <= r <= 10 else acc if r >= 11 else gen)
+
+
 def normaliser(t):
     """Texte sans voyelles + table des positions d'origine (espaces regroupés)."""
     sortie, pos = [], []
@@ -311,13 +317,13 @@ def construire(sortie):
                                      + "".join(carte(s) for s in items) + "</ol>")
     choix = "".join(
         f'<a class="ds-carte porte" href="#{p}" data-goatcounter-click="bouton/parcours-{p}"><strong>{E(PARCOURS[p][0])}</strong>'
-        f'<span class="res">{E(PARCOURS[p][1])}</span><span class="petit">{len(chemins[p])} مشهدًا ←</span></a>' for p in ("kubra", "yawm"))
+        f'<span class="res">{E(PARCOURS[p][1])}</span><span class="petit">{compter(len(chemins[p]), "مشهدًا", "مشهد", "مشاهد")} ←</span></a>' for p in ("kubra", "yawm"))
     cartes = [f'<h2 id="kubra">{E(PARCOURS["kubra"][0])}</h2>'] + sections["kubra"] + \
              [f'<h2 id="yawm">{E(PARCOURS["yawm"][0])}</h2><p class="ajout">كيف كان يعيش ﷺ يومًا بيوم، لنتعلّم منه.</p>'] + sections["yawm"]
     corps = (f'<section class="haut"><div class="haut-art">{illustration("nuit", "montagne")}</div><div class="haut-txt">'
              f'<h1>كأنك معه<br>سيرة النبي ﷺ</h1>'
              f'<p class="phrase">عِش حياته ﷺ مشهدًا مشهدًا، وكل كلمة قالها من صحيح البخاري.</p>'
-             f'<p class="chiffre"><strong>{len(liste)}</strong> مشاهد · <strong>{nb_p}</strong> من كلامه ﷺ · <strong>{nb_h}</strong> حديثًا</p>'
+             f'<p class="chiffre"><strong>{compter(len(liste), "مشهدًا", "مشهد", "مشاهد")}</strong> · <strong>{compter(nb_p, "قولًا", "قول", "أقوال")}</strong> من كلامه ﷺ · من <strong>{compter(nb_h, "حديثًا", "حديث", "أحاديث")}</strong></p>'
              f'<p class="choix-titre">من أين تبدأ؟</p><div class="portes">{choix}</div>'
              f'<p class="raccourcis"><a href="/manhaj/">كيف كُتب هذا الموقع؟</a><a href="/video/">▶ فيديو تعريفي</a></p></div></section>'
              f'<section class="lecture" id="mashahid">{"".join(cartes)}'
