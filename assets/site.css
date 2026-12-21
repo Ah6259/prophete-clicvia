@@ -123,3 +123,6 @@ html[lang=en] [lang=ar]{font-family:var(--ds-police-ar)}
 html[lang=fr] body{font-family:var(--ds-police);line-height:1.7}
 html[lang=fr] [lang=ar]{font-family:var(--ds-police-ar)}
 @media (max-width:420px){.ds-entete-in{gap:.4rem;padding-inline:.7rem}.menu{gap:.45rem}.logo{font-size:.95rem;gap:.35rem}}
+/* écoute en cours : bouton pause toujours visible en bas, au centre (Ahmed 21/12/2026) */
+.ecoute-btn.flottant,.ecoute-btn.flottant[aria-pressed="true"]{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:45;width:auto;height:52px;padding:0 1.3rem;border-radius:999px;display:inline-flex;gap:.5rem;align-items:center;font:inherit;font-weight:700;white-space:nowrap;background:var(--ds-p);color:var(--ds-sur-p);opacity:1;border-color:var(--ds-p);box-shadow:0 4px 16px rgba(0,0,0,.35);transition:none}
+.ecoute-btn.flottant span{color:var(--ds-sur-p)}

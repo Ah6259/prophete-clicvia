@@ -43,10 +43,15 @@
   var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
   function etiquette() {
-    var t = FR ? (actif ? "Pause" : (i || m ? "Continuer l’écoute" : "Écouter la scène")) :
-            EN ? (actif ? "Pause" : (i || m ? "Continue listening" : "Listen to the scene")) :
-                 (actif ? "إيقاف مؤقت" : (i || m ? "تابع الاستماع" : "استمع إلى المشهد"));
-    b.innerHTML = actif ? PAUSE : HP; b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", actif);
+    var t = FR ? (actif ? "Pause" : (entame ? "Continuer l’écoute" : "Écouter la scène")) :
+            EN ? (actif ? "Pause" : (entame ? "Continue listening" : "Listen to the scene")) :
+                 (actif ? "إيقاف مؤقت" : (entame ? "تابع الاستماع" : "استمع إلى المشهد"));
+    // 21/12/2026 (Ahmed : « comment arrêter le son au milieu de la scène, le bouton est difficile à trouver ») :
+    // pendant l'écoute (et en pause au milieu), le bouton devient une grande pastille fixée en bas de l'écran, avec son nom écrit
+    var milieu = actif || entame;
+    b.classList.toggle("flottant", milieu);
+    b.innerHTML = (actif ? PAUSE : HP) + (milieu ? "<span>" + t + "</span>" : "");
+    b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", actif);
   }
   function marquer() {
     elts.forEach(function (e, k) { e.classList.toggle("lu", k === i && actif); });
@@ -63,7 +68,7 @@
     if (i >= elts.length) {
       var n = document.querySelector(EN ? 'a.prochain[href^="/' + LANGUE + '/scene/"]' : 'a.prochain[href^="/mashhad/"]');
       if (n && voix && parle) return charger(n.getAttribute("href"));   // enchaînement seulement si la voix a VRAIMENT parlé dans cette scène
-      actif = false; i = 0; etiquette(); marquer(); return;
+      actif = false; entame = false; i = 0; etiquette(); marquer(); return;
     }
     var e = elts[i]; marquer();
     if (e.dataset.ayat) {   // versets : récitation, un fichier par verset
@@ -87,12 +92,12 @@
     var garde = setTimeout(function () { if (!parti) { try { S.cancel(); } catch (x) {} echec(); } }, 6000);
     S.speak(u);
   }
-  var jeton = 0, echecs = 0, parle = false, sansVoix = false;
+  var entame = false, jeton = 0, echecs = 0, parle = false, sansVoix = false;
   function rate() {   // la voix n'a pas parlé : on reprend le même morceau une fois, sans imposer la voix ; sinon on s'arrête
     if (!actif) return;
     m--; echecs++;
     if (echecs === 1) { sansVoix = true; setTimeout(jouer, 300); return; }
-    actif = false; etiquette(); marquer(); aide(true);
+    actif = false; entame = false; etiquette(); marquer(); aide(true);
   }
   function charger(url) {   // scène suivante sans quitter la page : la lecture continue
     fetch(url).then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (html) {
@@ -110,7 +115,7 @@
     else {
       if (S) choisir();
       if ((!S || !voix) && !aideVue) { aide(); return; }   // 1er clic sans voix arabe : l'aide, rien ne démarre
-      actif = true; jouer();
+      actif = true; entame = true; jouer();
     }
     etiquette(); marquer();
   }
