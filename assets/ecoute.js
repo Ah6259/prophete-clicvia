@@ -82,7 +82,7 @@
       audio.onended = jouer; audio.onerror = jouer; audio.play().catch(function () { suivant(); });
       return;
     }
-    if (!S) return suivant();   // navigateur sans voix : seulement les versets (après l'aide, voir le clic)
+    if (!S || (!voix && S.getVoices().length)) return suivant();   // aucune voix dans la langue (liste VIDE = Samsung : on essaie quand même) : seulement les versets (après l'aide, voir le clic)
     if (!morceaux.length) morceaux = couper(e.dataset.lire);
     if (m >= morceaux.length) return suivant();
     // 21/12/2026 (Ahmed, téléphone : « il saute à la fin de la page sans rien écouter ») : une voix qui échoue sans bruit
@@ -119,7 +119,7 @@
     if (actif) { actif = false; if (S) S.cancel(); audio.pause(); if (m) m--; }
     else {
       if (S) choisir();
-      if (!S && !aideVue) { aide(); return; }   // navigateur sans lecture vocale : l'aide, rien ne démarre (liste des voix vide = on essaie quand même)
+      if ((!S || (!voix && S.getVoices().length)) && !aideVue) { aide(); return; }   // des voix, mais aucune dans la langue : l'aide (PC Chrome : pas d'arabe)   // navigateur sans lecture vocale : l'aide, rien ne démarre (liste des voix vide = on essaie quand même)
       actif = true; entame = true; jouer();
     }
     etiquette(); marquer();
