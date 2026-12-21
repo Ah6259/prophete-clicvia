@@ -86,3 +86,5 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .theme-btn .soleil{display:none}
 @media (prefers-color-scheme:dark){.theme-btn .lune{display:none}.theme-btn .soleil{display:inline}}
 .prochain .accroche{font-family:var(--ds-police-titre,inherit);font-size:1.08rem;line-height:1.7;color:var(--ds-encre);margin-bottom:.35rem}
+.vers-haut{position:fixed;bottom:16px;inset-inline-start:16px;z-index:40;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--ds-encre);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.vers-haut[hidden]{display:none}
