@@ -40,6 +40,24 @@ def main(sortie):
                 defauts.append(f"{s['id']} : texte pas encore vérifié dans les 3 sources (python tools/verifier_sources.py) : {b['cherche'][:40]}")
             elif v["nb"] < 3 and not (v["nb"] >= 2 and b.get("variante")):
                 defauts.append(f"{s['id']} : trouvé dans {v['nb']}/3 sources seulement : {b['cherche'][:40]}")
+    # version anglaise : chaque citation vérifiée dans les copies Muhsin Khan (tools/verifier_en.py), une page = une langue (§ 73)
+    from verifier_en import cle as cle_en
+    ven = json.loads((RACINE / "donnees/verification_en.json").read_text(encoding="utf-8"))["citations"]
+    en = json.loads((RACINE / "donnees/en.json").read_text(encoding="utf-8"))
+    for s in scenes["scenes"]:
+        e = en["scenes"].get(s["id"])
+        if not e or len(e["blocs"]) != len(s["blocs"]):
+            defauts.append(f"{s['id']} : version anglaise absente ou blocs non alignés"); continue
+        for ar, b in zip(s["blocs"], e["blocs"]):
+            if ar["type"] in ("parole", "qawl"):
+                v = ven.get(cle_en(ar["hadith"], b["en"]))
+                if not v or not v["A"] or (v["nb"] < 2 and not b.get("variante")):
+                    defauts.append(f"{s['id']} : citation anglaise non vérifiée (python tools/verifier_en.py) : {b['en'][:40]}")
+        f = sortie / "en/scene" / s["id"] / "index.html"
+        if not f.exists() or '<html lang="en" dir="ltr"' not in f.read_text(encoding="utf-8")[:200]:
+            defauts.append(f"{s['id']} : page anglaise absente ou pas en anglais")
+        elif f'hreflang="ar" href="https://prophete.clicvia.com/mashhad/{s["id"]}/"' not in f.read_text(encoding="utf-8"):
+            defauts.append(f"{s['id']} : page anglaise sans lien hreflang vers l'arabe (§ 73.6)")
     pages = list(sortie.rglob("*.html"))
     for p in pages:
         t = p.read_text(encoding="utf-8")

@@ -110,3 +110,12 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 /* 21/12/2026 (Ahmed) : bouton « ↑ » = petit rond, ne cache plus le texte des cartes */
 .vers-haut{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:1.3rem;line-height:1;opacity:.92}
 .vers-haut[hidden]{display:none}
+/* version anglaise /en/ (21/12/2026) : police latine, citation anglaise puis l'original arabe dessous */
+html[lang=en] body{font-family:var(--ds-police);line-height:1.7}
+html[lang=en] [lang=ar]{font-family:var(--ds-police-ar)}
+.cit{margin:0;font-size:1.12rem;line-height:1.65}
+.orig{margin:.5rem 0 0;font-size:1.02rem;line-height:1.9;color:var(--ds-doux)}
+.sens{margin:.4rem 0 0;font-style:italic}
+.langue{font-weight:600}
+/* petit téléphone : le lien « المنهج / Method » quitte l'en-tête (il reste sur l'accueil et en bas de page) pour garder la langue, le thème et le partage */
+@media (max-width:420px){.menu a[href$="/manhaj/"],.menu a[href$="/method/"]{display:none}}

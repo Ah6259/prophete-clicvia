@@ -32,7 +32,8 @@
   function etiquette(b) {
     var sombre = actuel() === "dark";
     b.setAttribute("aria-pressed", sombre ? "true" : "false");
-    b.setAttribute("aria-label", sombre ? "الوضع الفاتح" : "الوضع الداكن");
+    var en = document.documentElement.lang === "en";
+    b.setAttribute("aria-label", sombre ? (en ? "Light mode" : "الوضع الفاتح") : (en ? "Dark mode" : "الوضع الداكن"));
     b.title = b.getAttribute("aria-label");
   }
   var m = lire(); if (m) appliquer(m);

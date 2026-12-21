@@ -7,19 +7,25 @@
 (function () {
   var b = document.getElementById("ecouter");
   if (!b) return;
+  var EN = document.documentElement.lang === "en", LG = EN ? /^en/i : /^ar/i;   // pages /en/ : voix anglaise, textes anglais
   var S = window.speechSynthesis, elts = [];
   var audio = new Audio(), i = 0, morceaux = [], m = 0, actif = false, voix = null, calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var msg = null;
   function choisir() {
     var v = S ? S.getVoices() : [];
-    voix = v.filter(function (x) { return /^ar/i.test(x.lang) && /natural|online|neural|google/i.test(x.name); })[0] ||
-           v.filter(function (x) { return /^ar/i.test(x.lang); })[0] || null;
+    voix = v.filter(function (x) { return LG.test(x.lang) && /natural|online|neural|google/i.test(x.name); })[0] ||
+           v.filter(function (x) { return LG.test(x.lang); })[0] || null;
   }
   if (S) { choisir(); S.onvoiceschanged = choisir; }
   // Pas de voix arabe sur l'appareil (demande d'Ahmed, 21/12/2026) : on explique comment l'installer, selon l'appareil
   var ua = navigator.userAgent, aideVue = false;
   function aide() {
     var t;
+    if (EN) {
+      msg.innerHTML = "<strong>No English voice on this device.</strong> Install one in your device's text-to-speech settings, then reload the page." +
+        " Or press “Listen” again to hear only the recitation of the verses.";
+      msg.hidden = false; aideVue = true; return;
+    }
     if (/Android/i.test(ua)) t = "على أندرويد: الإعدادات ← النظام (أو الإدارة العامة) ← تحويل النص إلى كلام ← محرّك Google ← تثبيت بيانات الصوت ← العربية." +
       ' <a href="intent:#Intent;action=com.android.settings.TTS_SETTINGS;end">افتح إعدادات الصوت</a>';
     else if (/iPhone|iPad|iPod/i.test(ua)) t = "على آيفون أو آيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية ← نزّل صوتًا.";
@@ -35,7 +41,8 @@
   var HP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
   function etiquette() {
-    var t = actif ? "إيقاف مؤقت" : (i || m ? "تابع الاستماع" : "استمع إلى المشهد");
+    var t = EN ? (actif ? "Pause" : (i || m ? "Continue listening" : "Listen to the scene")) :
+                 (actif ? "إيقاف مؤقت" : (i || m ? "تابع الاستماع" : "استمع إلى المشهد"));
     b.innerHTML = actif ? PAUSE : HP; b.setAttribute("aria-label", t); b.title = t; b.setAttribute("aria-pressed", actif);
   }
   function marquer() {
@@ -43,7 +50,7 @@
     if (actif && elts[i]) elts[i].scrollIntoView({ block: "center", behavior: calme ? "auto" : "smooth" });
   }
   function couper(t) {   // phrases courtes : certains navigateurs coupent une lecture de plus de ~15 s
-    return t.split(/(?<=[.؟!:،])\s+/).reduce(function (a, p) {
+    return t.split(/(?<=[.؟!:،?;])\s+/).reduce(function (a, p) {
       if (a.length && (a[a.length - 1] + " " + p).length < 180) a[a.length - 1] += " " + p; else a.push(p); return a;
     }, []);
   }
@@ -51,7 +58,7 @@
   function jouer() {
     if (!actif) return;
     if (i >= elts.length) {
-      var n = document.querySelector('a.prochain[href^="/mashhad/"]');
+      var n = document.querySelector(EN ? 'a.prochain[href^="/en/scene/"]' : 'a.prochain[href^="/mashhad/"]');
       if (n && voix) return charger(n.getAttribute("href"));   // sans voix arabe : pas d enchaînement (seuls les versets seraient lus)
       actif = false; i = 0; etiquette(); marquer(); return;
     }
