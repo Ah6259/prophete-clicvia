@@ -31,6 +31,8 @@ def main(sortie):
     pages = list(sortie.rglob("*.html"))
     for p in pages:
         t = p.read_text(encoding="utf-8")
+        if "/assets/stats.js" not in t or "gc.zgo.at/count.js" not in t:
+            defauts.append(f"{p.relative_to(sortie)} : compteur GoatCounter absent (§ 54)")
         if "<img" in t:
             defauts.append(f"{p.relative_to(sortie)} : balise <img> interdite (aucune représentation)")
         for lien in re.findall(r'href="(/[^"#?]*)', t):

@@ -1,0 +1,33 @@
+# Construit et publie prophete.clicvia.com (§ 96.4 : pages jamais gardées dans git ; GitHub Pages en mode « GitHub Actions »)
+name: publier
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construire les pages (paroles verifiees mot pour mot)
+        run: python tools/construire.py --sortie _site
+      - name: Tester le site
+        run: python tools/test_site.py _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploiement
+        uses: actions/deploy-pages@v4

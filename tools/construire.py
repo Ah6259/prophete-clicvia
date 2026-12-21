@@ -5,7 +5,7 @@ il est retrouvé mot pour mot dans le hadith indiqué et affiché avec le texte 
 Introuvable = la construction s'arrête (code 1).
 Usage (§ 96 : jamais dans le dossier du dépôt) : python tools/construire.py --sortie <dossier hors dépôt>
 """
-import argparse, hashlib, html, json, re, shutil, sys
+import argparse, hashlib, os, html, json, re, shutil, sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -109,6 +109,18 @@ def illustration(ciel, terrain, petit=False):
                      f'stroke="{sol}" stroke-width="6" fill="none" stroke-linecap="round"/>')
         d.append('<rect x="340" y="205" width="120" height="40" fill="#6B5537" opacity=".9"/>')
         d.append(lumiere(400, 230, 18))
+    elif terrain == "interieur":   # pièce : mur de terre, fenêtre en arc sur le ciel, lampe, natte
+        d.append('<path d="M0 0H800V300H0Z M560 70 v110 h110 v-110 a55 55 0 0 0 -110 0Z" fill="#5A4329" fill-rule="evenodd"/>'
+                 '<rect x="0" y="250" width="800" height="50" fill="#3E2E1C"/><rect x="180" y="238" width="300" height="16" rx="4" fill="#8A6A3C"/>'
+                 '<circle cx="110" cy="120" r="34" fill="#FFD27A" opacity=".18"/><path d="M100 132h20l-4 14h-12z" fill="#2B1F12"/>'
+                 '<path d="M110 118c6 6 4 12 0 14c-4-2-6-8 0-14z" fill="#FFC95C"/>')
+        d.append(lumiere(330, 210, 20))
+    elif terrain == "mosquee":    # piliers en troncs de palmier, toit de palmes
+        d.append(f'<rect x="0" y="0" width="800" height="46" fill="{sol}"/>')
+        for x in (70, 230, 390, 550, 710):
+            d.append(f'<rect x="{x}" y="46" width="22" height="214" fill="{sol}"/>')
+        d.append(f'<rect x="0" y="258" width="800" height="42" fill="{sol}" opacity=".9"/>')
+        d.append(lumiere(470, 222, 18))
     d.append("</svg>")
     return "".join(d)
 
@@ -130,6 +142,7 @@ def page(titre, description, chemin, corps, empreinte, index=True):
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ar_AR">
 <meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={empreinte['ds']}">
 <link rel="stylesheet" href="/assets/site.css?v={empreinte['site']}">
@@ -147,6 +160,8 @@ def page(titre, description, chemin, corps, empreinte, index=True):
 <p>كل كلام النبي ﷺ في هذا الموقع منقول حرفيًا من صحيح البخاري، مع رقم الحديث ورابط إليه. النص السردي من كتابة الموقع لتقريب المشهد.</p>
 <p><a href="/manhaj/">المنهج</a> · <a href="/khososiya/">الخصوصية</a> · <a href="/shorout/">شروط الاستعمال</a> · <a href="mailto:{COURRIEL}">رأيك</a></p>
 </div></footer>
+<script src="/assets/stats.js?v=1"></script>
+<script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
@@ -210,11 +225,13 @@ def construire(sortie):
         nav += f'<a href="/mashhad/{suiv["id"]}/">{E(suiv["titre"])} ←</a>' if suiv else '<a href="/#mashahid">كل المشاهد ←</a>'
         nav += "</nav>"
         chap = next(c for c in scenes["chapitres"] if c["id"] == s["chapitre"])
+        lecon = (f'<aside class="lecon"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
+                 f'<p class="note">هذه الفقرة من كتابة الموقع، وليست من نص الحديث.</p></aside>') if s.get("lecon") else ""
         corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"])}</div>'
                  f'<article class="lecture"><p class="chap">{E(chap["titre"])} · المشهد {k + 1}</p>'
                  f'<h1>{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
                  f'<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>'
-                 f'{blocs}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
+                 f'{blocs}{lecon}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
         ecrire(chemin, page(f'{s["titre"]} — {NOM}، سيرة النبي ﷺ', f'{s["resume"]} مشهد من حياة النبي ﷺ من صحيح البخاري.', chemin, corps, emp))
 
     # accueil
@@ -276,6 +293,6 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--sortie", required=True)
     s = Path(a.parse_args().sortie).resolve()
-    if RACINE in s.parents or s == RACINE:
+    if (RACINE in s.parents or s == RACINE) and not os.environ.get("GITHUB_ACTIONS"):   # le robot, lui, construit dans sa copie
         sys.exit("§ 96 : jamais construire dans le dossier du dépôt ; donner un dossier hors dépôt.")
     construire(s)

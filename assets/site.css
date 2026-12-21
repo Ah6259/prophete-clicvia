@@ -53,3 +53,7 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 /* lien « تخطَّ إلى المحتوى » : caché, visible au clavier ; jamais hors écran en RTL (sinon la page déborde de 23 px) */
 .saut{position:absolute;top:0;inset-inline-start:0;transform:translateY(-120%);background:var(--ds-p);color:#fff;padding:.6rem 1rem;z-index:9}
 .saut:focus{transform:none}
+.lecon{margin:1.6rem 0;padding:1rem 1.1rem;border-radius:var(--ds-r);background:var(--ds-p-clair);border:1px solid var(--ds-p)}
+.lecon h2{margin:0 0 .3rem;font-size:1.05rem;color:var(--ds-p)}
+.lecon p{margin:0}
+.lecon .note{margin-top:.4rem;font-size:var(--ds-t-xs);color:var(--ds-doux)}
