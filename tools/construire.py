@@ -10,6 +10,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 DOMAINE = "https://prophete.clicvia.com"
+DATE_DEFAUT = "2026-12-21"   # date d'une scène sans « maj » (mettre « maj » dans scenes.json quand une scène change)
 NOM = "كأنك معه"
 COURRIEL = "prophete@clicvia.com"
 SANS = re.compile("[ً-ْٰـ‎‏{}\"]")   # voyelles, tatweel, marques de sens, accolades, guillemets
@@ -126,8 +127,9 @@ def illustration(ciel, terrain, petit=False):
 
 
 # ---------- gabarit ----------
-def page(titre, description, chemin, corps, empreinte, index=True):
+def page(titre, description, chemin, corps, empreinte, index=True, og="accueil", jsonld=None):
     url = DOMAINE + chemin
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -141,8 +143,14 @@ def page(titre, description, chemin, corps, empreinte, index=True):
 <meta property="og:description" content="{E(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="ar_AR">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{DOMAINE}/assets/og/{og}.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="{url}"><link rel="alternate" hreflang="x-default" href="{url}">
+{ld}
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; media-src https://everyayah.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={empreinte['ds']}">
 <link rel="stylesheet" href="/assets/site.css?v={empreinte['site']}">
@@ -151,15 +159,19 @@ def page(titre, description, chemin, corps, empreinte, index=True):
 <a class="saut" href="#contenu">تخطَّ إلى المحتوى</a>
 <header class="ds-entete"><div class="ds-entete-in">
 <a class="ds-logo logo" href="/"><span class="point" aria-hidden="true"></span>{NOM}</a>
-<nav class="menu" aria-label="القائمة"><a href="/#mashahid">المشاهد</a><a href="/manhaj/">المنهج</a></nav>
+<nav class="menu" aria-label="القائمة"><a href="/#mashahid">المشاهد</a><a href="/manhaj/">المنهج</a>
+<button class="partager" type="button" aria-label="شارك هذه الصفحة" title="شارك" data-goatcounter-click="bouton/partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></nav>
 </div></header>
 <main id="contenu">
 {corps}
 </main>
 <footer class="ds-pied"><div class="ds-pied-in">
 <p>كل كلام النبي ﷺ في هذا الموقع منقول حرفيًا من صحيح البخاري، مع رقم الحديث ورابط إليه. النص السردي من كتابة الموقع لتقريب المشهد.</p>
-<p><a href="/manhaj/">المنهج</a> · <a href="/khososiya/">الخصوصية</a> · <a href="/shorout/">شروط الاستعمال</a> · <a href="mailto:{COURRIEL}">رأيك</a></p>
+<p><a href="/manhaj/">المنهج</a> · <a href="/khososiya/">الخصوصية</a> · <a href="/shorout/">شروط الاستعمال</a> · <!--email_off--><a href="mailto:{COURRIEL}">رأيك</a><!--/email_off--></p>
+<p>موقع من <a href="https://clicvia.com/ar/" data-goatcounter-click="lien-site/portail">Clicvia</a></p>
 </div></footer>
+<script src="/assets/partage.js?v={empreinte['partage']}" defer></script>
+<script src="/assets/ecoute.js?v={empreinte['ecoute']}" defer></script>
 <script src="/assets/stats.js?v=1"></script>
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
@@ -167,9 +179,14 @@ def page(titre, description, chemin, corps, empreinte, index=True):
 """
 
 
+def dire(t):
+    """Texte prononcé par la voix de l'appareil : ﷺ dit en toutes lettres, guillemets et signes retirés."""
+    return re.sub(r"\s+", " ", re.sub("[«»﴿﴾*]", "", t.replace("ﷺ", " صلى الله عليه وسلم"))).strip()
+
+
 def bloc_html(b, hadiths, sid):
     if b["type"] == "recit":
-        return f'<p class="recit">{E(b["texte"])}</p>'
+        return f'<p class="recit" data-lire="{E(dire(b["texte"]))}">{E(b["texte"])}</p>'
     h = hadiths.get(str(b["hadith"]))
     if not h:
         raise SystemExit(f"[{sid}] hadith {b['hadith']} absent de donnees/hadiths.json : lancer tools/importer_hadiths.py")
@@ -178,13 +195,15 @@ def bloc_html(b, hadiths, sid):
         raise SystemExit(f"[{sid}] INTROUVABLE mot pour mot dans Bukhari {b['hadith']} : « {b['cherche']} »")
     lien = f'<a class="ref" href="#h{b["hadith"]}">البخاري {b["hadith"]}</a>'
     if b["type"] == "parole":
-        return (f'<figure class="parole"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
+        return (f'<figure class="parole" data-lire="{E(dire("قال رسول الله ﷺ: " + t))}"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
                 f'<blockquote class="ds-coran">«{E(t)}»</blockquote>{lien}</figure>')
     if b["type"] == "qawl":
-        return (f'<figure class="qawl"><figcaption>{E(b["qui"])}</figcaption>'
+        return (f'<figure class="qawl" data-lire="{E(dire(b["qui"] + ": " + t))}"><figcaption>{E(b["qui"])}</figcaption>'
                 f'<blockquote class="ds-coran">«{E(t)}»</blockquote>{lien}</figure>')
     if b["type"] == "verset":
-        return f'<figure class="verset"><blockquote class="ds-coran">﴿{E(t)}﴾</blockquote>{lien}</figure>'
+        if not re.fullmatch(r"\d{6}( \d{6})*", b.get("ayat", "")):
+            raise SystemExit(f"[{sid}] verset sans « ayat » (sourate+verset, ex. 096001) : jamais lu par une voix de synthèse")
+        return f'<figure class="verset" data-ayat="{b["ayat"]}"><blockquote class="ds-coran">﴿{E(t)}﴾</blockquote>{lien}</figure>'
     raise SystemExit(f"[{sid}] type inconnu : {b['type']}")
 
 
@@ -195,11 +214,14 @@ def construire(sortie):
         shutil.rmtree(sortie)
     shutil.copytree(RACINE / "assets", sortie / "assets")
     emp = {"ds": hashlib.sha1((RACINE / "assets/clicvia-ds/clicvia-ds.css").read_bytes()).hexdigest()[:8],
+           "partage": hashlib.sha1((RACINE / "assets/partage.js").read_bytes()).hexdigest()[:8],
+           "ecoute": hashlib.sha1((RACINE / "assets/ecoute.js").read_bytes()).hexdigest()[:8],
            "site": hashlib.sha1((RACINE / "assets/site.css").read_bytes()).hexdigest()[:8]}
     liste = scenes["scenes"]
     nb_h = len({n for s in liste for n in s["hadiths"]})
     nb_p = sum(1 for s in liste for b in s["blocs"] if b["type"] == "parole")
     urls = ["/"]
+    maj = {}
 
     def ecrire(chemin, contenu):
         f = sortie / chemin.strip("/") / "index.html" if chemin != "/404" else sortie / "404.html"
@@ -225,14 +247,23 @@ def construire(sortie):
         nav += f'<a href="/mashhad/{suiv["id"]}/">{E(suiv["titre"])} ←</a>' if suiv else '<a href="/#mashahid">كل المشاهد ←</a>'
         nav += "</nav>"
         chap = next(c for c in scenes["chapitres"] if c["id"] == s["chapitre"])
-        lecon = (f'<aside class="lecon"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
+        lecon = (f'<aside class="lecon" data-lire="{E(dire("ما تتعلّمه من هذا المشهد: " + s["lecon"]))}"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
                  f'<p class="note">هذه الفقرة من كتابة الموقع، وليست من نص الحديث.</p></aside>') if s.get("lecon") else ""
         corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"])}</div>'
                  f'<article class="lecture"><p class="chap">{E(chap["titre"])} · المشهد {k + 1}</p>'
-                 f'<h1>{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
+                 f'<h1 data-lire="{E(dire(s["titre"]))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
                  f'<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>'
+                 f'<p class="ecoute"><button id="ecouter" class="ds-btn" type="button" hidden data-goatcounter-click="bouton/ecouter">▶ استمع إلى المشهد</button>'
+                 f'<span id="ecouter-msg" hidden>لا يوجد صوت عربي على هذا الجهاز؛ ستُسمع الآيات فقط.</span></p>'
                  f'{blocs}{lecon}<section class="sources"><h2>المصدر</h2>{"".join(sources)}</section>{nav}</article>')
-        ecrire(chemin, page(f'{s["titre"]} — {NOM}، سيرة النبي ﷺ', f'{s["resume"]} مشهد من حياة النبي ﷺ من صحيح البخاري.', chemin, corps, emp))
+        maj[chemin] = s.get("maj", DATE_DEFAUT)
+        ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["titre"], "inLanguage": "ar", "url": DOMAINE + chemin,
+              "description": s["resume"], "image": f"{DOMAINE}/assets/og/{s['id']}.png", "dateModified": maj[chemin],
+              "isPartOf": {"@type": "WebSite", "name": NOM, "url": DOMAINE + "/"},
+              "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"},
+              "citation": [{"@type": "CreativeWork", "name": f"صحيح البخاري {n}", "url": f"https://sunnah.com/bukhari:{n}"} for n in s["hadiths"]]}
+        ecrire(chemin, page(f'{s["titre"]} — {NOM}، سيرة النبي ﷺ', f'{s["resume"]} مشهد من حياة النبي ﷺ من صحيح البخاري.', chemin, corps, emp,
+                            og=s["id"], jsonld=ld))
 
     # accueil
     cartes = []
@@ -256,35 +287,48 @@ def construire(sortie):
              f'<section class="lecture" id="mashahid"><h2>المشاهد بالترتيب</h2>{"".join(cartes)}'
              f'<p class="ajout">تُضاف مشاهد جديدة تباعًا، بالترتيب، حتى آخر أيامه ﷺ.</p></section>')
     ecrire("/", page(f"{NOM} — سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا",
-                     "عِش سيرة النبي ﷺ كأنك تراه: مشاهد مرتبة من حياته، وكل كلمة قالها منقولة حرفيًا من صحيح البخاري مع رقم الحديث.", "/", corps, emp))
+                     "عِش سيرة النبي ﷺ كأنك تراه: مشاهد مرتبة من حياته، وكل كلمة قالها منقولة حرفيًا من صحيح البخاري مع رقم الحديث.", "/", corps, emp,
+                     jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": NOM, "url": DOMAINE + "/", "inLanguage": "ar",
+                             "description": "سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا",
+                             "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}}))
 
     # pages fixes
     fixes = {
-        "/manhaj/": ("المنهج", "كيف كُتبت مشاهد هذا الموقع.", """<h1>كيف كُتب هذا الموقع؟</h1>
+        "/manhaj/": ("المنهج", "كيف كُتبت مشاهد هذا الموقع: كلام النبي ﷺ منقول حرفيًا من صحيح البخاري، والنص السردي من كتابة الموقع، ولا تصوير له ﷺ.", """<h1>كيف كُتب هذا الموقع؟</h1>
 <p>١. <strong>كلام النبي ﷺ لا يُكتب بأيدينا.</strong> كل ما يظهر في إطار «قال رسول الله ﷺ» منقول حرفيًا، بالتشكيل، من صحيح الإمام البخاري. برنامج الموقع يبحث عن الجملة في نص الحديث نفسه، وإن لم يجدها حرفًا بحرف لا يُنشر المشهد.</p>
 <p>٢. <strong>كلام الصحابة والآيات</strong> منقولة كذلك من نص الحديث، مع رقمه.</p>
 <p>٣. <strong>النص السردي</strong> (المكان، الوقت، ما «تراه» أنت) من كتابة الموقع، ليقرّب لك المشهد. يبقى في حدود ما يذكره الحديث، ويظهر بخط مختلف حتى لا يختلط بالرواية.</p>
 <p>٤. <strong>لا نصوّر النبي ﷺ</strong>، لا وجهًا ولا جسدًا. موضعه في المشهد دائرة من الضوء، رمزًا فقط.</p>
 <p>٥. <strong>الأرقام</strong> هي أرقام الأحاديث كما في sunnah.com، وتحت كل مشهد النص الكامل للحديث ورابط إليه.</p>
 <p>٦. <strong>التواريخ</strong> تقريبية، للمساعدة على ترتيب المشاهد.</p>
-<p>إن رأيت خطأ، فاكتب إلينا: <a href="mailto:""" + COURRIEL + '">' + COURRIEL + "</a></p>"),
-        "/khososiya/": ("الخصوصية", "سياسة الخصوصية.", """<h1>الخصوصية</h1>
+<p>إن رأيت خطأ، فاكتب إلينا: <!--email_off--><a href="mailto:""" + COURRIEL + '">' + COURRIEL + "</a><!--/email_off--></p>"),
+        "/khososiya/": ("الخصوصية", "سياسة الخصوصية لموقع كأنك معه: لا حساب، لا ملفات تعريف ارتباط، وعدّ مجهول الهوية للزيارات فقط.", """<h1>الخصوصية</h1>
 <p>لا نطلب منك أي معلومة، ولا نستعمل ملفات تعريف الارتباط (cookies).</p>
 <p>نعدّ الزيارات عدًّا مجهول الهوية (GoatCounter)، دون تتبّعك ودون حفظ عنوانك.</p>
-<p>إن كتبت إلينا عبر البريد، نستعمل رسالتك للرد عليك فقط.</p>"""),
-        "/shorout/": ("شروط الاستعمال", "شروط استعمال الموقع.", """<h1>شروط الاستعمال</h1>
+<p>إن كتبت إلينا عبر البريد، نستعمل رسالتك للرد عليك فقط، ولا نعطيها لأحد، ونحذفها حين لا تبقى حاجة إليها.</p>
+<p>زر «استمع إلى المشهد» يستعمل صوت جهازك نفسه، فلا يُرسل النص إلى أي خدمة. تلاوة الآيات تأتي من موقع everyayah.com حين تضغط على الزر فقط.</p>
+<p>لا نعرض إعلانات، ولا نبيع أي معلومة، ولا نربط زيارتك بحساب أو باسم. لأي سؤال عن الخصوصية، اكتب إلينا عبر رابط «رأيك» أسفل الصفحة.</p>"""),
+        "/shorout/": ("شروط الاستعمال", "شروط استعمال موقع كأنك معه: موقع مجاني، نصوص الأحاديث من صحيح البخاري، ومشاركة المشاهد مسموحة مع ذكر المصدر.", """<h1>شروط الاستعمال</h1>
 <p>الموقع مجاني. نصوص الأحاديث من صحيح البخاري (نص عربي في الملك العام). النص السردي والرسوم من عمل الموقع، ويمكنك مشاركتها مع ذكر المصدر.</p>
-<p>هذا الموقع لا يُغني عن كتب السيرة وأهل العلم؛ ارجع دائمًا إلى نص الحديث تحت كل مشهد.</p>"""),
+<p>هذا الموقع لا يُغني عن كتب السيرة وأهل العلم؛ ارجع دائمًا إلى نص الحديث تحت كل مشهد.</p>
+<p>الرسوم رمزية: لا تمثّل النبي ﷺ ولا أحدًا من الصحابة، والدائرة المضيئة رمز لموضعه في المشهد فقط.</p>
+<p>تلاوة الآيات المسموعة للشيخ مشاري العفاسي، من موقع everyayah.com. إن وجدت خطأ في نص أو رقم، فأخبرنا لنصححه سريعًا.</p>"""),
     }
     for chemin, (t, desc, contenu) in fixes.items():
-        urls.append(chemin)
+        urls.append(chemin); maj[chemin] = DATE_DEFAUT
         ecrire(chemin, page(f"{t} — {NOM}", desc, chemin, f'<article class="lecture">{contenu}</article>', emp))
     ecrire("/404", page(f"الصفحة غير موجودة — {NOM}", "الصفحة غير موجودة.", "/404.html",
                         '<article class="lecture"><h1>هذه الصفحة غير موجودة</h1><p><a class="ds-btn" href="/#mashahid">كل المشاهد</a></p></article>',
                         emp, index=False))
     (sortie / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                        + "".join(f"<url><loc>{DOMAINE}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
-    (sortie / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAINE}/sitemap.xml\n", encoding="utf-8", newline="\n")
+                                        + "".join(f"<url><loc>{DOMAINE}{u}</loc><lastmod>{maj.get(u) or max(maj.values())}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
+    (sortie / "robots.txt").write_text((RACINE / "assets/robots-commun.txt").read_text(encoding="utf-8").rstrip() + f"\n\nSitemap: {DOMAINE}/sitemap.xml\n",
+                                       encoding="utf-8", newline="\n")
+    llms = [f"# {NOM} — سيرة النبي ﷺ من صحيح البخاري", "",
+            "> مشاهد مرتبة من حياة النبي ﷺ، يعيشها القارئ كأنه حاضر. كل كلام النبي ﷺ منقول حرفيًا من صحيح البخاري مع رقم الحديث ورابط sunnah.com.", "",
+            f"Site indépendant publié par Clicvia (https://clicvia.com/). Adresse : {DOMAINE}/ . Langue : arabe.", "", "## المشاهد"]
+    llms += [f"- [{s['titre']}]({DOMAINE}/mashhad/{s['id']}/) : {s['resume']} (البخاري {'، '.join(map(str, s['hadiths']))})" for s in liste]
+    (sortie / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8", newline="\n")
     (sortie / "CNAME").write_text("prophete.clicvia.com\n", encoding="utf-8", newline="\n")
     print(f"OK : {len(liste)} scènes, {nb_p} paroles du Prophète ﷺ vérifiées mot pour mot, {len(urls)} pages -> {sortie}")
 
