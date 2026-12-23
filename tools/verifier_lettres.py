@@ -86,7 +86,7 @@ def main(dossier):
                   f'<td>{"✓ مطابق" if etat == "identique" else ("⚠ يختلف" if etat == "different" else "⚠ غير موجود")}</td><td class="c">☐ صحيح<br>☐ يُصحَّح</td></tr>')
     (RACINE / "relecture").mkdir(exist_ok=True)
     (RACINE / "relecture/relecture-hadiths.html").write_text(
-        '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مراجعة نصوص الأحاديث — كأنك معه</title><style>'
+        '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مراجعة نصوص الأحاديث — كأنك معه</title><style>'
         'body{font:17px/1.9 "Amiri","Traditional Arabic",serif;margin:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;'
         'padding:6px;vertical-align:top}.t{font-size:20px}.different{background:#fff3cd}.absent{background:#f8d7da}.d{font-size:14px;color:#8a4b00;'
         'margin-top:6px;border-top:1px dashed #c90}.c{white-space:nowrap}@media print{tr{break-inside:avoid}}</style></head><body>'
