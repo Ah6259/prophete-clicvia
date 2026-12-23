@@ -1,0 +1,1764 @@
+{
+ "_lisez": "Fabriqué par tools/verifier_lettres.py : texte affiché (A, fawazahmed0) comparé caractère par caractère, voyelles et ponctuation comprises, au texte de sunnah.com (B). Ne pas modifier à la main.",
+ "textes": {
+  "3f5a11c5432b": {
+   "scene": "ghar-hira",
+   "hadith": 3,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "88799dce0902": {
+   "scene": "ghar-hira",
+   "hadith": 3,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "4cb8ac448c5f": {
+   "scene": "ghar-hira",
+   "hadith": 3,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2a0ae3bcb1b6": {
+   "scene": "zammilouni",
+   "hadith": 3,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b6ffb841730d": {
+   "scene": "zammilouni",
+   "hadith": 3,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "174e3eb7b8d3": {
+   "scene": "zammilouni",
+   "hadith": 3,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7ae9b435caaa": {
+   "scene": "zammilouni",
+   "hadith": 3,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "24a74a55fad4": {
+   "scene": "zammilouni",
+   "hadith": 3,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "0e9a6c89e966": {
+   "scene": "zammilouni",
+   "hadith": 3,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "dab3af6bd78f": {
+   "scene": "al-muddaththir",
+   "hadith": 4,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "421ee9ae9eb9": {
+   "scene": "al-muddaththir",
+   "hadith": 4,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f734f905f07b": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "82f5fdf508bf": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7f095de14951": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "274f22afaae6": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "45bd546c03ba": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d9459f543ad8": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "ea93c7dd1218": {
+   "scene": "ala-as-safa",
+   "hadith": 4770,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "694c1cf3fc30": {
+   "scene": "sajid",
+   "hadith": 240,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "02fb35ec208a": {
+   "scene": "sajid",
+   "hadith": 240,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "964bb2c3a1a1": {
+   "scene": "sajid",
+   "hadith": 240,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f840692e5031": {
+   "scene": "qarn-ath-thaalib",
+   "hadith": 3231,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "52e3caa7315c": {
+   "scene": "qarn-ath-thaalib",
+   "hadith": 3231,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "36679c0eb7c0": {
+   "scene": "qarn-ath-thaalib",
+   "hadith": 3231,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "02fc68ab419b": {
+   "scene": "qarn-ath-thaalib",
+   "hadith": 3231,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bd3391a3bf1c": {
+   "scene": "al-hijra",
+   "hadith": 3905,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "fa3c7821fef1": {
+   "scene": "al-hijra",
+   "hadith": 3905,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f5bc62184932": {
+   "scene": "al-hijra",
+   "hadith": 3905,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "94523ff20205": {
+   "scene": "al-hijra",
+   "hadith": 3905,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "342349092cac": {
+   "scene": "al-hijra",
+   "hadith": 3905,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a2bead107aa4": {
+   "scene": "al-hijra",
+   "hadith": 3653,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "42101fe1f55e": {
+   "scene": "al-hijra",
+   "hadith": 3653,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "cf91875e696c": {
+   "scene": "suraqa",
+   "hadith": 3906,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "59ff024944a3": {
+   "scene": "suraqa",
+   "hadith": 3906,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9ae0efa46be8": {
+   "scene": "al-madina",
+   "hadith": 3906,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "8d364b7fbde3": {
+   "scene": "al-madina",
+   "hadith": 3906,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "81b834ff190a": {
+   "scene": "al-madina",
+   "hadith": 3906,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "85611eb3add3": {
+   "scene": "al-madina",
+   "hadith": 3906,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "701b3f051155": {
+   "scene": "badr",
+   "hadith": 3952,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7e675fafdf72": {
+   "scene": "badr",
+   "hadith": 3952,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "31cae5b6b22f": {
+   "scene": "badr",
+   "hadith": 3953,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9f5c4e46cbdb": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "cbcc9ecb44eb": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6fb9672bf880": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bc3bc32548be": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7b0eafc8865d": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "41d14988e774": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "206273bf446b": {
+   "scene": "uhud",
+   "hadith": 4043,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7eb90c4d5fb6": {
+   "scene": "al-khandaq",
+   "hadith": 2834,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "ee2d914b47f7": {
+   "scene": "al-khandaq",
+   "hadith": 2834,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "91e34b8e624e": {
+   "scene": "al-khandaq",
+   "hadith": 4101,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bed39c589fda": {
+   "scene": "al-khandaq",
+   "hadith": 4101,
+   "type": "parole",
+   "etat": "different",
+   "ecarts": [
+    {
+     "A": "كَمْ هُوَ",
+     "B": "كَمُ ـ هُوَ",
+     "quoi": "replace"
+    }
+   ]
+  },
+  "8976af663163": {
+   "scene": "al-khandaq",
+   "hadith": 4101,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1154d5326b8e": {
+   "scene": "al-fath",
+   "hadith": 4287,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "4cb5931f681c": {
+   "scene": "al-fath",
+   "hadith": 4287,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6599c11ac63d": {
+   "scene": "hunayn",
+   "hadith": 2864,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a57d2a21477e": {
+   "scene": "hunayn",
+   "hadith": 2864,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "91356bc378f4": {
+   "scene": "al-khala",
+   "hadith": 142,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3a2738ff18e6": {
+   "scene": "al-khala",
+   "hadith": 150,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "dd748f996831": {
+   "scene": "at-tayammun",
+   "hadith": 168,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "668681e234d9": {
+   "scene": "al-arabi",
+   "hadith": 220,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1860e551f677": {
+   "scene": "dulluni-ala-qabrihi",
+   "hadith": 458,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1d5e9e6042e2": {
+   "scene": "bukaa-as-sabi",
+   "hadith": 707,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bf7165acf800": {
+   "scene": "ya-kab",
+   "hadith": 457,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a7e849f81079": {
+   "scene": "ya-kab",
+   "hadith": 457,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3abc4674bd6e": {
+   "scene": "ya-kab",
+   "hadith": 457,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "074085b1b4c9": {
+   "scene": "ibni-hadha-sayyid",
+   "hadith": 2704,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "467fc694cb8c": {
+   "scene": "ibni-hadha-sayyid",
+   "hadith": 2704,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "ccabaf9e69b2": {
+   "scene": "allahumma-asqina",
+   "hadith": 1013,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a1925c4784fa": {
+   "scene": "allahumma-asqina",
+   "hadith": 1013,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2cd85e6fa12b": {
+   "scene": "allahumma-asqina",
+   "hadith": 1013,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9202cd66e020": {
+   "scene": "yahmilu-al-hijara",
+   "hadith": 428,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "0a3b7f4b7eab": {
+   "scene": "yahmilu-al-hijara",
+   "hadith": 428,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "4ee14dd69e92": {
+   "scene": "irji-fa-salli",
+   "hadith": 757,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "00c236a67cfb": {
+   "scene": "irji-fa-salli",
+   "hadith": 757,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c80ac4dc6888": {
+   "scene": "anta-maa-man-ahbabta",
+   "hadith": 3688,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a59b521ebf73": {
+   "scene": "anta-maa-man-ahbabta",
+   "hadith": 3688,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "0b0dc3405554": {
+   "scene": "anta-maa-man-ahbabta",
+   "hadith": 3688,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "870efb4e7b07": {
+   "scene": "nima-ar-rajul",
+   "hadith": 1121,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d68967cbeb5c": {
+   "scene": "nima-ar-rajul",
+   "hadith": 1121,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7864f544b4dd": {
+   "scene": "hasbuka-al-an",
+   "hadith": 5050,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1be4e0ff5bf2": {
+   "scene": "hasbuka-al-an",
+   "hadith": 5050,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a41e7ceaefa0": {
+   "scene": "hasbuka-al-an",
+   "hadith": 5050,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "05f0e3c0edd6": {
+   "scene": "hasbuka-al-an",
+   "hadith": 5050,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "e02433ad0040": {
+   "scene": "hasbuka-al-an",
+   "hadith": 5050,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "cf108dc3dc74": {
+   "scene": "al-atsa",
+   "hadith": 6221,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "17ddcfaa0821": {
+   "scene": "fi-baytihi",
+   "hadith": 676,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "e02b914e8b88": {
+   "scene": "fi-baytihi",
+   "hadith": 5409,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "5f1b73d6a63c": {
+   "scene": "fi-baytihi",
+   "hadith": 3560,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "dd9394abd764": {
+   "scene": "yawm-al-eid",
+   "hadith": 950,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f64d1312ce99": {
+   "scene": "yawm-al-eid",
+   "hadith": 950,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1c7b7c5e7f4b": {
+   "scene": "yawm-al-eid",
+   "hadith": 950,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b16a27fcd44e": {
+   "scene": "yawm-al-eid",
+   "hadith": 950,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "e7b3c3231c0a": {
+   "scene": "yawm-al-eid",
+   "hadith": 950,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3ae416f6dbf8": {
+   "scene": "la-wa-rabbi-muhammad",
+   "hadith": 5228,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "14ed93e886b2": {
+   "scene": "la-wa-rabbi-muhammad",
+   "hadith": 5228,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "92c94a2d42d5": {
+   "scene": "innaha-kanat",
+   "hadith": 3818,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f7bf56ac2f35": {
+   "scene": "innaha-kanat",
+   "hadith": 3818,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "58a46e660ce8": {
+   "scene": "innaha-kanat",
+   "hadith": 3818,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "71a8797c2836": {
+   "scene": "rukbatuhu",
+   "hadith": 4211,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "0c84a96d23f2": {
+   "scene": "rukbatuhu",
+   "hadith": 4211,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "cf2830d76a48": {
+   "scene": "al-banat",
+   "hadith": 6130,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "4e8d897ef8fe": {
+   "scene": "al-banat",
+   "hadith": 6130,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a1dec4244d55": {
+   "scene": "abu-umayr",
+   "hadith": 6203,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "17c05407e74d": {
+   "scene": "abu-umayr",
+   "hadith": 6203,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "19957d1ef4e2": {
+   "scene": "abu-umayr",
+   "hadith": 6038,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "e7acff7b3e91": {
+   "scene": "man-la-yarham",
+   "hadith": 5997,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2ab929674686": {
+   "scene": "man-la-yarham",
+   "hadith": 5997,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a080aa73213c": {
+   "scene": "ibrahim",
+   "hadith": 1303,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a71f0cb0bad8": {
+   "scene": "ibrahim",
+   "hadith": 1303,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6b978310a930": {
+   "scene": "ibrahim",
+   "hadith": 1303,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "807eec59bd1d": {
+   "scene": "khayr-min-khadim",
+   "hadith": 3705,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "311f8c78ed29": {
+   "scene": "khayr-min-khadim",
+   "hadith": 3705,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "8ecdff2004f0": {
+   "scene": "umama",
+   "hadith": 516,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f6674dd55ff0": {
+   "scene": "ya-umma-khalid",
+   "hadith": 5845,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f41ed1af4f61": {
+   "scene": "ya-umma-khalid",
+   "hadith": 5845,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3c48f7538b2b": {
+   "scene": "ya-umma-khalid",
+   "hadith": 5845,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7c52d27a0e94": {
+   "scene": "ya-umma-khalid",
+   "hadith": 5845,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "790c8819aa6b": {
+   "scene": "majja",
+   "hadith": 77,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d9ef55a9e219": {
+   "scene": "tahnik",
+   "hadith": 5470,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2d2b5e48aca3": {
+   "scene": "tahnik",
+   "hadith": 5470,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f1b91a499957": {
+   "scene": "kikh-kikh",
+   "hadith": 1491,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6361ba72cf20": {
+   "scene": "kikh-kikh",
+   "hadith": 1491,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d59c0fdc1242": {
+   "scene": "al-burda",
+   "hadith": 1277,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "73ecf7bcf6b0": {
+   "scene": "al-burda",
+   "hadith": 1277,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c43419ad43a6": {
+   "scene": "al-burda",
+   "hadith": 1277,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "ad9be9508805": {
+   "scene": "al-burda",
+   "hadith": 6034,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "635536c3f4b5": {
+   "scene": "fi-as-souq",
+   "hadith": 2122,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b21382690b95": {
+   "scene": "fi-as-souq",
+   "hadith": 2122,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7543b031fb4e": {
+   "scene": "fi-as-souq",
+   "hadith": 2122,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "843566d1920b": {
+   "scene": "mur-li",
+   "hadith": 5809,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "796af8f57caf": {
+   "scene": "mur-li",
+   "hadith": 5809,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9db3654da15d": {
+   "scene": "alaysat-nafsan",
+   "hadith": 1312,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bde3ca772236": {
+   "scene": "as-sadma-al-ula",
+   "hadith": 1283,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f32961247a1f": {
+   "scene": "as-sadma-al-ula",
+   "hadith": 1283,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "763dd4504cff": {
+   "scene": "as-sadma-al-ula",
+   "hadith": 1283,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9861f69640cd": {
+   "scene": "rajulan-samhan",
+   "hadith": 2076,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a1977a30ebd7": {
+   "scene": "rajulan-samhan",
+   "hadith": 2079,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d1a083580887": {
+   "scene": "sifatuhu",
+   "hadith": 3549,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c0522e15a5ac": {
+   "scene": "sifatuhu",
+   "hadith": 3551,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "4c6771a2903c": {
+   "scene": "tabassum",
+   "hadith": 6092,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2e76aca33976": {
+   "scene": "tabassum",
+   "hadith": 3035,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2791db335cac": {
+   "scene": "tabassum",
+   "hadith": 3035,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6c3e0dea80ae": {
+   "scene": "kaffuhu",
+   "hadith": 3561,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "860a086ccb9e": {
+   "scene": "kaffuhu",
+   "hadith": 6,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "52dfdb47a4fc": {
+   "scene": "kaffuhu",
+   "hadith": 6,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2fd65d7a0893": {
+   "scene": "hayaa",
+   "hadith": 3562,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "22eee4660fa0": {
+   "scene": "al-ama",
+   "hadith": 6072,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "942986cc0e12": {
+   "scene": "al-ama",
+   "hadith": 6247,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "fca58b11c2a3": {
+   "scene": "ahsanukum-akhlaqan",
+   "hadith": 3567,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3ef7b3a34d8a": {
+   "scene": "ahsanukum-akhlaqan",
+   "hadith": 3559,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "aee09486f29c": {
+   "scene": "ahsanukum-akhlaqan",
+   "hadith": 3559,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "edd2cb110f8e": {
+   "scene": "ikhwanukum",
+   "hadith": 30,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "347d83f36485": {
+   "scene": "kabid-ratba",
+   "hadith": 6009,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "da6e08800fd5": {
+   "scene": "kabid-ratba",
+   "hadith": 6009,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "94102c59c2c2": {
+   "scene": "kabid-ratba",
+   "hadith": 6009,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1460a4afc11f": {
+   "scene": "kabid-ratba",
+   "hadith": 3482,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d69ba652a124": {
+   "scene": "al-adba",
+   "hadith": 2872,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "053eecb5dd2c": {
+   "scene": "umm-sulaym",
+   "hadith": 1982,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c04a8d1b6e07": {
+   "scene": "umm-sulaym",
+   "hadith": 1982,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c814bd8ce0d4": {
+   "scene": "umm-sulaym",
+   "hadith": 1982,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "37a4c590d362": {
+   "scene": "al-ghulam",
+   "hadith": 1356,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f42f35d98311": {
+   "scene": "al-ghulam",
+   "hadith": 1356,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "945913350697": {
+   "scene": "al-ghulam",
+   "hadith": 1356,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "17424664deff": {
+   "scene": "la-bas-tahur",
+   "hadith": 3616,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "ab4aa3be11f3": {
+   "scene": "la-bas-tahur",
+   "hadith": 3616,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "007277fd8197": {
+   "scene": "la-bas-tahur",
+   "hadith": 3616,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6905af39aa22": {
+   "scene": "ishfi-saadan",
+   "hadith": 5659,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a68a05eecc43": {
+   "scene": "ishfi-saadan",
+   "hadith": 5659,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "52f96b709a1c": {
+   "scene": "ishfi-saadan",
+   "hadith": 5659,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f7caaf3a9506": {
+   "scene": "subba-alayya",
+   "hadith": 194,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bd8017c48c35": {
+   "scene": "in-shiti-sabarti",
+   "hadith": 5652,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bf9b2f5c753e": {
+   "scene": "in-shiti-sabarti",
+   "hadith": 5652,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "91bfed8cab8b": {
+   "scene": "sammi-allah",
+   "hadith": 5376,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b1b3fdac001a": {
+   "scene": "sammi-allah",
+   "hadith": 5376,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a759f1901593": {
+   "scene": "dayf",
+   "hadith": 3798,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "26cf1be4442f": {
+   "scene": "dayf",
+   "hadith": 3798,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c215361c65df": {
+   "scene": "dayf",
+   "hadith": 3798,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "5e97e01e2f24": {
+   "scene": "dayf",
+   "hadith": 3798,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7052dd3e108d": {
+   "scene": "dayf",
+   "hadith": 3798,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9b7c11f9a1ef": {
+   "scene": "al-aswadan",
+   "hadith": 2567,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1e5548e78ec3": {
+   "scene": "al-aswadan",
+   "hadith": 2567,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "14664043a1a6": {
+   "scene": "abu-hirr",
+   "hadith": 6452,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6f1f645a19cc": {
+   "scene": "abu-hirr",
+   "hadith": 6452,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "31c6bb26e278": {
+   "scene": "abu-hirr",
+   "hadith": 6452,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "e8c9a2938c80": {
+   "scene": "abu-hirr",
+   "hadith": 6452,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3b14b9e29a8a": {
+   "scene": "abu-hirr",
+   "hadith": 6452,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "f33ac6164ce3": {
+   "scene": "abu-hirr",
+   "hadith": 6452,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6193578977c6": {
+   "scene": "la-akulu-muttakian",
+   "hadith": 5399,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "40e3fb34834a": {
+   "scene": "la-akulu-muttakian",
+   "hadith": 5386,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "36130ccc64aa": {
+   "scene": "ad-dubba",
+   "hadith": 5379,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "406ac4646c2f": {
+   "scene": "ad-dubba",
+   "hadith": 5379,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "072ce5944152": {
+   "scene": "ad-dubba",
+   "hadith": 5431,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "27c5ef1c3c77": {
+   "scene": "ad-dabb",
+   "hadith": 5391,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c31312f459f1": {
+   "scene": "ad-dabb",
+   "hadith": 5391,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c6c5f41d1e35": {
+   "scene": "thalathan",
+   "hadith": 5631,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b2eb2094ed52": {
+   "scene": "ayibun",
+   "hadith": 1797,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "771275821218": {
+   "scene": "ayibun",
+   "hadith": 1800,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "0517942498bb": {
+   "scene": "al-iqd",
+   "hadith": 334,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3abab65a54de": {
+   "scene": "al-iqd",
+   "hadith": 334,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "309b4ce35974": {
+   "scene": "jamal-jabir",
+   "hadith": 2097,
+   "type": "parole",
+   "etat": "different",
+   "ecarts": [
+    {
+     "A": "مَا شَأْنُكَ",
+     "B": "مَا شَأْنُكِ",
+     "quoi": "replace"
+    }
+   ]
+  },
+  "6db4d67a984f": {
+   "scene": "jamal-jabir",
+   "hadith": 2097,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "cf4b50f1e9b1": {
+   "scene": "jamal-jabir",
+   "hadith": 2097,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "0161fc8c24ea": {
+   "scene": "jamal-jabir",
+   "hadith": 2097,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b1c45dfd829f": {
+   "scene": "jamal-jabir",
+   "hadith": 2097,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1fa7b1683aaf": {
+   "scene": "al-qawarir",
+   "hadith": 6149,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "8fc86cf3a258": {
+   "scene": "ya-bilal",
+   "hadith": 595,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "346937a136eb": {
+   "scene": "ya-bilal",
+   "hadith": 595,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "5d967a2193e2": {
+   "scene": "ya-bilal",
+   "hadith": 595,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "8d58eef32b1b": {
+   "scene": "man-yamnauka",
+   "hadith": 2910,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "8d397679da7c": {
+   "scene": "man-yamnauka",
+   "hadith": 2910,
+   "type": "parole",
+   "etat": "different",
+   "ecarts": [
+    {
+     "A": "اللَّهِ",
+     "B": "الله",
+     "quoi": "delete"
+    },
+    {
+     "A": "اللَّهِ",
+     "B": "الله",
+     "quoi": "delete"
+    }
+   ]
+  },
+  "41be81540461": {
+   "scene": "ar-raya",
+   "hadith": 3701,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "b4392bf45a84": {
+   "scene": "ar-raya",
+   "hadith": 3701,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "a4619e5e6cd5": {
+   "scene": "ar-raya",
+   "hadith": 3701,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "14fe86f08da0": {
+   "scene": "ar-raya",
+   "hadith": 3701,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1732c2551eec": {
+   "scene": "wajadnahu-bahran",
+   "hadith": 2820,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1084a1612a0c": {
+   "scene": "wajadnahu-bahran",
+   "hadith": 2820,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6324a039b999": {
+   "scene": "qiyam",
+   "hadith": 4836,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "4ace22050059": {
+   "scene": "qiyam",
+   "hadith": 4836,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "8ed0907c37da": {
+   "scene": "bismika-amut",
+   "hadith": 6312,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "7ae38be4ca96": {
+   "scene": "bismika-amut",
+   "hadith": 6312,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1729e8d03202": {
+   "scene": "al-firash",
+   "hadith": 6456,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1b39d19f3256": {
+   "scene": "al-firash",
+   "hadith": 245,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "84750f9e9324": {
+   "scene": "ala-tusalliyan",
+   "hadith": 1127,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "9d3859d2bed6": {
+   "scene": "ala-tusalliyan",
+   "hadith": 1127,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "670e0d2c36e6": {
+   "scene": "ibn-abbas-laylan",
+   "hadith": 183,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "683f6b6ca1d1": {
+   "scene": "ibn-abbas-laylan",
+   "hadith": 183,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "829e47bac063": {
+   "scene": "nuran",
+   "hadith": 6316,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bbad0f9cd68a": {
+   "scene": "idha-atayta-madjaak",
+   "hadith": 6311,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3416ae0ee70d": {
+   "scene": "idha-atayta-madjaak",
+   "hadith": 6311,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "878006266fe6": {
+   "scene": "hijjat-al-wada",
+   "hadith": 4406,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3e2598a8aa29": {
+   "scene": "hijjat-al-wada",
+   "hadith": 4406,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "d32520a80a23": {
+   "scene": "hijjat-al-wada",
+   "hadith": 4406,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c62685380239": {
+   "scene": "hijjat-al-wada",
+   "hadith": 4406,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c0e16d123669": {
+   "scene": "hijjat-al-wada",
+   "hadith": 4406,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "5b4167773c22": {
+   "scene": "kashf-as-sitr",
+   "hadith": 680,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c42a987eaf7e": {
+   "scene": "kashf-as-sitr",
+   "hadith": 680,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "09e045e27034": {
+   "scene": "ar-rafiq-al-ala",
+   "hadith": 4462,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "86acf42a18b4": {
+   "scene": "ar-rafiq-al-ala",
+   "hadith": 4462,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c9663a8f1abb": {
+   "scene": "ar-rafiq-al-ala",
+   "hadith": 4440,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "2c9eca20a60d": {
+   "scene": "ar-rafiq-al-ala",
+   "hadith": 4449,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "3d168ef15703": {
+   "scene": "ar-rafiq-al-ala",
+   "hadith": 4449,
+   "type": "parole",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "bec163b22250": {
+   "scene": "ar-rafiq-al-ala",
+   "hadith": 4462,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "af7f5cbb246b": {
+   "scene": "man-kana-yabud",
+   "hadith": 3668,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "6489ce5ddba1": {
+   "scene": "man-kana-yabud",
+   "hadith": 3668,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "c0af02f726de": {
+   "scene": "man-kana-yabud",
+   "hadith": 3668,
+   "type": "qawl",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "803088368464": {
+   "scene": "man-kana-yabud",
+   "hadith": 3668,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  },
+  "1c4ef6d3a0fa": {
+   "scene": "man-kana-yabud",
+   "hadith": 3668,
+   "type": "verset",
+   "etat": "identique",
+   "ecarts": []
+  }
+ }
+}

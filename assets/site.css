@@ -64,16 +64,12 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .lecon h2{margin:0 0 .3rem;font-size:1.05rem;color:var(--ds-p)}
 .lecon p{margin:0}
 .lecon .note{margin-top:.4rem;font-size:var(--ds-t-xs);color:var(--ds-doux)}
-.ecoute{margin:0 0 1.2rem}.ecoute span{display:block;font-size:var(--ds-t-xs);color:var(--ds-doux);margin-top:.3rem}
 .lu{outline:3px solid var(--or);outline-offset:4px;border-radius:var(--ds-r)}
 .partager{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ds-ligne,#d6dbe1);background:var(--ds-surface);color:var(--ds-encre);cursor:pointer}
 .partager svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.partager.copie{border-color:var(--ds-p)}
-.ecoute span[hidden]{display:none}
 .video{display:block;width:100%;max-width:360px;height:auto;margin:1rem auto;border-radius:var(--ds-r-lg);background:#000}
 .verif{font-size:var(--ds-t-sm);color:var(--ds-ok,#157538);margin:.2rem 0 .8rem}
 .variante{margin:.3rem 0 0;font-size:var(--ds-t-xs);color:var(--ds-doux)}
-.ecoute-aide{font-size:var(--ds-t-sm);background:var(--ds-surface-2);border-radius:var(--ds-r);padding:.7rem .9rem;margin:0 0 1.2rem}
-.ecoute-aide[hidden]{display:none}
 .choix-titre{margin:.6rem 0 .5rem;font-weight:700}
 .portes{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 @media(max-width:520px){.portes{grid-template-columns:1fr}}
@@ -90,9 +86,6 @@ figcaption{display:flex;gap:.45rem;align-items:center;font-size:var(--ds-t-sm);f
 .prochain .accroche{font-family:var(--ds-police-titre,inherit);font-size:1.08rem;line-height:1.7;color:var(--ds-encre);margin-bottom:.35rem}
 .vers-haut{position:fixed;bottom:16px;inset-inline-start:16px;z-index:40;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--ds-encre);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2)}
 .vers-haut[hidden]{display:none}
-.ecoute-btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--ds-p);cursor:pointer}
-.ecoute-btn[hidden]{display:none}.ecoute-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.ecoute-btn[aria-pressed="true"]{border-color:var(--ds-p);background:var(--ds-p-clair)}
 .a-savoir{margin:0 0 1rem}
 
 /* 21/12/2026 (Ahmed) : bouton « المشهد التالي » bien clair, sur sa propre ligne, jamais coupé au milieu */
@@ -124,10 +117,8 @@ html[lang=fr] body{font-family:var(--ds-police);line-height:1.7}
 html[lang=fr] [lang=ar]{font-family:var(--ds-police-ar)}
 @media (max-width:420px){.ds-entete-in{gap:.4rem;padding-inline:.7rem}.menu{gap:.45rem}.logo{font-size:.95rem;gap:.35rem}}
 /* écoute en cours : bouton pause toujours visible en bas, au centre (Ahmed 21/12/2026) */
-.ecoute-btn.flottant,.ecoute-btn.flottant[aria-pressed="true"]{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:45;width:auto;height:52px;padding:0 1.3rem;border-radius:999px;display:inline-flex;gap:.5rem;align-items:center;font:inherit;font-weight:700;white-space:nowrap;background:var(--ds-p);color:var(--ds-sur-p);opacity:1;border-color:var(--ds-p);box-shadow:0 4px 16px rgba(0,0,0,.35);transition:none}
-.ecoute-btn.flottant span{color:var(--ds-sur-p)}
 /* favoris, reprise, recherche (Ahmed 21/12/2026) : tout reste sur l'appareil */
-p.ecoute{display:flex;gap:.6rem;align-items:center}
+p.outils-scene{display:flex;gap:.6rem;align-items:center;margin:0 0 1.2rem}
 .fav-btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--ds-ligne);background:var(--ds-surface);color:var(--or);cursor:pointer}
 .fav-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .fav-btn[aria-pressed="true"] svg{fill:currentColor}

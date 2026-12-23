@@ -9,7 +9,16 @@ import argparse, hashlib, os, html, json, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from langues import TXT, CHEMINS, NOMS_LANGUES, alts  # noqa: E402
+from langues import TXT, CHEMINS, NOMS_LANGUES, alts as _alts  # noqa: E402
+
+# 23/12/2026 (Ahmed : « enlève français et anglais, car je n'ai personne qui peut les vérifier ») : ARABE SEULEMENT ; les traductions
+# (donnees/fr.json, en.json) ne sont plus construites ni publiées tant qu'un connaisseur ne les a pas vérifiées.
+TXT = {}
+CHEMINS = {"ar": CHEMINS["ar"]}
+
+
+def alts(*a):
+    return {l: c for l, c in _alts(*a).items() if l in CHEMINS}
 
 RACINE = Path(__file__).resolve().parent.parent
 DOMAINE = "https://prophete.clicvia.com"
@@ -241,7 +250,7 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 {hl}
 {ld}
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; media-src 'self' https://everyayah.com; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com; media-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <link rel="icon" href="/assets/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={empreinte['ds']}">
 <link rel="stylesheet" href="/assets/site.css?v={empreinte['site']}">
@@ -261,7 +270,6 @@ def page(titre, description, chemin, corps, empreinte, index=True, og="accueil",
 {u['pied'].replace('{c}', COURRIEL)}
 </div></footer>
 <script src="/assets/partage.js?v={empreinte['partage']}" defer></script>
-<script src="/assets/ecoute.js?v={empreinte['ecoute']}" defer></script>
 <script src="/assets/memoire.js?v={empreinte['memoire']}" defer></script>
 <script src="/assets/stats.js?v=1"></script>
 <script data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -276,6 +284,14 @@ def dire(t):
 
 
 HARAKAT = re.compile("[\u064B-\u0652\u0670]")
+# 23/12/2026 (Ahmed, PROPHETE.VERIF) : une parole n'est publiée que si elle est (1) dans les 3 copies de Bukhari (verification.json,
+# jamais 2 sur 3 même avec une variante écrite : « si moins de 3 copies, tu n'aurais pas dû l'utiliser ») et (2) vérifiée lettre par
+# lettre avec voyelles contre sunnah.com (verification_lettres.json) ; voyelles différentes = affichée SANS voyelles (rien d'incertain).
+VERIF3, LETTRES = {}, {}
+
+
+def cle_bloc(b):
+    return hashlib.sha1(f'{b["hadith"]}|{b["cherche"]}'.encode("utf-8")).hexdigest()[:12]
 VOY = {}   # donnees/voyelles.json : récit vocalisé, SEULEMENT pour la voix (21/12/2026, Ahmed) ; l'écran garde le texte d'origine
 
 
@@ -293,13 +309,20 @@ def voc(sid, champ, t, i=None):
 
 def bloc_html(b, hadiths, sid, i=None):
     if b["type"] == "recit":
-        return f'<p class="recit" data-lire="{E(dire(voc(sid, "blocs", b["texte"], i)))}">{E(b["texte"])}</p>'
+        return f'<p class="recit">{E(b["texte"])}</p>'
     h = hadiths.get(str(b["hadith"]))
     if not h:
         raise SystemExit(f"[{sid}] hadith {b['hadith']} absent de donnees/hadiths.json : lancer tools/importer_hadiths.py")
     t = extraire(h["texte"], b["cherche"])
     if not t:
         raise SystemExit(f"[{sid}] INTROUVABLE mot pour mot dans Bukhari {b['hadith']} : « {b['cherche']} »")
+    v3, vl = VERIF3.get(cle_bloc(b)), LETTRES.get(cle_bloc(b))
+    if not v3 or v3.get("nb") != 3:
+        raise SystemExit(f"[{sid}] Bukhari {b['hadith']} : pas trouvé dans les 3 copies (tools/verifier_sources.py) : jamais publié")
+    if not vl:
+        raise SystemExit(f"[{sid}] Bukhari {b['hadith']} : pas vérifié lettre par lettre (tools/verifier_lettres.py)")
+    if vl["etat"] != "identique":
+        t = HARAKAT.sub("", t)
     # 21/12/2026 (Ahmed) : la référence n'est écrite QU'UNE FOIS, sous la citation ; elle ouvre le texte complet sur sunnah.com
     # (plus de partie « المصدر » en bas de la scène : jamais deux fois la même chose sur un écran)
     lien = (f'<a class="ref" href="https://sunnah.com/bukhari:{b["hadith"]}" rel="noopener" '
@@ -307,15 +330,15 @@ def bloc_html(b, hadiths, sid, i=None):
     if b.get("variante"):   # écart entre les copies de Bukhari (tools/verifier_sources.py) : toujours affiché, jamais caché
         lien += f'<p class="variante">اختلاف بين النسخ: {E(b["variante"])}</p>'
     if b["type"] == "parole":
-        return (f'<figure class="parole" data-lire="{E(dire("قَالَ رَسُولُ اللَّهِ ﷺ: " + t))}"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
+        return (f'<figure class="parole"><figcaption><span class="point" aria-hidden="true"></span>قال رسول الله ﷺ</figcaption>'
                 f'<blockquote class="ds-coran">«{E(t)}»</blockquote>{lien}</figure>')
     if b["type"] == "qawl":
-        return (f'<figure class="qawl" data-lire="{E(dire(b["qui"] + ": " + t))}"><figcaption>{E(b["qui"])}</figcaption>'
+        return (f'<figure class="qawl"><figcaption>{E(b["qui"])}</figcaption>'
                 f'<blockquote class="ds-coran">«{E(t)}»</blockquote>{lien}</figure>')
     if b["type"] == "verset":
         if not re.fullmatch(r"\d{6}( \d{6})*", b.get("ayat", "")):
             raise SystemExit(f"[{sid}] verset sans « ayat » (sourate+verset, ex. 096001) : jamais lu par une voix de synthèse")
-        return f'<figure class="verset" data-ayat="{b["ayat"]}"><blockquote class="ds-coran">﴿{E(t)}﴾</blockquote>{lien}</figure>'
+        return f'<figure class="verset"><blockquote class="ds-coran">﴿{E(t)}﴾</blockquote>{lien}</figure>'
     raise SystemExit(f"[{sid}] type inconnu : {b['type']}")
 
 
@@ -370,14 +393,14 @@ VERIF = ('<p class="verif">✓ كل نص منقول في هذا المشهد ت�
 def construire(sortie):
     scenes = json.loads((RACINE / "donnees/scenes.json").read_text(encoding="utf-8"))
     hadiths = json.loads((RACINE / "donnees/hadiths.json").read_text(encoding="utf-8"))["hadiths"]
-    VOY.update(json.loads((RACINE / "donnees/voyelles.json").read_text(encoding="utf-8")))
+    VERIF3.update(json.loads((RACINE / "donnees/verification.json").read_text(encoding="utf-8"))["paroles"])
+    LETTRES.update(json.loads((RACINE / "donnees/verification_lettres.json").read_text(encoding="utf-8"))["textes"])
     if sortie.exists():
         shutil.rmtree(sortie)
     shutil.copytree(RACINE / "assets", sortie / "assets")
     emp = {"ds": hashlib.sha1((RACINE / "assets/clicvia-ds/clicvia-ds.css").read_bytes()).hexdigest()[:8],
            "theme": hashlib.sha1((RACINE / "assets/theme.js").read_bytes()).hexdigest()[:8],
            "partage": hashlib.sha1((RACINE / "assets/partage.js").read_bytes()).hexdigest()[:8],
-           "ecoute": hashlib.sha1((RACINE / "assets/ecoute.js").read_bytes()).hexdigest()[:8],
            "memoire": hashlib.sha1((RACINE / "assets/memoire.js").read_bytes()).hexdigest()[:8],
            "site": hashlib.sha1((RACINE / "assets/site.css").read_bytes()).hexdigest()[:8]}
     liste = scenes["scenes"]
@@ -406,14 +429,13 @@ def construire(sortie):
         autre = "yawm" if p == "kubra" else "kubra"
         if suiv:
             accroche = s.get("suite") or suiv["resume"]
-            accroche_v = voc(s["id"], "suite", s["suite"]) if s.get("suite") else voc(suiv["id"], "resume", suiv["resume"])
             teaser = (f'<a class="ds-carte prochain" href="/mashhad/{suiv["id"]}/" data-goatcounter-click="lien-site/suivant-{suiv["id"]}"'
-                      f' data-lire="{E(dire(accroche_v + " الْمَشْهَدُ التَّالِي: " + voc(suiv["id"], "titre", suiv["titre"])))}">'
+                      f'>'
                       f'<span class="accroche">{E(accroche)}</span>'
                       f'<span class="aller">المشهد التالي: {E(suiv["titre"])} ←</span></a>')
         else:
             teaser = (f'<a class="ds-carte prochain" href="/mashhad/{chemins[autre][0]["id"]}/" data-goatcounter-click="lien-site/parcours-{autre}"'
-                      f' data-lire="{E(dire((voc(s["id"], "suite", s["suite"]) if s.get("suite") else "") + " " + PARCOURS[autre][0]))}">'
+                      f'>'
                       + (f'<span class="accroche">{E(s["suite"])}</span>' if s.get("suite") else "")
                       + f'<span class="res">انتهى هذا الطريق. {E(PARCOURS[autre][1])}</span>'
                       f'<span class="aller">تابع مع: {E(PARCOURS[autre][0])} ←</span></a>')
@@ -421,15 +443,14 @@ def construire(sortie):
         nav += f'<a href="/mashhad/{prec["id"]}/">→ {E(prec["titre"])}</a>' if prec else "<span></span>"
         nav += f'<a href="/#{p}">كل مشاهد هذا الطريق</a></nav>'
         chap = next(c for c in scenes["chapitres"] if c["id"] == s["chapitre"])
-        lecon = (f'<aside class="lecon" data-lire="{E(dire("مَا تَتَعَلَّمُهُ مِنْ هَذَا الْمَشْهَدِ: " + voc(s["id"], "lecon", s["lecon"])))}"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
+        lecon = (f'<aside class="lecon"><h2>ما تتعلّمه من هذا المشهد</h2><p>{E(s["lecon"])}</p>'
                  f'<p class="note">هذه الفقرة من كتابة الموقع، وليست من نص الحديث.</p></aside>') if s.get("lecon") else ""
         legende = ('<p class="legende">بعد وفاته ﷺ لا تظهر الدائرة المضيئة في المشهد.</p>' if s.get("sans_lumiere") else
                    '<p class="legende"><span class="point" aria-hidden="true"></span>الدائرة المضيئة ترمز إلى موضع النبي ﷺ؛ لا نصوّره احترامًا.</p>')
         corps = (f'<div class="scene-art">{illustration(s["ciel"], s["terrain"], avec=not s.get("sans_lumiere"))}</div>'
                  f'<article class="lecture"><p class="chap">{E(PARCOURS[p][0])} · {E(chap["titre"])} · المشهد {j + 1} من {len(ch)}</p>'
-                 f'<h1 data-lire="{E(dire(voc(s["id"], "titre", s["titre"])))}">{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
-                 f'<p class="ecoute"><button id="ecouter" class="ecoute-btn" type="button" hidden aria-label="استمع إلى المشهد" title="استمع إلى المشهد" data-goatcounter-click="bouton/ecouter"></button>'
-                 f'</p><p id="ecouter-msg" class="ecoute-aide" role="status" hidden></p>'
+                 f'<h1>{E(s["titre"])}</h1><p class="meta">{E(s["lieu"])} · {E(s["temps"])}</p>'
+                 f'<p class="outils-scene"></p>'
                  f'{blocs}{lecon}{teaser}{nav}</article>')
         maj[chemin] = s.get("maj", DATE_DEFAUT)
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": s["titre"], "inLanguage": "ar", "url": DOMAINE + chemin,
@@ -505,7 +526,8 @@ def construire(sortie):
 <li><a href="https://github.com/AhmedBaset/hadith-json" rel="noopener">hadith-json</a>: نص موقع <a href="https://sunnah.com/bukhari" rel="noopener">sunnah.com</a>.</li>
 <li><a href="https://github.com/mhashim6/Open-Hadith-Data" rel="noopener">Open-Hadith-Data</a>: قاعدة أخرى كاملة للكتب التسعة.</li>
 </ul>
-<p>تُقارن الكلمات بعد حذف التشكيل وتوحيد الرسم (أ إ ا، ة ه، ى ي). إن اختلفت نسخة في كلمة، كُتب الاختلاف تحت النص في المشهد نفسه، ولا يُخفى.</p>
+<p>لا يُنشر نص إلا إذا وُجد بكلماته في النسخ الثلاث كلها؛ وما وُجد في نسختين فقط حُذف.</p>
+<p>ثم يُقابَل النص المعروض حرفًا بحرف، بالتشكيل وعلامات الترقيم، بنص sunnah.com. إن اختلف التشكيل في حرف واحد، يُعرض النص بلا تشكيل، حتى لا ننسب إلى النبي ﷺ حركةً غير ثابتة.</p>
 <p>٦. <strong>الأرقام</strong> هي أرقام الأحاديث كما في sunnah.com، ورقم الحديث تحت كل قول رابطٌ إلى نصه الكامل.</p>
 <p>٧. <strong>التواريخ</strong> تقريبية، للمساعدة على ترتيب المشاهد.</p>
 <p>إن رأيت خطأ، فاكتب إلينا: <!--email_off--><a href="mailto:""" + COURRIEL + '">' + COURRIEL + "</a><!--/email_off--></p>"),
@@ -513,16 +535,15 @@ def construire(sortie):
 <p>لا نطلب منك أي معلومة، ولا نستعمل ملفات تعريف الارتباط (cookies).</p>
 <p>نعدّ الزيارات عدًّا مجهول الهوية (GoatCounter)، دون تتبّعك ودون حفظ عنوانك.</p>
 <p>إن كتبت إلينا عبر البريد، نستعمل رسالتك للرد عليك فقط، ولا نعطيها لأحد، ونحذفها حين لا تبقى حاجة إليها.</p>
-<p>زر «استمع إلى المشهد» يستعمل صوت جهازك نفسه، فلا يُرسل النص إلى أي خدمة. تلاوة الآيات تأتي من موقع everyayah.com حين تضغط على الزر فقط.</p>
 <p>لا نعرض إعلانات، ولا نبيع أي معلومة، ولا نربط زيارتك بحساب أو باسم. لأي سؤال عن الخصوصية، اكتب إلينا عبر رابط «رأيك» أسفل الصفحة.</p>"""),
         "/shorout/": ("شروط الاستعمال", "شروط استعمال موقع كأنك معه: موقع مجاني، نصوص الأحاديث من صحيح البخاري، ومشاركة المشاهد مسموحة مع ذكر المصدر.", """<h1>شروط الاستعمال</h1>
 <p>الموقع مجاني. نصوص الأحاديث من صحيح البخاري (نص عربي في الملك العام). النص السردي والرسوم من عمل الموقع، ويمكنك مشاركتها مع ذكر المصدر.</p>
 <p>هذا الموقع لا يُغني عن كتب السيرة وأهل العلم؛ ارجع دائمًا إلى نص الحديث تحت كل مشهد.</p>
 <p>الرسوم رمزية: لا تمثّل النبي ﷺ ولا أحدًا من الصحابة، والدائرة المضيئة رمز لموضعه في المشهد فقط.</p>
-<p>تلاوة الآيات المسموعة للشيخ مشاري العفاسي، من موقع everyayah.com. إن وجدت خطأ في نص أو رقم، فأخبرنا لنصححه سريعًا.</p>"""),
+<p>إن وجدت خطأ في نص أو رقم، فأخبرنا لنصححه سريعًا.</p>"""),
     }
     # page vidéo (§ 37.24) : lancement automatique sans le son ; la vidéo est muette (pas de musique sur ce site)
-    fixes["/video/"] = ("فيديو تعريفي", "فيديو قصير يعرّف بموقع كأنك معه: سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا، مع الاستماع إلى المشاهد.",
+    fixes["/video/"] = ("فيديو تعريفي", "فيديو قصير يعرّف بموقع كأنك معه: سيرة النبي ﷺ من صحيح البخاري، مشهدًا مشهدًا.",
         '<h1>كأنك معه في ٢٣ ثانية</h1>'
         '<video class="video" src="/assets/video/presentation.mp4" poster="/assets/video/couverture.jpg" autoplay muted loop playsinline controls '
         'width="1080" height="1920"></video>'
@@ -650,7 +671,7 @@ def construire(sortie):
                                        encoding="utf-8", newline="\n")
     llms = [f"# {NOM} — سيرة النبي ﷺ من صحيح البخاري", "",
             "> مشاهد مرتبة من حياة النبي ﷺ، يعيشها القارئ كأنه حاضر. كل كلام النبي ﷺ منقول حرفيًا من صحيح البخاري مع رقم الحديث ورابط sunnah.com.", "",
-            f"Site indépendant publié par Clicvia (https://clicvia.com/). Adresse : {DOMAINE}/ . Langues : arabe, anglais (/en/), français (/fr/).", "", "## المشاهد"]
+            f"Site indépendant publié par Clicvia (https://clicvia.com/). Adresse : {DOMAINE}/ . Langue : arabe seulement.", "", "## المشاهد"]
     llms += [f"- [{s['titre']}]({DOMAINE}/mashhad/{s['id']}/) : {s['resume']} (البخاري {'، '.join(map(str, s['hadiths']))})" for s in liste]
     for L, x in TXT.items():
         D = trad[L]

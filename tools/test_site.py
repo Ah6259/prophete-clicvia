@@ -38,56 +38,26 @@ def main(sortie):
             v = verif.get(hashlib.sha1(f'{b["hadith"]}|{b["cherche"]}'.encode("utf-8")).hexdigest()[:12])
             if not v:
                 defauts.append(f"{s['id']} : texte pas encore vérifié dans les 3 sources (python tools/verifier_sources.py) : {b['cherche'][:40]}")
-            elif v["nb"] < 3 and not (v["nb"] >= 2 and b.get("variante")):
+            elif v["nb"] < 3:   # 23/12/2026 (Ahmed) : jamais publié s'il n'est pas dans les 3 copies, même avec une variante
                 defauts.append(f"{s['id']} : trouvé dans {v['nb']}/3 sources seulement : {b['cherche'][:40]}")
-    # version anglaise : chaque citation vérifiée dans les copies Muhsin Khan (tools/verifier_en.py), une page = une langue (§ 73)
-    from verifier_en import cle as cle_en
-    ven = json.loads((RACINE / "donnees/verification_en.json").read_text(encoding="utf-8"))["citations"]
-    en = json.loads((RACINE / "donnees/en.json").read_text(encoding="utf-8"))
+    # 23/12/2026 (Ahmed, PROPHETE.VERIF) : chaque texte vérifié LETTRE PAR LETTRE avec voyelles (tools/verifier_lettres.py) ;
+    # voyelles différentes de sunnah.com = affiché sans voyelles
+    vl = json.loads((RACINE / "donnees/verification_lettres.json").read_text(encoding="utf-8"))["textes"]
     for s in scenes["scenes"]:
-        e = en["scenes"].get(s["id"])
-        if not e or len(e["blocs"]) != len(s["blocs"]):
-            defauts.append(f"{s['id']} : version anglaise absente ou blocs non alignés"); continue
-        for ar, b in zip(s["blocs"], e["blocs"]):
-            if ar["type"] in ("parole", "qawl"):
-                v = ven.get(cle_en(ar["hadith"], b["en"]))
-                if not v or not v["A"] or (v["nb"] < 2 and not b.get("variante")):
-                    defauts.append(f"{s['id']} : citation anglaise non vérifiée (python tools/verifier_en.py) : {b['en'][:40]}")
-        f = sortie / "en/scene" / s["id"] / "index.html"
-        if not f.exists() or '<html lang="en" dir="ltr"' not in f.read_text(encoding="utf-8")[:200]:
-            defauts.append(f"{s['id']} : page anglaise absente ou pas en anglais")
-        elif f'hreflang="ar" href="https://prophete.clicvia.com/mashhad/{s["id"]}/"' not in f.read_text(encoding="utf-8"):
-            defauts.append(f"{s['id']} : page anglaise sans lien hreflang vers l'arabe (§ 73.6)")
-    from verifier_fr import cle as cle_fr
-    vfr = json.loads((RACINE / "donnees/verification_fr.json").read_text(encoding="utf-8"))["citations"]
-    fr = json.loads((RACINE / "donnees/fr.json").read_text(encoding="utf-8"))
-    for s in scenes["scenes"]:
-        e = fr["scenes"].get(s["id"])
-        if not e or len(e["blocs"]) != len(s["blocs"]):
-            defauts.append(f"{s['id']} : version française absente ou blocs non alignés"); continue
-        for ar, b in zip(s["blocs"], e["blocs"]):
-            if ar["type"] in ("parole", "qawl") and not (vfr.get(cle_fr(ar["hadith"], b["fr"])) or {}).get("ok"):
-                defauts.append(f"{s['id']} : citation française non vérifiée (python tools/verifier_fr.py) : {b['fr'][:40]}")
-        f = sortie / "fr/scene" / s["id"] / "index.html"
-        if not f.exists() or '<html lang="fr" dir="ltr"' not in f.read_text(encoding="utf-8")[:200]:
-            defauts.append(f"{s['id']} : page française absente ou pas en français")
-    # 21/12/2026 (Ahmed) : récit vocalisé pour la voix ; mêmes lettres que le texte affiché, assez de voyelles
-    voy = json.loads((RACINE / "donnees/voyelles.json").read_text(encoding="utf-8"))
-    har = re.compile("[ً-ْٰ]")
-    for s in scenes["scenes"]:
-        v = voy.get(s["id"], {})
-        textes = [(k, s[k], v.get(k)) for k in ("titre", "resume", "lecon", "suite") if s.get(k)]
-        textes += [(f"bloc {i}", b["texte"], v.get("blocs", {}).get(str(i))) for i, b in enumerate(s["blocs"]) if b["type"] == "recit"]
-        for k, t, tv in textes:
-            if not tv or har.sub("", tv) != har.sub("", t):
-                defauts.append(f"{s['id']} : {k} sans voyelles pour la voix ou lettres différentes (donnees/voyelles.json)")
-            elif len(har.findall(tv)) < 0.5 * len(re.findall("[ء-ي]", t)):
-                defauts.append(f"{s['id']} : {k} trop peu vocalisé pour la voix")
+        for b in s["blocs"]:
+            if b["type"] != "recit" and hashlib.sha1(f'{b["hadith"]}|{b["cherche"]}'.encode("utf-8")).hexdigest()[:12] not in vl:
+                defauts.append(f"{s['id']} : pas vérifié lettre par lettre (python tools/verifier_lettres.py) : {b['cherche'][:40]}")
+    # 23/12/2026 (Ahmed) : ARABE SEULEMENT (français et anglais retirés : personne pour les vérifier) ; plus aucun son (voix, récitation)
+    for dossier in ("en", "fr"):
+        if (sortie / dossier).exists():
+            defauts.append(f"/{dossier}/ construit : le site est en arabe seulement tant que les traductions ne sont pas vérifiées")
     pages =list(sortie.rglob("*.html"))
     for p in pages:
         t = p.read_text(encoding="utf-8")
         if "/assets/stats.js" not in t or "gc.zgo.at/count.js" not in t:
             defauts.append(f"{p.relative_to(sortie)} : compteur GoatCounter absent (§ 54)")
+        if "data-lire" in t or "ecoute" in t or "everyayah" in t or "<audio" in t:
+            defauts.append(f"{p.relative_to(sortie)} : son (voix ou récitation) présent : retiré le 23/12/2026")
         if "<img" in t:
             defauts.append(f"{p.relative_to(sortie)} : balise <img> interdite (aucune représentation)")
         for lien in re.findall(r'href="(/[^"#?]*)', t):
